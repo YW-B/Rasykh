@@ -1,0 +1,362 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Turkish (`tr`).
+class AppLocalizationsTr extends AppLocalizations {
+  AppLocalizationsTr([String locale = 'tr']) : super(locale);
+
+  @override
+  String get appNameCaps => 'RASYKH';
+
+  @override
+  String get navLibrary => 'Kütüphane';
+
+  @override
+  String get navMemorize => 'Ezberle';
+
+  @override
+  String get navVoice => 'Ses';
+
+  @override
+  String get navProgress => 'İlerleme';
+
+  @override
+  String dayStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count GÜNLÜK SERİ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get welcomePrefix => 'Tekrar hoş geldin, ';
+
+  @override
+  String get welcomeName => 'Hafız';
+
+  @override
+  String get searchHint => 'Sure ara…';
+
+  @override
+  String get noSearchResults => 'Aramanızla eşleşen sure yok.';
+
+  @override
+  String get sectionInProgress => 'Ezberleniyor';
+
+  @override
+  String get sectionCompleted => 'Tamamlandı';
+
+  @override
+  String get sectionNotStarted => 'Başlanmadı';
+
+  @override
+  String get startMemorizing => 'Ezberlemeye başla';
+
+  @override
+  String get pickSurahToBegin => 'Başlamak için aşağıdan bir sure seç';
+
+  @override
+  String continuePosition(int ayah, int part) {
+    return 'Ayet $ayah • Bölüm $part';
+  }
+
+  @override
+  String get continueMemorizingCaps => 'EZBERE DEVAM ET';
+
+  @override
+  String ayatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ayet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ayatWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ayet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String surahProgressLine(int memorized, int total, int done, int parts) {
+    return '$memorized/$total ayet · $done/$parts bölüm';
+  }
+
+  @override
+  String get meccan => 'Mekkî';
+
+  @override
+  String get medinan => 'Medenî';
+
+  @override
+  String get mutasawiMethodCaps => 'MUTASAVİ YÖNTEMİ';
+
+  @override
+  String get chooseSurahToMemorize => 'Ezberlemek için bir sure seç';
+
+  @override
+  String get mutasawiExplainer =>
+      'Her bölüm, düzenli tekrar için 3 eşit kısma ayrılır.';
+
+  @override
+  String get linkSection1 => '1. kısmı bağla';
+
+  @override
+  String get linkSections12 => '1. ve 2. kısımları bağla';
+
+  @override
+  String get linkAllSections => '3 kısmın hepsini bağla';
+
+  @override
+  String get chooseAPartCaps => 'BİR BÖLÜM SEÇ';
+
+  @override
+  String partsSummary(int ayat, int parts) {
+    return 'Ayet: $ayat · Bölüm: $parts (bölüm başına en fazla 10 ayet)';
+  }
+
+  @override
+  String partN(int n) {
+    return 'Bölüm $n';
+  }
+
+  @override
+  String sectionN(int n) {
+    return 'Kısım $n';
+  }
+
+  @override
+  String ayahRange(int start, int end) {
+    return 'Ayet $start–$end';
+  }
+
+  @override
+  String get recallDone => 'Tekrar ✓';
+
+  @override
+  String get splitIntoThree => '3 kısma ayrıldı';
+
+  @override
+  String get emptyRange => '(boş)';
+
+  @override
+  String get tarmeezTitle => 'Tarmiz (emoji ipuçları)';
+
+  @override
+  String tarmeezPartEmojis(int n) {
+    return '$n. bölümün emojileri';
+  }
+
+  @override
+  String get tarmeezCue => 'Hafıza ipucu';
+
+  @override
+  String drillTitle(int section, int ayah) {
+    return 'Kısım $section — Ayet $ayah';
+  }
+
+  @override
+  String get tapHint => 'Ayeti oku, her okuyuşta düğmeye bir kez dokun';
+
+  @override
+  String get linkInstructions =>
+      'Ayetler arasındaki bağı güçlendirmek için tamamlanan kısımları ezberden art arda oku.';
+
+  @override
+  String get completeAndContinue => 'Tamamla ve devam et';
+
+  @override
+  String get partComplete => 'Bölüm tamamlandı!';
+
+  @override
+  String get allSectionsLinked => '3 kısmın hepsi ezberlendi ve bağlandı.';
+
+  @override
+  String get nextPart => 'Sonraki bölüm';
+
+  @override
+  String get repeatMutasawi => 'Yeniden ezberle (Mutasavi)';
+
+  @override
+  String get backToSurahs => 'Surelere dön';
+
+  @override
+  String get startRecallChallenge => 'Hatırlama testine başla';
+
+  @override
+  String get listenFullSurah => 'Surenin tamamını dinle';
+
+  @override
+  String recallTitle(String surah) {
+    return 'Tekrar – $surah';
+  }
+
+  @override
+  String get stepOrder => 'Sırala';
+
+  @override
+  String get stepNext => 'Sonraki ayet';
+
+  @override
+  String get stepDone => 'Bitti';
+
+  @override
+  String get dragToOrder => 'Ayetleri doğru sıraya sürükle';
+
+  @override
+  String get outOfOrder => 'Bazı ayetler sırasız. Düzeltip tekrar dene.';
+
+  @override
+  String get perfectRecall => 'Kusursuz hatırlama!';
+
+  @override
+  String get checkOrder => 'Sırayı kontrol et';
+
+  @override
+  String questionOf(int n, int total) {
+    return 'Soru $n/$total';
+  }
+
+  @override
+  String get whatComesNext => 'Bu ayetten sonra hangisi gelir?';
+
+  @override
+  String get recallComplete => 'Tekrar tamamlandı!';
+
+  @override
+  String get bothGamesDone => 'İki oyun da başarıyla tamamlandı.';
+
+  @override
+  String get privacyPolicy => 'Gizlilik Politikası';
+
+  @override
+  String get yourJourney => 'Yolculuğun';
+
+  @override
+  String get consistencyKey => 'Düzenlilik hıfzın anahtarıdır.';
+
+  @override
+  String get streakStartToday => 'Hıfz yolculuğunun ilk gününe başla.';
+
+  @override
+  String get streakKeepGoing => 'Bu bereketli tempoyu sürdür.';
+
+  @override
+  String get currentStreak => 'Mevcut seri';
+
+  @override
+  String get dailyTargetLabel => 'Günlük hedef';
+
+  @override
+  String get totalAyatMemorized => 'Toplam ezberlenen ayet';
+
+  @override
+  String get outOfQuranAyat => 'Kur\'an\'daki 6.236 ayetten';
+
+  @override
+  String get ofQuranCaps => 'KUR\'AN\'IN';
+
+  @override
+  String get needsReview => 'Tekrar gerekli';
+
+  @override
+  String surahPartLine(String surah, int part) {
+    return '$surah – Bölüm $part';
+  }
+
+  @override
+  String get startRecall => 'Tekrara başla';
+
+  @override
+  String get perSurahProgressCaps => 'SURE BAZINDA İLERLEME';
+
+  @override
+  String get memorizedLabel => 'Ezberlenen';
+
+  @override
+  String get partsCompletedLabel => 'Tamamlanan bölüm';
+
+  @override
+  String get emptyProgress => 'İlk ezberine Kütüphane sekmesinden başla';
+
+  @override
+  String surahN(int n) {
+    return 'Sure $n';
+  }
+
+  @override
+  String get supportTitle => 'Rasykh\'i destekle';
+
+  @override
+  String get supportBody =>
+      'Uygulama tamamen ücretsiz ve reklamsızdır. Her bağış, geliştirme ve hizmet masraflarına katkı sağlar ve dünya genelinde Kur\'an öğretimine destek olan bir sadaka-i câriye olur.';
+
+  @override
+  String get bankTransfer => 'Banka havalesi';
+
+  @override
+  String get supportRoadmap =>
+      'Yol haritası: Destek belli bir seviyeye ulaştığında, inşallah cihazlar arası bulut eşitleme, ezber takip paneli ve hıfz ile tekrarı geliştirecek başka özellikler ekleyeceğiz.';
+
+  @override
+  String copied(String label) {
+    return '$label kopyalandı';
+  }
+
+  @override
+  String get settings => 'Ayarlar';
+
+  @override
+  String get language => 'Dil';
+
+  @override
+  String get deviceLanguage => 'Cihaz dili';
+
+  @override
+  String get requireRecall => 'İstatistik için tekrar şartı';
+
+  @override
+  String get requireRecallDesc =>
+      'İlerleme istatistiklerinde yalnızca hatırlama testi tamamlanan bölümleri say.';
+
+  @override
+  String get dailyTargetDesc => 'Her gün ezberlemeyi hedeflediğin ayet sayısı.';
+
+  @override
+  String get maqamat => 'Makamlar';
+
+  @override
+  String get voiceQuiz => 'Sesli test';
+
+  @override
+  String get voiceQuizSoon => 'Sesli test yakında…';
+
+  @override
+  String get privacyBody =>
+      'Rasykh, ezber ilerlemeni yalnızca cihazında saklar. Hiçbir kişisel verini toplamaz, saklamaz ve harici sunuculara göndermeyiz.';
+
+  @override
+  String get privacyFullLink =>
+      'Gizlilik politikasının tamamı için bu bağlantıyı aç:';
+}

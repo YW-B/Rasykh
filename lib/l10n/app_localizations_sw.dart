@@ -1,0 +1,368 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Swahili (`sw`).
+class AppLocalizationsSw extends AppLocalizations {
+  AppLocalizationsSw([String locale = 'sw']) : super(locale);
+
+  @override
+  String get appNameCaps => 'RASYKH';
+
+  @override
+  String get navLibrary => 'Maktaba';
+
+  @override
+  String get navMemorize => 'Kuhifadhi';
+
+  @override
+  String get navVoice => 'Sauti';
+
+  @override
+  String get navProgress => 'Maendeleo';
+
+  @override
+  String dayStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'SIKU $count MFULULIZO',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get welcomePrefix => 'Karibu tena, ';
+
+  @override
+  String get welcomeName => 'Hafidh';
+
+  @override
+  String get searchHint => 'Tafuta sura…';
+
+  @override
+  String get noSearchResults => 'Hakuna sura inayolingana na utafutaji wako.';
+
+  @override
+  String get sectionInProgress => 'Inaendelea';
+
+  @override
+  String get sectionCompleted => 'Imekamilika';
+
+  @override
+  String get sectionNotStarted => 'Haijaanza';
+
+  @override
+  String get startMemorizing => 'Anza kuhifadhi';
+
+  @override
+  String get pickSurahToBegin => 'Chagua sura hapa chini ili kuanza';
+
+  @override
+  String continuePosition(int ayah, int part) {
+    return 'Aya $ayah • Sehemu $part';
+  }
+
+  @override
+  String get continueMemorizingCaps => 'ENDELEA KUHIFADHI';
+
+  @override
+  String ayatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'aya $count',
+      one: 'aya 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ayatWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'aya',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'siku',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String surahProgressLine(int memorized, int total, int done, int parts) {
+    return 'aya $memorized/$total · sehemu $done/$parts';
+  }
+
+  @override
+  String get meccan => 'ya Makka';
+
+  @override
+  String get medinan => 'ya Madina';
+
+  @override
+  String get mutasawiMethodCaps => 'MBINU YA MUTASAWI';
+
+  @override
+  String get chooseSurahToMemorize => 'Chagua sura ya kuhifadhi';
+
+  @override
+  String get mutasawiExplainer =>
+      'Kila sehemu imegawanywa katika vipande 3 sawa kwa marudio yaliyopangwa.';
+
+  @override
+  String get linkSection1 => 'Unganisha kipande 1';
+
+  @override
+  String get linkSections12 => 'Unganisha vipande 1 na 2';
+
+  @override
+  String get linkAllSections => 'Unganisha vipande vyote 3';
+
+  @override
+  String get chooseAPartCaps => 'CHAGUA SEHEMU';
+
+  @override
+  String partsSummary(int ayat, int parts) {
+    return 'Aya: $ayat · Sehemu: $parts (hadi aya 10 kila moja)';
+  }
+
+  @override
+  String partN(int n) {
+    return 'Sehemu $n';
+  }
+
+  @override
+  String sectionN(int n) {
+    return 'Kipande $n';
+  }
+
+  @override
+  String ayahRange(int start, int end) {
+    return 'Aya $start–$end';
+  }
+
+  @override
+  String get recallDone => 'Kukumbuka ✓';
+
+  @override
+  String get splitIntoThree => 'zimegawanywa katika vipande 3';
+
+  @override
+  String get emptyRange => '(tupu)';
+
+  @override
+  String get tarmeezTitle => 'Tarmeez (vidokezo vya emoji)';
+
+  @override
+  String tarmeezPartEmojis(int n) {
+    return 'Emoji za sehemu $n';
+  }
+
+  @override
+  String get tarmeezCue => 'Kidokezo';
+
+  @override
+  String drillTitle(int section, int ayah) {
+    return 'Kipande $section — Aya $ayah';
+  }
+
+  @override
+  String get tapHint =>
+      'Soma aya, kisha bonyeza kitufe mara moja kwa kila usomaji';
+
+  @override
+  String get linkInstructions =>
+      'Soma kwa moyo vipande vilivyokamilika pamoja ili kuimarisha muunganiko kati ya aya.';
+
+  @override
+  String get completeAndContinue => 'Kamilisha na endelea';
+
+  @override
+  String get partComplete => 'Sehemu imekamilika!';
+
+  @override
+  String get allSectionsLinked =>
+      'Vipande vyote 3 vimehifadhiwa na kuunganishwa.';
+
+  @override
+  String get nextPart => 'Sehemu inayofuata';
+
+  @override
+  String get repeatMutasawi => 'Hifadhi tena (Mutasawi)';
+
+  @override
+  String get backToSurahs => 'Rudi kwenye sura';
+
+  @override
+  String get startRecallChallenge => 'Anza changamoto ya kukumbuka';
+
+  @override
+  String get listenFullSurah => 'Sikiliza sura nzima';
+
+  @override
+  String recallTitle(String surah) {
+    return 'Kukumbuka – $surah';
+  }
+
+  @override
+  String get stepOrder => 'Panga';
+
+  @override
+  String get stepNext => 'Aya inayofuata';
+
+  @override
+  String get stepDone => 'Imekwisha';
+
+  @override
+  String get dragToOrder => 'Buruta aya kwenye mpangilio sahihi';
+
+  @override
+  String get outOfOrder =>
+      'Baadhi ya aya hazipo kwenye mpangilio. Rekebisha ujaribu tena.';
+
+  @override
+  String get perfectRecall => 'Umekumbuka kikamilifu!';
+
+  @override
+  String get checkOrder => 'Kagua mpangilio';
+
+  @override
+  String questionOf(int n, int total) {
+    return 'Swali $n kati ya $total';
+  }
+
+  @override
+  String get whatComesNext => 'Ni aya gani inayofuata hii?';
+
+  @override
+  String get recallComplete => 'Kukumbuka kumekamilika!';
+
+  @override
+  String get bothGamesDone => 'Michezo yote miwili imekamilika kwa mafanikio.';
+
+  @override
+  String get privacyPolicy => 'Sera ya Faragha';
+
+  @override
+  String get yourJourney => 'Safari yako';
+
+  @override
+  String get consistencyKey => 'Uthabiti ndio ufunguo wa kuhifadhi.';
+
+  @override
+  String get streakStartToday =>
+      'Anza siku ya kwanza ya safari yako ya kuhifadhi.';
+
+  @override
+  String get streakKeepGoing => 'Endelea na mwendo huu uliobarikiwa.';
+
+  @override
+  String get currentStreak => 'Mfululizo wa sasa';
+
+  @override
+  String get dailyTargetLabel => 'Lengo la kila siku';
+
+  @override
+  String get totalAyatMemorized => 'Jumla ya aya zilizohifadhiwa';
+
+  @override
+  String get outOfQuranAyat => 'kati ya aya 6,236 za Qur\'an';
+
+  @override
+  String get ofQuranCaps => 'YA QUR\'AN';
+
+  @override
+  String get needsReview => 'Inahitaji marudio';
+
+  @override
+  String surahPartLine(String surah, int part) {
+    return '$surah – Sehemu $part';
+  }
+
+  @override
+  String get startRecall => 'Anza kukumbuka';
+
+  @override
+  String get perSurahProgressCaps => 'MAENDELEO KWA KILA SURA';
+
+  @override
+  String get memorizedLabel => 'Imehifadhiwa';
+
+  @override
+  String get partsCompletedLabel => 'Sehemu zilizokamilika';
+
+  @override
+  String get emptyProgress =>
+      'Anza kuhifadhi kwa mara ya kwanza kutoka kichupo cha Maktaba';
+
+  @override
+  String surahN(int n) {
+    return 'Sura $n';
+  }
+
+  @override
+  String get supportTitle => 'Saidia Rasykh';
+
+  @override
+  String get supportBody =>
+      'Programu hii ni bure kabisa na haina matangazo. Mchango wowote utasaidia gharama za uundaji na huduma, na ni sadaka inayoendelea kwa ajili ya kufundisha Qur\'an duniani kote.';
+
+  @override
+  String get bankTransfer => 'Uhamisho wa benki';
+
+  @override
+  String get supportRoadmap =>
+      'Mpango ujao: msaada ukifikia kiwango fulani, Mungu akipenda tutaongeza usawazishaji wa wingu kati ya vifaa, dashibodi ya kuhifadhi na vipengele vingine vya kuboresha kuhifadhi na marudio yako.';
+
+  @override
+  String copied(String label) {
+    return '$label imenakiliwa';
+  }
+
+  @override
+  String get settings => 'Mipangilio';
+
+  @override
+  String get language => 'Lugha';
+
+  @override
+  String get deviceLanguage => 'Lugha ya kifaa';
+
+  @override
+  String get requireRecall => 'Hitaji kukumbuka kwa takwimu';
+
+  @override
+  String get requireRecallDesc =>
+      'Hesabu kwenye takwimu sehemu zilizokamilisha changamoto ya kukumbuka pekee.';
+
+  @override
+  String get dailyTargetDesc => 'Idadi ya aya unazolenga kuhifadhi kila siku.';
+
+  @override
+  String get maqamat => 'Maqamat';
+
+  @override
+  String get voiceQuiz => 'Jaribio la sauti';
+
+  @override
+  String get voiceQuizSoon => 'Jaribio la sauti linakuja hivi karibuni…';
+
+  @override
+  String get privacyBody =>
+      'Rasykh huhifadhi maendeleo yako ya kuhifadhi kwenye kifaa chako pekee. Hatukusanyi, hatuhifadhi wala kutuma data yako binafsi kwenye seva yoyote ya nje.';
+
+  @override
+  String get privacyFullLink =>
+      'Kusoma sera kamili ya faragha, fungua kiungo hiki:';
+}

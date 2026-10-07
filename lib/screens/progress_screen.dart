@@ -8,6 +8,7 @@ import '../data/quran_repository.dart';
 import '../data/mutasawi_logic.dart';
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
+import '../l10n/l10n.dart';
 import 'mutasawi_session_screen.dart';
 import 'privacy_policy_screen.dart';
 import 'recall_challenge_screen.dart';
@@ -82,8 +83,10 @@ class _ProgressScreenState extends State<ProgressScreen> {
           ],
           if (items.isEmpty) _buildEmptyState(),
           const SizedBox(height: 16),
-          _buildSupportCard(),
-          const SizedBox(height: 16),
+          if (_showDonations) ...[
+            _buildSupportCard(),
+            const SizedBox(height: 16),
+          ],
           InkWell(
             onTap: () {
               Navigator.of(context).push(
@@ -102,8 +105,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
                   ),
                   const SizedBox(width: 12),
                   Text(
-                    'Privacy Policy',
-                    style: GoogleFonts.inter(
+                    context.l10n.privacyPolicy,
+                    style: uiText(
+                      context,
                       color: AppColors.emerald100,
                       fontSize: 15,
                     ),
@@ -126,13 +130,14 @@ class _ProgressScreenState extends State<ProgressScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Your Journey',
-                style: GoogleFonts.amiri(color: Colors.white, fontSize: 28),
+                context.l10n.yourJourney,
+                style: uiText(context, color: Colors.white, fontSize: 26),
               ),
               const SizedBox(height: 4),
               Text(
-                'Consistency is the key to Hifz.',
-                style: GoogleFonts.inter(
+                context.l10n.consistencyKey,
+                style: uiText(
+                  context,
                   color: AppColors.emerald100.withValues(alpha: 0.50),
                   fontSize: 14,
                 ),
@@ -159,8 +164,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
   Widget _buildStreakCard(ProgressStats stats) {
     final days = stats.streakDays;
     final subtitle = days == 0
-        ? 'ابدأ اليوم الأول من رحلتك مع الحفظ.'
-        : 'استمر على هذا الإيقاع المبارك.';
+        ? context.l10n.streakStartToday
+        : context.l10n.streakKeepGoing;
 
     return GlassPanel(
       borderRadius: 24,
@@ -193,8 +198,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
                   ),
                   const SizedBox(width: 12),
                   Text(
-                    'Current Streak',
-                    style: GoogleFonts.inter(
+                    context.l10n.currentStreak,
+                    style: uiText(
+                      context,
                       color: AppColors.emerald100,
                       fontWeight: FontWeight.w500,
                     ),
@@ -213,8 +219,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
                       ),
                     ),
                     TextSpan(
-                      text: 'Days',
-                      style: GoogleFonts.inter(
+                      text: context.l10n.daysWord(days),
+                      style: uiText(
+                        context,
                         color: AppColors.emerald200.withValues(alpha: 0.50),
                         fontSize: 16,
                         fontWeight: FontWeight.w300,
@@ -226,10 +233,10 @@ class _ProgressScreenState extends State<ProgressScreen> {
               const SizedBox(height: 4),
               Text(
                 subtitle,
-                textDirection: TextDirection.rtl,
-                style: GoogleFonts.scheherazadeNew(
+                style: uiText(
+                  context,
                   color: AppColors.emerald100.withValues(alpha: 0.50),
-                  fontSize: 15,
+                  fontSize: 13,
                 ),
               ),
             ],
@@ -252,11 +259,11 @@ class _ProgressScreenState extends State<ProgressScreen> {
           ),
           const SizedBox(width: 6),
           Text(
-            'الهدف اليومي: ${_progress.dailyTargetAyat} آية',
-            textDirection: TextDirection.rtl,
-            style: GoogleFonts.scheherazadeNew(
+            '${context.l10n.dailyTargetLabel}: ${context.l10n.ayatCount(_progress.dailyTargetAyat)}',
+            style: uiText(
+              context,
               color: AppColors.emerald200.withValues(alpha: 0.50),
-              fontSize: 15,
+              fontSize: 13,
             ),
           ),
         ],
@@ -276,11 +283,11 @@ class _ProgressScreenState extends State<ProgressScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'إجمالي الآيات المحفوظة',
-                  textDirection: TextDirection.rtl,
-                  style: GoogleFonts.scheherazadeNew(
+                  context.l10n.totalAyatMemorized,
+                  style: uiText(
+                    context,
                     color: AppColors.emerald100,
-                    fontSize: 16,
+                    fontSize: 14,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -291,11 +298,11 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'من مجموع ٦٢٣٦ آية تقريبًا',
-                  textDirection: TextDirection.rtl,
-                  style: GoogleFonts.scheherazadeNew(
+                  context.l10n.outOfQuranAyat,
+                  style: uiText(
+                    context,
                     color: AppColors.emerald100.withValues(alpha: 0.40),
-                    fontSize: 13,
+                    fontSize: 12,
                   ),
                 ),
               ],
@@ -312,15 +319,17 @@ class _ProgressScreenState extends State<ProgressScreen> {
                   children: [
                     Text(
                       '${(percent * 100).toStringAsFixed(1)}%',
-                      style: GoogleFonts.inter(
+                      style: uiText(
+                        context,
                         color: Colors.white,
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     Text(
-                      'OF QUR\'AN',
-                      style: GoogleFonts.inter(
+                      context.l10n.ofQuranCaps,
+                      style: uiText(
+                        context,
                         color: AppColors.emerald200.withValues(alpha: 0.50),
                         fontSize: 8,
                         letterSpacing: 1,
@@ -349,12 +358,12 @@ class _ProgressScreenState extends State<ProgressScreen> {
               Icon(Icons.psychology, size: 18, color: AppColors.amber400),
               const SizedBox(width: 8),
               Text(
-                'تحتاج إلى مراجعة',
-                textDirection: TextDirection.rtl,
-                style: GoogleFonts.scheherazadeNew(
+                context.l10n.needsReview,
+                style: uiText(
+                  context,
                   color: AppColors.emerald100,
                   fontWeight: FontWeight.w700,
-                  fontSize: 16,
+                  fontSize: 14,
                 ),
               ),
             ],
@@ -362,7 +371,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
           const SizedBox(height: 14),
           ...chunks.map((cp) {
             final surah = QuranRepository().getSurah(cp.surahNumber);
-            final name = surah?.name ?? 'Surah ${cp.surahNumber}';
+            final name = surah != null
+                ? surahTitle(context, surah)
+                : context.l10n.surahN(cp.surahNumber);
             return Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: GestureDetector(
@@ -411,20 +422,23 @@ class _ProgressScreenState extends State<ProgressScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'سورة $name – المقطع رقم ${cp.chunkIndex + 1}',
-                              textDirection: TextDirection.rtl,
-                              style: GoogleFonts.scheherazadeNew(
+                              context.l10n.surahPartLine(
+                                name,
+                                cp.chunkIndex + 1,
+                              ),
+                              style: uiText(
+                                context,
                                 color: Colors.white,
-                                fontSize: 15,
+                                fontSize: 14,
                               ),
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              'بدء التذكّر',
-                              textDirection: TextDirection.rtl,
-                              style: GoogleFonts.scheherazadeNew(
+                              context.l10n.startRecall,
+                              style: uiText(
+                                context,
                                 color: AppColors.emerald400,
-                                fontSize: 13,
+                                fontSize: 12,
                               ),
                             ),
                           ],
@@ -449,8 +463,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
   // ---- Per-surah progress ----
   Widget _buildSurahProgressHeader() {
     return Text(
-      'PER-SURAH PROGRESS',
-      style: GoogleFonts.inter(
+      context.l10n.perSurahProgressCaps,
+      style: uiText(
+        context,
         color: AppColors.emerald200.withValues(alpha: 0.40),
         fontSize: 11,
         letterSpacing: 2,
@@ -461,7 +476,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
   Widget _buildSurahCard(SurahProgress p) {
     final surah = QuranRepository().getSurah(p.surahNumber);
-    final name = surah?.name ?? 'Surah ${p.surahNumber}';
+    final name = surah != null
+        ? surahTitle(context, surah)
+        : context.l10n.surahN(p.surahNumber);
     final totalAyat = surah?.ayat.length ?? 1;
     final fraction = (p.totalAyatMemorized / totalAyat).clamp(0.0, 1.0);
 
@@ -486,12 +503,13 @@ class _ProgressScreenState extends State<ProgressScreen> {
                 Expanded(
                   child: Text(
                     name,
-                    style: GoogleFonts.amiri(color: Colors.white, fontSize: 16),
+                    style: uiText(context, color: Colors.white, fontSize: 15),
                   ),
                 ),
                 Text(
                   '${(fraction * 100).toInt()}%',
-                  style: GoogleFonts.inter(
+                  style: uiText(
+                    context,
                     color: AppColors.emerald400,
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -512,11 +530,11 @@ class _ProgressScreenState extends State<ProgressScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              'تم حفظ ${p.totalAyatMemorized} آية  •  عدد الصفحات المكتملة: ${p.chunksCompleted}',
-              textDirection: TextDirection.rtl,
-              style: GoogleFonts.scheherazadeNew(
+              '${context.l10n.memorizedLabel}: ${context.l10n.ayatCount(p.totalAyatMemorized)}  •  ${context.l10n.partsCompletedLabel}: ${p.chunksCompleted}',
+              style: uiText(
+                context,
                 color: AppColors.emerald100.withValues(alpha: 0.40),
-                fontSize: 13,
+                fontSize: 12,
               ),
             ),
           ],
@@ -539,11 +557,12 @@ class _ProgressScreenState extends State<ProgressScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            'ابدأ حفظك الأول من تبويب المكتبة',
-            textDirection: TextDirection.rtl,
-            style: GoogleFonts.scheherazadeNew(
+            context.l10n.emptyProgress,
+            textAlign: TextAlign.center,
+            style: uiText(
+              context,
               color: AppColors.emerald100.withValues(alpha: 0.50),
-              fontSize: 16,
+              fontSize: 14,
             ),
           ),
         ],
@@ -552,6 +571,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
   }
 
   // ---- Support / Donation Card ----
+  // Hidden for the first Play Store release (payments policy review risk).
+  static const bool _showDonations = false;
+
   Widget _buildSupportCard() {
     return GlassPanel(
       borderRadius: 24,
@@ -560,27 +582,27 @@ class _ProgressScreenState extends State<ProgressScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '\u062f\u0639\u0645 \u062a\u0637\u0628\u064a\u0642 \u0631\u0627\u0633\u062e',
-            textDirection: TextDirection.rtl,
-            style: GoogleFonts.scheherazadeNew(
+            context.l10n.supportTitle,
+            style: uiText(
+              context,
               color: Colors.white,
-              fontSize: 18,
+              fontSize: 16,
               fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 8),
           Text(
-            '\u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0645\u062c\u0627\u0646\u064a \u0628\u0627\u0644\u0643\u0627\u0645\u0644 \u0648\u0628\u062f\u0648\u0646 \u0625\u0639\u0644\u0627\u0646\u0627\u062a. \u0623\u064a \u062a\u0628\u0631\u0639 \u062a\u062f\u0639\u0645\u0647 \u0644\u0646\u0627 \u064a\u064f\u0635\u0631\u0641 \u0628\u0625\u0630\u0646 \u0627\u0644\u0644\u0647 \u0641\u064a \u0633\u062f\u0627\u062f \u062a\u0643\u0627\u0644\u064a\u0641 \u062a\u0637\u0648\u064a\u0631 \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0648\u062e\u062f\u0645\u0627\u062a\u0647\u060c \u0648\u0641\u064a \u0635\u062f\u0642\u0629 \u062c\u0627\u0631\u064a\u0629 \u0644\u062f\u0639\u0645 \u062a\u0639\u0644\u064a\u0645 \u0627\u0644\u0642\u0631\u0622\u0646 \u062d\u0648\u0644 \u0627\u0644\u0639\u0627\u0644\u0645.',
-            textDirection: TextDirection.rtl,
-            style: GoogleFonts.scheherazadeNew(
+            context.l10n.supportBody,
+            style: uiText(
+              context,
               color: AppColors.emerald100.withValues(alpha: 0.70),
-              fontSize: 15,
+              fontSize: 13,
             ),
           ),
           const SizedBox(height: 16),
           _donationRow(
             icon: Icons.account_balance,
-            label: '\u062a\u062d\u0648\u064a\u0644 \u0628\u0646\u0643\u064a',
+            label: context.l10n.bankTransfer,
             value: '5330383000001966',
           ),
           const SizedBox(height: 10),
@@ -598,11 +620,11 @@ class _ProgressScreenState extends State<ProgressScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            '\u062e\u0627\u0631\u0637\u0629 \u0627\u0644\u0637\u0631\u064a\u0642: \u0639\u0646\u062f \u0648\u0635\u0648\u0644 \u0627\u0644\u062f\u0639\u0645 \u0625\u0644\u0649 \u062d\u062f \u0645\u0639\u064a\u0651\u0646 \u0633\u0646\u0636\u064a\u0641 \u0628\u0625\u0630\u0646 \u0627\u0644\u0644\u0647 \u0645\u0632\u0627\u0645\u0646\u0629 \u0633\u062d\u0627\u0628\u064a\u0629 \u0628\u064a\u0646 \u0627\u0644\u0623\u062c\u0647\u0632\u0629\u060c \u0644\u0648\u062d\u0629 \u0645\u062a\u0627\u0628\u0639\u0629 \u0644\u0644\u062d\u0641\u0638\u060c \u0648\u0645\u0632\u0627\u064a\u0627 \u0623\u062e\u0631\u0649 \u0644\u062a\u062d\u0633\u064a\u0646 \u062a\u062c\u0631\u0628\u062a\u0643 \u0645\u0639 \u0627\u0644\u062d\u0641\u0638 \u0648\u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629.',
-            textDirection: TextDirection.rtl,
-            style: GoogleFonts.scheherazadeNew(
+            context.l10n.supportRoadmap,
+            style: uiText(
+              context,
               color: AppColors.emerald100.withValues(alpha: 0.70),
-              fontSize: 14,
+              fontSize: 12,
             ),
           ),
         ],
@@ -628,7 +650,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('\u062a\u0645 \u0646\u0633\u062e $label'),
+                content: Text(context.l10n.copied(label)),
                 duration: const Duration(seconds: 2),
               ),
             );
@@ -645,16 +667,13 @@ class _ProgressScreenState extends State<ProgressScreen> {
               children: [
                 Text(
                   label,
-                  textDirection: TextDirection.rtl,
-                  style: GoogleFonts.scheherazadeNew(
-                    color: Colors.white,
-                    fontSize: 15,
-                  ),
+                  style: uiText(context, color: Colors.white, fontSize: 14),
                 ),
                 Text(
                   value,
                   textDirection: TextDirection.ltr,
-                  style: GoogleFonts.inter(
+                  style: uiText(
+                    context,
                     color: AppColors.emerald100.withValues(alpha: 0.80),
                     fontSize: 13,
                   ),

@@ -4,6 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
+import '../l10n/l10n.dart';
 import '../constants/urls.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
@@ -33,8 +34,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      'Privacy Policy',
-                      style: GoogleFonts.inter(
+                      context.l10n.privacyPolicy,
+                      style: uiText(
+                        context,
                         color: Colors.white,
                         fontSize: 18,
                         fontWeight: FontWeight.w500,
@@ -53,21 +55,21 @@ class PrivacyPolicyScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
-                          'سياسة الخصوصية',
-                          textDirection: TextDirection.rtl,
+                          context.l10n.privacyPolicy,
                           textAlign: TextAlign.start,
-                          style: GoogleFonts.scheherazadeNew(
+                          style: uiText(
+                            context,
                             color: Colors.white,
-                            fontSize: 22,
+                            fontSize: 19,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'يقوم تطبيق راسخ بتخزين تقدمك في الحفظ محلياً على جهازك. لا نقوم بجمع أو تخزين أي بيانات شخصية لك أو إرسالها إلى أي خوادم خارجية.',
-                          textDirection: TextDirection.rtl,
+                          context.l10n.privacyBody,
                           textAlign: TextAlign.start,
-                          style: GoogleFonts.inter(
+                          style: uiText(
+                            context,
                             color: AppColors.emerald100.withValues(alpha: 0.8),
                             fontSize: 14,
                             height: 1.6,
@@ -75,10 +77,10 @@ class PrivacyPolicyScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 16),
                         Text(
-                          'للاطلاع على سياسة الخصوصية كاملة، يرجى فتح الرابط التالي:',
-                          textDirection: TextDirection.rtl,
+                          context.l10n.privacyFullLink,
                           textAlign: TextAlign.start,
-                          style: GoogleFonts.inter(
+                          style: uiText(
+                            context,
                             color: AppColors.emerald100.withValues(alpha: 0.8),
                             fontSize: 14,
                             height: 1.6,

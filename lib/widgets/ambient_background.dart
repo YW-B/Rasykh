@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
@@ -145,6 +146,7 @@ class _Particle extends StatefulWidget {
 class _ParticleState extends State<_Particle>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
+  Timer? _startTimer;
 
   @override
   void initState() {
@@ -156,7 +158,7 @@ class _ParticleState extends State<_Particle>
 
     // Stagger start via delay, then loop forever.
     if (widget.config.delaySeconds > 0) {
-      Future.delayed(Duration(seconds: widget.config.delaySeconds), () {
+      _startTimer = Timer(Duration(seconds: widget.config.delaySeconds), () {
         if (mounted) {
           _controller.repeat();
         }
@@ -168,6 +170,7 @@ class _ParticleState extends State<_Particle>
 
   @override
   void dispose() {
+    _startTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }

@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../data/quran_repository.dart';
 import '../data/mutasawi_logic.dart';
@@ -220,8 +221,9 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              'Recall – ${widget.surah.name}',
-              style: GoogleFonts.inter(
+              context.l10n.recallTitle(surahTitle(context, widget.surah)),
+              style: uiText(
+                context,
                 color: Colors.white,
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
@@ -235,7 +237,11 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
   }
 
   Widget _buildStepIndicator() {
-    final steps = ['Order Ayat', 'Next Ayah', 'Done'];
+    final steps = [
+      context.l10n.stepOrder,
+      context.l10n.stepNext,
+      context.l10n.stepDone,
+    ];
     final currentIdx = _step == _RecallStep.gameA
         ? 0
         : (_step == _RecallStep.gameB ? 1 : 2);
@@ -263,7 +269,8 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
                 const SizedBox(height: 4),
                 Text(
                   steps[i],
-                  style: GoogleFonts.inter(
+                  style: uiText(
+                    context,
                     color: isActive || isDone
                         ? AppColors.emerald200
                         : AppColors.emerald100.withValues(alpha: 0.30),
@@ -300,8 +307,9 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Drag the ayat into the correct order',
-          style: GoogleFonts.inter(
+          context.l10n.dragToOrder,
+          style: uiText(
+            context,
             color: AppColors.emerald100.withValues(alpha: 0.50),
             fontSize: 13,
           ),
@@ -374,8 +382,9 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
-              'Some ayat are out of order. Adjust and try again.',
-              style: GoogleFonts.inter(
+              context.l10n.outOfOrder,
+              style: uiText(
+                context,
                 color: Colors.redAccent.withValues(alpha: 0.80),
                 fontSize: 13,
               ),
@@ -394,8 +403,9 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  'Perfect recall!',
-                  style: GoogleFonts.inter(
+                  context.l10n.perfectRecall,
+                  style: uiText(
+                    context,
                     color: AppColors.emerald400,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -428,8 +438,9 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
                     ),
                     alignment: Alignment.center,
                     child: Text(
-                      'Check Order',
-                      style: GoogleFonts.inter(
+                      context.l10n.checkOrder,
+                      style: uiText(
+                        context,
                         color: Colors.white,
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
@@ -471,8 +482,9 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
         children: [
           // Progress label
           Text(
-            'Question ${_questionIndex + 1} of ${_questions.length}',
-            style: GoogleFonts.inter(
+            context.l10n.questionOf(_questionIndex + 1, _questions.length),
+            style: uiText(
+              context,
               color: AppColors.emerald200.withValues(alpha: 0.50),
               fontSize: 12,
               fontWeight: FontWeight.w500,
@@ -499,8 +511,9 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
             child: Column(
               children: [
                 Text(
-                  'What comes after this ayah?',
-                  style: GoogleFonts.inter(
+                  context.l10n.whatComesNext,
+                  style: uiText(
+                    context,
                     color: AppColors.emerald200.withValues(alpha: 0.50),
                     fontSize: 12,
                   ),
@@ -571,7 +584,8 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
                         alignment: Alignment.center,
                         child: Text(
                           String.fromCharCode(65 + i), // A, B, C
-                          style: GoogleFonts.inter(
+                          style: uiText(
+                            context,
                             color: AppColors.emerald200,
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -647,15 +661,17 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
           ),
           const SizedBox(height: 28),
           Text(
-            'Recall Complete!',
-            style: GoogleFonts.amiri(color: Colors.white, fontSize: 28),
+            context.l10n.recallComplete,
+            style: uiText(context, color: Colors.white, fontSize: 24),
           ),
           const SizedBox(height: 8),
           Text(
-            '${widget.surah.name} — ${widget.chunk.rangeLabel}\n'
-            'Both games finished successfully.',
+            '${surahTitle(context, widget.surah)} — '
+            '${context.l10n.ayahRange(widget.chunk.ayat.first.number, widget.chunk.ayat.last.number)}\n'
+            '${context.l10n.bothGamesDone}',
             textAlign: TextAlign.center,
-            style: GoogleFonts.inter(
+            style: uiText(
+              context,
               color: AppColors.emerald100.withValues(alpha: 0.50),
               fontSize: 14,
             ),
@@ -676,8 +692,9 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
                 ],
               ),
               child: Text(
-                'Back to Surahs',
-                style: GoogleFonts.inter(
+                context.l10n.backToSurahs,
+                style: uiText(
+                  context,
                   color: Colors.white,
                   fontSize: 15,
                   fontWeight: FontWeight.w600,

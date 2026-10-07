@@ -4,6 +4,7 @@ import 'package:just_audio/just_audio.dart';
 
 import '../services/audio_service.dart';
 import '../theme/app_theme.dart';
+import '../l10n/l10n.dart';
 
 class SurahAudioPlayer extends StatefulWidget {
   final int surahNumber;
@@ -113,11 +114,11 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        '\u0627\u0633\u062a\u0645\u0639 \u0644\u0644\u0633\u0648\u0631\u0629 \u0643\u0627\u0645\u0644\u0629',
-                        textDirection: TextDirection.rtl,
-                        style: GoogleFonts.scheherazadeNew(
+                        context.l10n.listenFullSurah,
+                        style: uiText(
+                          context,
                           color: AppColors.emerald100.withValues(alpha: 0.85),
-                          fontSize: 15,
+                          fontSize: 13,
                         ),
                       ),
                     ),

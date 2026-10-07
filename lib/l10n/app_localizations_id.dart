@@ -1,0 +1,368 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Indonesian (`id`).
+class AppLocalizationsId extends AppLocalizations {
+  AppLocalizationsId([String locale = 'id']) : super(locale);
+
+  @override
+  String get appNameCaps => 'RASYKH';
+
+  @override
+  String get navLibrary => 'Pustaka';
+
+  @override
+  String get navMemorize => 'Hafalan';
+
+  @override
+  String get navVoice => 'Suara';
+
+  @override
+  String get navProgress => 'Kemajuan';
+
+  @override
+  String dayStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count HARI BERTURUT-TURUT',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get welcomePrefix => 'Selamat datang kembali, ';
+
+  @override
+  String get welcomeName => 'Hafiz';
+
+  @override
+  String get searchHint => 'Cari surah…';
+
+  @override
+  String get noSearchResults =>
+      'Tidak ada surah yang cocok dengan pencarian Anda.';
+
+  @override
+  String get sectionInProgress => 'Sedang dihafal';
+
+  @override
+  String get sectionCompleted => 'Selesai';
+
+  @override
+  String get sectionNotStarted => 'Belum dimulai';
+
+  @override
+  String get startMemorizing => 'Mulai menghafal';
+
+  @override
+  String get pickSurahToBegin => 'Pilih surah di bawah untuk memulai';
+
+  @override
+  String continuePosition(int ayah, int part) {
+    return 'Ayat $ayah • Bagian $part';
+  }
+
+  @override
+  String get continueMemorizingCaps => 'LANJUTKAN HAFALAN';
+
+  @override
+  String ayatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ayat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ayatWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ayat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String surahProgressLine(int memorized, int total, int done, int parts) {
+    return '$memorized/$total ayat · $done/$parts bagian';
+  }
+
+  @override
+  String get meccan => 'Makkiyah';
+
+  @override
+  String get medinan => 'Madaniyah';
+
+  @override
+  String get mutasawiMethodCaps => 'METODE MUTASAWI';
+
+  @override
+  String get chooseSurahToMemorize => 'Pilih surah untuk dihafal';
+
+  @override
+  String get mutasawiExplainer =>
+      'Setiap bagian dibagi menjadi 3 segmen yang sama untuk muraja\'ah yang terstruktur.';
+
+  @override
+  String get linkSection1 => 'Sambungkan segmen 1';
+
+  @override
+  String get linkSections12 => 'Sambungkan segmen 1 & 2';
+
+  @override
+  String get linkAllSections => 'Sambungkan ketiga segmen';
+
+  @override
+  String get chooseAPartCaps => 'PILIH BAGIAN';
+
+  @override
+  String partsSummary(int ayat, int parts) {
+    return 'Ayat: $ayat · Bagian: $parts (maks. 10 ayat per bagian)';
+  }
+
+  @override
+  String partN(int n) {
+    return 'Bagian $n';
+  }
+
+  @override
+  String sectionN(int n) {
+    return 'Segmen $n';
+  }
+
+  @override
+  String ayahRange(int start, int end) {
+    return 'Ayat $start–$end';
+  }
+
+  @override
+  String get recallDone => 'Murajaah ✓';
+
+  @override
+  String get splitIntoThree => 'dibagi menjadi 3 segmen';
+
+  @override
+  String get emptyRange => '(kosong)';
+
+  @override
+  String get tarmeezTitle => 'Tarmeez (petunjuk emoji)';
+
+  @override
+  String tarmeezPartEmojis(int n) {
+    return 'Emoji bagian $n';
+  }
+
+  @override
+  String get tarmeezCue => 'Petunjuk hafalan';
+
+  @override
+  String drillTitle(int section, int ayah) {
+    return 'Segmen $section — Ayat $ayah';
+  }
+
+  @override
+  String get tapHint =>
+      'Baca ayatnya, lalu tekan tombol sekali setiap kali membaca';
+
+  @override
+  String get linkInstructions =>
+      'Bacalah segmen yang sudah selesai secara berurutan dari hafalan untuk menguatkan sambungan antarayat.';
+
+  @override
+  String get completeAndContinue => 'Selesai & lanjutkan';
+
+  @override
+  String get partComplete => 'Bagian selesai!';
+
+  @override
+  String get allSectionsLinked =>
+      'Ketiga segmen telah dihafal dan disambungkan.';
+
+  @override
+  String get nextPart => 'Bagian berikutnya';
+
+  @override
+  String get repeatMutasawi => 'Hafal ulang (Mutasawi)';
+
+  @override
+  String get backToSurahs => 'Kembali ke daftar surah';
+
+  @override
+  String get startRecallChallenge => 'Mulai tantangan murajaah';
+
+  @override
+  String get listenFullSurah => 'Dengarkan surah lengkap';
+
+  @override
+  String recallTitle(String surah) {
+    return 'Murajaah – $surah';
+  }
+
+  @override
+  String get stepOrder => 'Urutkan';
+
+  @override
+  String get stepNext => 'Ayat berikutnya';
+
+  @override
+  String get stepDone => 'Selesai';
+
+  @override
+  String get dragToOrder => 'Seret ayat ke urutan yang benar';
+
+  @override
+  String get outOfOrder =>
+      'Beberapa ayat belum berurutan. Perbaiki dan coba lagi.';
+
+  @override
+  String get perfectRecall => 'Hafalan sempurna!';
+
+  @override
+  String get checkOrder => 'Periksa urutan';
+
+  @override
+  String questionOf(int n, int total) {
+    return 'Soal $n dari $total';
+  }
+
+  @override
+  String get whatComesNext => 'Ayat apa yang datang setelah ini?';
+
+  @override
+  String get recallComplete => 'Murajaah selesai!';
+
+  @override
+  String get bothGamesDone => 'Kedua permainan berhasil diselesaikan.';
+
+  @override
+  String get privacyPolicy => 'Kebijakan Privasi';
+
+  @override
+  String get yourJourney => 'Perjalanan Anda';
+
+  @override
+  String get consistencyKey => 'Konsistensi adalah kunci hafalan.';
+
+  @override
+  String get streakStartToday =>
+      'Mulailah hari pertama perjalanan hafalan Anda.';
+
+  @override
+  String get streakKeepGoing => 'Pertahankan ritme yang diberkahi ini.';
+
+  @override
+  String get currentStreak => 'Rangkaian saat ini';
+
+  @override
+  String get dailyTargetLabel => 'Target harian';
+
+  @override
+  String get totalAyatMemorized => 'Total ayat yang dihafal';
+
+  @override
+  String get outOfQuranAyat => 'dari 6.236 ayat Al-Qur\'an';
+
+  @override
+  String get ofQuranCaps => 'DARI AL-QUR\'AN';
+
+  @override
+  String get needsReview => 'Perlu murajaah';
+
+  @override
+  String surahPartLine(String surah, int part) {
+    return '$surah – Bagian $part';
+  }
+
+  @override
+  String get startRecall => 'Mulai murajaah';
+
+  @override
+  String get perSurahProgressCaps => 'KEMAJUAN PER SURAH';
+
+  @override
+  String get memorizedLabel => 'Dihafal';
+
+  @override
+  String get partsCompletedLabel => 'Bagian selesai';
+
+  @override
+  String get emptyProgress => 'Mulai hafalan pertama Anda dari tab Pustaka';
+
+  @override
+  String surahN(int n) {
+    return 'Surah $n';
+  }
+
+  @override
+  String get supportTitle => 'Dukung Rasykh';
+
+  @override
+  String get supportBody =>
+      'Aplikasi ini sepenuhnya gratis dan tanpa iklan. Setiap donasi membantu biaya pengembangan dan layanan, serta menjadi sedekah jariyah untuk pembelajaran Al-Qur\'an di seluruh dunia.';
+
+  @override
+  String get bankTransfer => 'Transfer bank';
+
+  @override
+  String get supportRoadmap =>
+      'Rencana ke depan: jika dukungan mencapai tingkat tertentu, insya Allah kami akan menambahkan sinkronisasi cloud antarperangkat, dasbor hafalan, dan fitur lain untuk meningkatkan hafalan dan murajaah Anda.';
+
+  @override
+  String copied(String label) {
+    return '$label disalin';
+  }
+
+  @override
+  String get settings => 'Pengaturan';
+
+  @override
+  String get language => 'Bahasa';
+
+  @override
+  String get deviceLanguage => 'Bahasa perangkat';
+
+  @override
+  String get requireRecall => 'Wajibkan murajaah untuk statistik';
+
+  @override
+  String get requireRecallDesc =>
+      'Hanya hitung bagian yang tantangan murajaahnya sudah selesai.';
+
+  @override
+  String get dailyTargetDesc =>
+      'Jumlah ayat yang ingin Anda hafal setiap hari.';
+
+  @override
+  String get maqamat => 'Maqamat';
+
+  @override
+  String get voiceQuiz => 'Kuis suara';
+
+  @override
+  String get voiceQuizSoon => 'Kuis suara segera hadir…';
+
+  @override
+  String get privacyBody =>
+      'Rasykh menyimpan kemajuan hafalan Anda hanya di perangkat Anda. Kami tidak mengumpulkan, menyimpan, atau mengirim data pribadi Anda ke server mana pun.';
+
+  @override
+  String get privacyFullLink =>
+      'Untuk membaca kebijakan privasi lengkap, buka tautan ini:';
+}

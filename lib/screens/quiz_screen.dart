@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../theme/app_theme.dart';
+import '../l10n/l10n.dart';
 import 'maqamat_screen.dart';
 
 /// Voice module tab with sub-tabs (Maqamat, more to come).
@@ -19,10 +19,11 @@ class QuizScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
               child: Align(
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Text(
-                  'Voice',
-                  style: GoogleFonts.inter(
+                  context.l10n.navVoice,
+                  style: uiText(
+                    context,
                     color: Colors.white,
                     fontSize: 28,
                     fontWeight: FontWeight.w600,
@@ -49,11 +50,13 @@ class QuizScreen extends StatelessWidget {
                   ),
                 ),
                 dividerHeight: 0,
-                labelStyle: GoogleFonts.inter(
+                labelStyle: uiText(
+                  context,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
-                unselectedLabelStyle: GoogleFonts.inter(
+                unselectedLabelStyle: uiText(
+                  context,
                   fontSize: 13,
                   fontWeight: FontWeight.w400,
                 ),
@@ -61,9 +64,9 @@ class QuizScreen extends StatelessWidget {
                 unselectedLabelColor: AppColors.emerald100.withValues(
                   alpha: 0.40,
                 ),
-                tabs: const [
-                  Tab(text: 'Maqamat'),
-                  Tab(text: 'Voice Quiz'),
+                tabs: [
+                  Tab(text: context.l10n.maqamat),
+                  Tab(text: context.l10n.voiceQuiz),
                 ],
               ),
             ),
@@ -77,8 +80,9 @@ class QuizScreen extends StatelessWidget {
                   // Voice Quiz placeholder
                   Center(
                     child: Text(
-                      'Voice Quiz coming soon…',
-                      style: GoogleFonts.inter(
+                      context.l10n.voiceQuizSoon,
+                      style: uiText(
+                        context,
                         color: AppColors.emerald100.withValues(alpha: 0.50),
                         fontSize: 16,
                       ),

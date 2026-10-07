@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'data/quran_repository.dart';
 import 'data/progress_repository.dart';
+import 'data/tarmeez_repository.dart';
+import 'l10n/l10n.dart';
 import 'theme/app_theme.dart';
 import 'widgets/ambient_background.dart';
 import 'screens/library_screen.dart';
@@ -21,6 +23,8 @@ Future<void> main() async {
   );
   // Load Quran data and memorization progress before app starts.
   await QuranRepository().init();
+  await TarmeezRepository().init();
+  await LocaleController().init();
   await ProgressController().init();
   runApp(const RasykhApp());
 }
@@ -30,11 +34,18 @@ class RasykhApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Rasykh',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.darkTheme,
-      home: const AppShell(),
+    return ValueListenableBuilder<Locale?>(
+      valueListenable: LocaleController(),
+      builder: (context, locale, _) => MaterialApp(
+        onGenerateTitle: (context) => context.l10n.appNameCaps,
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.darkTheme,
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localeResolutionCallback: LocaleController.resolve,
+        home: const AppShell(),
+      ),
     );
   }
 }
@@ -75,6 +86,7 @@ class _AppShellState extends State<AppShell> {
   }
 
   Widget _buildBottomNav() {
+    final l = context.l10n;
     return Container(
       decoration: BoxDecoration(
         color: AppColors.glassFill,
@@ -88,19 +100,24 @@ class _AppShellState extends State<AppShell> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
-              _navItem(0, Icons.menu_book_outlined, Icons.menu_book, 'Library'),
+              _navItem(
+                0,
+                Icons.menu_book_outlined,
+                Icons.menu_book,
+                l.navLibrary,
+              ),
               _navItem(
                 1,
                 Icons.play_circle_outline,
                 Icons.play_circle,
-                'Memorize',
+                l.navMemorize,
               ),
-              _navItem(2, Icons.mic_none_outlined, Icons.mic, 'Quiz'),
+              _navItem(2, Icons.mic_none_outlined, Icons.mic, l.navVoice),
               _navItem(
                 3,
                 Icons.bar_chart_outlined,
                 Icons.bar_chart,
-                'Progress',
+                l.navProgress,
               ),
             ],
           ),
@@ -116,46 +133,51 @@ class _AppShellState extends State<AppShell> {
     String label,
   ) {
     final isActive = _currentIndex == index;
-    return GestureDetector(
-      onTap: () => setState(() => _currentIndex = index),
-      behavior: HitTestBehavior.opaque,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: isActive
-                  ? Colors.white.withValues(alpha: 0.10)
-                  : Colors.transparent,
-            ),
-            child: Icon(
-              isActive ? iconFilled : iconOutlined,
-              size: 24,
-              color: isActive
-                  ? AppColors.emerald400
-                  : AppColors.emerald100.withValues(alpha: 0.50),
-            ),
-          ),
-          if (isActive)
-            Container(
-              margin: const EdgeInsets.only(top: 4),
-              width: 4,
-              height: 4,
+    return Semantics(
+      label: label,
+      button: true,
+      selected: isActive,
+      child: GestureDetector(
+        onTap: () => setState(() => _currentIndex = index),
+        behavior: HitTestBehavior.opaque,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.emerald400,
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.emerald500.withValues(alpha: 0.60),
-                    blurRadius: 8,
-                  ),
-                ],
+                color: isActive
+                    ? Colors.white.withValues(alpha: 0.10)
+                    : Colors.transparent,
+              ),
+              child: Icon(
+                isActive ? iconFilled : iconOutlined,
+                size: 24,
+                color: isActive
+                    ? AppColors.emerald400
+                    : AppColors.emerald100.withValues(alpha: 0.50),
               ),
             ),
-        ],
+            if (isActive)
+              Container(
+                margin: const EdgeInsets.only(top: 4),
+                width: 4,
+                height: 4,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.emerald400,
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.emerald500.withValues(alpha: 0.60),
+                      blurRadius: 8,
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

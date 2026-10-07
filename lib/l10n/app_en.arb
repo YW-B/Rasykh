@@ -1,0 +1,246 @@
+{
+  "@@locale": "en",
+  "appNameCaps": "RASYKH",
+  "navLibrary": "Library",
+  "navMemorize": "Memorize",
+  "navVoice": "Voice",
+  "navProgress": "Progress",
+  "dayStreak": "{count, plural, =1{1-DAY STREAK} other{{count}-DAY STREAK}}",
+  "@dayStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "welcomePrefix": "Welcome back, ",
+  "welcomeName": "Hafiz",
+  "searchHint": "Search surahs…",
+  "noSearchResults": "No surah matches your search.",
+  "sectionInProgress": "In progress",
+  "sectionCompleted": "Completed",
+  "sectionNotStarted": "Not started",
+  "startMemorizing": "Start memorizing",
+  "pickSurahToBegin": "Pick a surah below to begin",
+  "continuePosition": "Ayah {ayah} • Part {part}",
+  "@continuePosition": {
+    "placeholders": {
+      "ayah": {
+        "type": "int"
+      },
+      "part": {
+        "type": "int"
+      }
+    }
+  },
+  "continueMemorizingCaps": "CONTINUE MEMORIZING",
+  "ayatCount": "{count, plural, =1{1 ayah} other{{count} ayat}}",
+  "@ayatCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ayatWord": "{count, plural, =1{ayah} other{ayat}}",
+  "@ayatWord": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysWord": "{count, plural, =1{Day} other{Days}}",
+  "@daysWord": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "surahProgressLine": "{memorized}/{total} ayat · {done}/{parts} parts",
+  "@surahProgressLine": {
+    "placeholders": {
+      "memorized": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "done": {
+        "type": "int"
+      },
+      "parts": {
+        "type": "int"
+      }
+    }
+  },
+  "meccan": "Meccan",
+  "medinan": "Medinan",
+  "mutasawiMethodCaps": "MUTASAWI METHOD",
+  "chooseSurahToMemorize": "Choose a surah to memorize",
+  "mutasawiExplainer": "Each part is split into 3 equal sections for structured review.",
+  "linkSection1": "Link Section 1",
+  "linkSections12": "Link Sections 1 & 2",
+  "linkAllSections": "Link all 3 sections",
+  "chooseAPartCaps": "CHOOSE A PART",
+  "partsSummary": "Ayat: {ayat} · Parts: {parts} (up to 10 ayat each)",
+  "@partsSummary": {
+    "placeholders": {
+      "ayat": {
+        "type": "int"
+      },
+      "parts": {
+        "type": "int"
+      }
+    }
+  },
+  "partN": "Part {n}",
+  "@partN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionN": "Section {n}",
+  "@sectionN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ayahRange": "Ayah {start}–{end}",
+  "@ayahRange": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "recallDone": "Recall ✓",
+  "splitIntoThree": "split into 3 sections",
+  "emptyRange": "(empty)",
+  "tarmeezTitle": "Tarmeez (emoji cues)",
+  "tarmeezPartEmojis": "Emojis for part {n}",
+  "@tarmeezPartEmojis": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tarmeezCue": "Memory cue",
+  "drillTitle": "Section {section} — Ayah {ayah}",
+  "@drillTitle": {
+    "placeholders": {
+      "section": {
+        "type": "int"
+      },
+      "ayah": {
+        "type": "int"
+      }
+    }
+  },
+  "tapHint": "Read the ayah, then tap the button once for each reading",
+  "linkInstructions": "Recite the completed section(s) together from memory to strengthen the links between ayat.",
+  "completeAndContinue": "Complete & continue",
+  "partComplete": "Part complete!",
+  "allSectionsLinked": "All 3 sections memorized & linked.",
+  "nextPart": "Next part",
+  "repeatMutasawi": "Memorize again (Mutasawi)",
+  "backToSurahs": "Back to surahs",
+  "startRecallChallenge": "Start recall challenge",
+  "listenFullSurah": "Listen to the full surah",
+  "recallTitle": "Recall – {surah}",
+  "@recallTitle": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "stepOrder": "Order ayat",
+  "stepNext": "Next ayah",
+  "stepDone": "Done",
+  "dragToOrder": "Drag the ayat into the correct order",
+  "outOfOrder": "Some ayat are out of order. Adjust and try again.",
+  "perfectRecall": "Perfect recall!",
+  "checkOrder": "Check order",
+  "questionOf": "Question {n} of {total}",
+  "@questionOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "whatComesNext": "What comes after this ayah?",
+  "recallComplete": "Recall complete!",
+  "bothGamesDone": "Both games finished successfully.",
+  "privacyPolicy": "Privacy Policy",
+  "yourJourney": "Your Journey",
+  "consistencyKey": "Consistency is the key to Hifz.",
+  "streakStartToday": "Start the first day of your Hifz journey.",
+  "streakKeepGoing": "Keep up this blessed rhythm.",
+  "currentStreak": "Current streak",
+  "dailyTargetLabel": "Daily target",
+  "totalAyatMemorized": "Total ayat memorized",
+  "outOfQuranAyat": "out of 6,236 ayat in the Qur'an",
+  "ofQuranCaps": "OF QUR'AN",
+  "needsReview": "Needs review",
+  "surahPartLine": "{surah} – Part {part}",
+  "@surahPartLine": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      },
+      "part": {
+        "type": "int"
+      }
+    }
+  },
+  "startRecall": "Start recall",
+  "perSurahProgressCaps": "PER-SURAH PROGRESS",
+  "memorizedLabel": "Memorized",
+  "partsCompletedLabel": "Parts completed",
+  "emptyProgress": "Start your first memorization from the Library tab",
+  "surahN": "Surah {n}",
+  "@surahN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "supportTitle": "Support Rasykh",
+  "supportBody": "The app is completely free and ad-free. Any donation helps cover development and running costs, and is an ongoing charity (sadaqah jariyah) supporting Qur'an learning worldwide.",
+  "bankTransfer": "Bank transfer",
+  "supportRoadmap": "Roadmap: once support reaches a certain level, we'll add, God willing, cloud sync across devices, a memorization dashboard, and more features to improve your Hifz and review.",
+  "copied": "Copied {label}",
+  "@copied": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "settings": "Settings",
+  "language": "Language",
+  "deviceLanguage": "Device language",
+  "requireRecall": "Require recall for stats",
+  "requireRecallDesc": "Only count parts with a completed recall challenge in your progress stats.",
+  "dailyTargetDesc": "Number of ayat you aim to memorize each day.",
+  "maqamat": "Maqamat",
+  "voiceQuiz": "Voice quiz",
+  "voiceQuizSoon": "Voice quiz coming soon…",
+  "privacyBody": "Rasykh stores your memorization progress locally on your device. We do not collect or store any of your personal data or send it to any external servers.",
+  "privacyFullLink": "To read the full privacy policy, open this link:"
+}

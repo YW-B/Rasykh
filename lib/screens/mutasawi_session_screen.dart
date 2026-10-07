@@ -4,10 +4,13 @@ import 'package:google_fonts/google_fonts.dart';
 import '../data/quran_repository.dart';
 import '../data/mutasawi_logic.dart';
 import '../data/progress_repository.dart';
+import '../data/tarmeez_repository.dart';
+import '../l10n/l10n.dart';
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
 import '../widgets/ambient_background.dart';
 import '../widgets/surah_audio_player.dart';
+import '../widgets/tarmeez_chain.dart';
 import 'recall_challenge_screen.dart';
 
 //Mutasawi session screen
@@ -185,6 +188,10 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
 
   // ---- Helpers ----
 
+  String _rangeLabel(List<Ayah> ayat) => ayat.isEmpty
+      ? context.l10n.emptyRange
+      : context.l10n.ayahRange(ayat.first.number, ayat.last.number);
+
   int get _activeSectionIndex {
     switch (_phase) {
       case SessionPhase.section1:
@@ -238,11 +245,11 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
   String get _linkLabel {
     switch (_phase) {
       case SessionPhase.linkSection1:
-        return 'Link Section 1';
+        return context.l10n.linkSection1;
       case SessionPhase.linkSection2:
-        return 'Link Sections 1 & 2';
+        return context.l10n.linkSections12;
       case SessionPhase.linkAll:
-        return 'Link All 3 Sections';
+        return context.l10n.linkAllSections;
       default:
         return '';
     }
@@ -430,7 +437,8 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
           Expanded(
             child: Text(
               title,
-              style: GoogleFonts.inter(
+              style: uiText(
+                context,
                 color: Colors.white,
                 fontSize: 18,
                 fontWeight: FontWeight.w500,
@@ -453,13 +461,14 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _buildAppBar(
-            title: widget.surah.name,
+            title: surahTitle(context, widget.surah),
             onBack: () => Navigator.of(context).pop(),
           ),
           const SizedBox(height: 8),
           Text(
-            'CHOOSE A CHUNK',
-            style: GoogleFonts.inter(
+            context.l10n.chooseAPartCaps,
+            style: uiText(
+              context,
               color: AppColors.emerald200.withValues(alpha: 0.50),
               fontSize: 11,
               letterSpacing: 2,
@@ -468,8 +477,9 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            '${widget.surah.ayat.length} ayat in ${_chunks.length} chunks of up to 10',
-            style: GoogleFonts.inter(
+            context.l10n.partsSummary(widget.surah.ayat.length, _chunks.length),
+            style: uiText(
+              context,
               color: AppColors.emerald100.withValues(alpha: 0.40),
               fontSize: 13,
             ),
@@ -539,11 +549,11 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'الجزء ${chunk.index + 1}',
-                    textDirection: TextDirection.rtl,
-                    style: GoogleFonts.scheherazadeNew(
+                    context.l10n.partN(chunk.index + 1),
+                    style: uiText(
+                      context,
                       color: Colors.white,
-                      fontSize: 18,
+                      fontSize: 16,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -551,8 +561,9 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                   Row(
                     children: [
                       Text(
-                        '${chunk.rangeLabel} • ${chunk.ayat.length} ayat',
-                        style: GoogleFonts.inter(
+                        '${_rangeLabel(chunk.ayat)} • ${context.l10n.ayatCount(chunk.ayat.length)}',
+                        style: uiText(
+                          context,
                           color: AppColors.emerald100.withValues(alpha: 0.40),
                           fontSize: 12,
                         ),
@@ -566,8 +577,9 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                         ),
                         const SizedBox(width: 2),
                         Text(
-                          'Recall ✓',
-                          style: GoogleFonts.inter(
+                          context.l10n.recallDone,
+                          style: uiText(
+                            context,
                             color: AppColors.emerald400.withValues(alpha: 0.70),
                             fontSize: 10,
                             fontWeight: FontWeight.w600,
@@ -600,11 +612,12 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildAppBar(title: widget.surah.name),
+          _buildAppBar(title: surahTitle(context, widget.surah)),
           const SizedBox(height: 8),
           Text(
-            'MUTASAWI METHOD — ${chunk.rangeLabel}'.toUpperCase(),
-            style: GoogleFonts.inter(
+            '${context.l10n.mutasawiMethodCaps} — ${_rangeLabel(chunk.ayat)}',
+            style: uiText(
+              context,
               color: AppColors.emerald200.withValues(alpha: 0.50),
               fontSize: 11,
               letterSpacing: 2,
@@ -613,8 +626,9 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            '${chunk.ayat.length} ayat split into 3 sections',
-            style: GoogleFonts.inter(
+            '${context.l10n.ayatCount(chunk.ayat.length)} ${context.l10n.splitIntoThree}',
+            style: uiText(
+              context,
               color: AppColors.emerald100.withValues(alpha: 0.40),
               fontSize: 13,
             ),
@@ -629,6 +643,7 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                   _buildSectionCard(i),
                   const SizedBox(height: 14),
                 ],
+                _buildTarmeezCard(),
               ],
             ),
           ),
@@ -649,9 +664,7 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
         !_isLinkPhase &&
         _phase != SessionPhase.complete;
 
-    final rangeLabel = section.isEmpty
-        ? '(empty)'
-        : 'Ayah ${section.first.number} – ${section.last.number}';
+    final rangeLabel = _rangeLabel(section);
 
     return GlassPanel(
       borderRadius: 20,
@@ -685,7 +698,8 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                           )
                         : Text(
                             '${(progress * 100).toInt()}%',
-                            style: GoogleFonts.inter(
+                            style: uiText(
+                              context,
                               color: Colors.white,
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -700,18 +714,19 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'المقطع ${index + 1}',
-                      textDirection: TextDirection.rtl,
-                      style: GoogleFonts.scheherazadeNew(
+                      context.l10n.sectionN(index + 1),
+                      style: uiText(
+                        context,
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 16,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       rangeLabel,
-                      style: GoogleFonts.inter(
+                      style: uiText(
+                        context,
                         color: AppColors.emerald100.withValues(alpha: 0.50),
                         fontSize: 13,
                       ),
@@ -738,6 +753,86 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
     );
   }
 
+  Widget _buildTarmeezCard() {
+    final chunk = _activeChunk!;
+    final repo = TarmeezRepository();
+    final preview = chunk.ayat
+        .take(5)
+        .map((a) => repo.emojiFor(widget.surah.number, a.number))
+        .whereType<String>()
+        .join(' ');
+
+    return GlassPanel(
+      borderRadius: 20,
+      padding: const EdgeInsets.all(20),
+      child: InkWell(
+        onTap: () => showTarmeezChain(
+          context,
+          surahNumber: widget.surah.number,
+          chunkIndex: chunk.index,
+          sections: _sections,
+        ),
+        borderRadius: BorderRadius.circular(20),
+        child: Row(
+          children: [
+            Container(
+              width: 56,
+              height: 56,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.amber500.withValues(alpha: 0.12),
+                border: Border.all(
+                  color: AppColors.amber400.withValues(alpha: 0.35),
+                ),
+              ),
+              child: const Icon(
+                Icons.auto_awesome,
+                size: 24,
+                color: AppColors.amber400,
+              ),
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.l10n.tarmeezTitle,
+                    style: uiText(
+                      context,
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    preview.isEmpty
+                        ? context.l10n.tarmeezPartEmojis(chunk.index + 1)
+                        : preview,
+                    textDirection: TextDirection.rtl,
+                    overflow: TextOverflow.ellipsis,
+                    style: uiText(
+                      context,
+                      color: AppColors.emerald100.withValues(alpha: 0.50),
+                      fontSize: 13,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.chevron_right,
+              size: 20,
+              color: AppColors.emerald100.withValues(alpha: 0.40),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   // ===========================================================================
   // DRILL — current ayah + repetition counter
   // ===========================================================================
@@ -746,12 +841,16 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
     final ayah = _sections[si][_currentAyahIndex];
     final reps = _reps[si][_currentAyahIndex];
     final progress = reps / kRepetitionTarget;
+    final tarmeez = TarmeezRepository().emojiFor(
+      widget.surah.number,
+      ayah.number,
+    );
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
       child: Column(
         children: [
-          _buildAppBar(title: 'Section ${si + 1} — Ayah ${ayah.number}'),
+          _buildAppBar(title: context.l10n.drillTitle(si + 1, ayah.number)),
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.only(bottom: 100),
@@ -778,7 +877,8 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                           Text(
                             ayah.english,
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.inter(
+                            style: uiText(
+                              context,
                               color: AppColors.emerald100.withValues(
                                 alpha: 0.60,
                               ),
@@ -807,7 +907,8 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                       child: Center(
                         child: Text(
                           '$reps / $kRepetitionTarget',
-                          style: GoogleFonts.inter(
+                          style: uiText(
+                            context,
                             color: Colors.white,
                             fontSize: 18,
                             fontWeight: FontWeight.w600,
@@ -845,14 +946,31 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
 
                   const SizedBox(height: 8),
                   Text(
-                    'اقرأ الآية واضغط على الزر مرة واحدة فقط في كل قراءة',
-                    textDirection: TextDirection.rtl,
+                    context.l10n.tapHint,
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.scheherazadeNew(
-                      color: AppColors.emerald100.withValues(alpha: 0.30),
-                      fontSize: 16,
+                    style: uiText(
+                      context,
+                      color: AppColors.emerald100.withValues(alpha: 0.40),
+                      fontSize: 13,
                     ),
                   ),
+                  if (tarmeez != null) ...[
+                    const SizedBox(height: 24),
+                    Text(
+                      context.l10n.tarmeezCue,
+                      style: uiText(
+                        context,
+                        color: AppColors.amber400.withValues(alpha: 0.70),
+                        fontSize: 13,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    TarmeezBox(
+                      emoji: tarmeez,
+                      ayahNumber: ayah.number,
+                      size: 72,
+                    ),
+                  ],
                   const SizedBox(height: 24),
                 ],
               ),
@@ -871,7 +989,7 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 100),
       child: Column(
         children: [
-          _buildAppBar(title: widget.surah.name),
+          _buildAppBar(title: surahTitle(context, widget.surah)),
           const Spacer(),
 
           Container(
@@ -895,7 +1013,8 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
 
           Text(
             _linkLabel,
-            style: GoogleFonts.amiri(color: Colors.white, fontSize: 26),
+            textAlign: TextAlign.center,
+            style: uiText(context, color: Colors.white, fontSize: 22),
           ),
 
           const SizedBox(height: 12),
@@ -903,9 +1022,10 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             child: Text(
-              'Recite the completed section(s) together from memory to strengthen the links between ayat.',
+              context.l10n.linkInstructions,
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: uiText(
+                context,
                 color: AppColors.emerald100.withValues(alpha: 0.50),
                 fontSize: 14,
                 height: 1.6,
@@ -930,8 +1050,9 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                 ],
               ),
               child: Text(
-                'Complete & Continue',
-                style: GoogleFonts.inter(
+                context.l10n.completeAndContinue,
+                style: uiText(
+                  context,
                   color: Colors.white,
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
@@ -958,7 +1079,7 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
       child: Column(
         children: [
           _buildAppBar(
-            title: widget.surah.name,
+            title: surahTitle(context, widget.surah),
             onBack: () => Navigator.of(context).pop(),
           ),
           const Spacer(),
@@ -989,14 +1110,15 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
           const SizedBox(height: 28),
 
           Text(
-            'Chunk Complete!',
-            style: GoogleFonts.amiri(color: Colors.white, fontSize: 28),
+            context.l10n.partComplete,
+            style: uiText(context, color: Colors.white, fontSize: 24),
           ),
           const SizedBox(height: 8),
           Text(
-            '${widget.surah.name} — ${chunk.rangeLabel}\nAll 3 sections memorized & linked.',
+            '${surahTitle(context, widget.surah)} — ${_rangeLabel(chunk.ayat)}\n${context.l10n.allSectionsLinked}',
             textAlign: TextAlign.center,
-            style: GoogleFonts.inter(
+            style: uiText(
+              context,
               color: AppColors.emerald100.withValues(alpha: 0.50),
               fontSize: 14,
             ),
@@ -1017,8 +1139,9 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Text(
-                  'Next Chunk',
-                  style: GoogleFonts.inter(
+                  context.l10n.nextPart,
+                  style: uiText(
+                    context,
                     color: Colors.white,
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
@@ -1044,9 +1167,9 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                 ),
               ),
               child: Text(
-                'إعادة الحفظ بالطريقة المتساوي',
-                textDirection: TextDirection.rtl,
-                style: GoogleFonts.inter(
+                context.l10n.repeatMutasawi,
+                style: uiText(
+                  context,
                   color: Colors.white,
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
@@ -1072,8 +1195,9 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                     : null,
               ),
               child: Text(
-                'Back to Surahs',
-                style: GoogleFonts.inter(
+                context.l10n.backToSurahs,
+                style: uiText(
+                  context,
                   color: Colors.white,
                   fontSize: 15,
                   fontWeight: hasMoreChunks ? FontWeight.w400 : FontWeight.w600,
@@ -1113,8 +1237,9 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Start Recall Challenge',
-                    style: GoogleFonts.inter(
+                    context.l10n.startRecallChallenge,
+                    style: uiText(
+                      context,
                       color: AppColors.emerald400,
                       fontSize: 15,
                       fontWeight: FontWeight.w500,

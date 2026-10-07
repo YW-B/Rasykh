@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../data/progress_repository.dart';
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
+import '../l10n/l10n.dart';
 import '../widgets/ambient_background.dart';
 
 /// Simple settings screen accessible from the Stats dashboard.
@@ -55,8 +56,9 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
                         ),
                         const SizedBox(width: 12),
                         Text(
-                          'Settings',
-                          style: GoogleFonts.inter(
+                          context.l10n.settings,
+                          style: uiText(
+                            context,
                             color: Colors.white,
                             fontSize: 22,
                             fontWeight: FontWeight.w600,
@@ -70,7 +72,10 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
                   // Settings cards
                   Expanded(
                     child: ListView(
+                      padding: const EdgeInsets.only(bottom: 40),
                       children: [
+                        _buildLanguagePicker(),
+                        const SizedBox(height: 16),
                         _buildRecallToggle(),
                         const SizedBox(height: 16),
                         _buildDailyTarget(),
@@ -86,6 +91,83 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
     );
   }
 
+  Widget _buildLanguagePicker() {
+    final controller = LocaleController();
+    return GlassPanel(
+      borderRadius: 20,
+      padding: const EdgeInsets.fromLTRB(20, 20, 20, 8),
+      child: ValueListenableBuilder<Locale?>(
+        valueListenable: controller,
+        builder: (context, selected, _) {
+          Widget option(String label, Locale? locale) {
+            final isSelected = selected?.languageCode == locale?.languageCode;
+            return InkWell(
+              onTap: () => controller.setLocale(locale),
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: uiText(
+                          context,
+                          color: isSelected
+                              ? AppColors.emerald400
+                              : Colors.white.withValues(alpha: 0.85),
+                          fontSize: 15,
+                          fontWeight: isSelected
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                        ),
+                      ),
+                    ),
+                    if (isSelected)
+                      const Icon(
+                        Icons.check,
+                        size: 20,
+                        color: AppColors.emerald400,
+                      ),
+                  ],
+                ),
+              ),
+            );
+          }
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  const Icon(
+                    Icons.language,
+                    size: 20,
+                    color: AppColors.emerald400,
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    context.l10n.language,
+                    style: uiText(
+                      context,
+                      color: Colors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              option(context.l10n.deviceLanguage, null),
+              for (final entry in kLanguageNames.entries)
+                option(entry.value, Locale(entry.key)),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
   Widget _buildRecallToggle() {
     return GlassPanel(
       borderRadius: 20,
@@ -97,8 +179,9 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Require Recall for Stats',
-                  style: GoogleFonts.inter(
+                  context.l10n.requireRecall,
+                  style: uiText(
+                    context,
                     color: Colors.white,
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
@@ -106,8 +189,9 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Only count chunks with completed Active Recall in your progress stats.',
-                  style: GoogleFonts.inter(
+                  context.l10n.requireRecallDesc,
+                  style: uiText(
+                    context,
                     color: AppColors.emerald100.withValues(alpha: 0.40),
                     fontSize: 12,
                     height: 1.4,
@@ -138,8 +222,9 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Daily Target',
-            style: GoogleFonts.inter(
+            context.l10n.dailyTargetLabel,
+            style: uiText(
+              context,
               color: Colors.white,
               fontSize: 15,
               fontWeight: FontWeight.w500,
@@ -147,8 +232,9 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Number of ayat you aim to memorize each day.',
-            style: GoogleFonts.inter(
+            context.l10n.dailyTargetDesc,
+            style: uiText(
+              context,
               color: AppColors.emerald100.withValues(alpha: 0.40),
               fontSize: 12,
             ),
@@ -178,8 +264,9 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
               ),
               const SizedBox(width: 4),
               Text(
-                'ayat',
-                style: GoogleFonts.inter(
+                context.l10n.ayatWord(_dailyTarget),
+                style: uiText(
+                  context,
                   color: AppColors.emerald200.withValues(alpha: 0.50),
                   fontSize: 14,
                 ),

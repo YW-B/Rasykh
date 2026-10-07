@@ -1,0 +1,383 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appNameCaps => 'راسخ';
+
+  @override
+  String get navLibrary => 'المكتبة';
+
+  @override
+  String get navMemorize => 'الحفظ';
+
+  @override
+  String get navVoice => 'الصوت';
+
+  @override
+  String get navProgress => 'التقدم';
+
+  @override
+  String dayStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم متتالٍ',
+      many: '$count يومًا متتاليًا',
+      few: '$count أيام متتالية',
+      two: 'يومان متتاليان',
+      one: 'يوم واحد متتالٍ',
+      zero: '$count يوم متتالٍ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get welcomePrefix => 'أهلًا بعودتك يا ';
+
+  @override
+  String get welcomeName => 'حافظ';
+
+  @override
+  String get searchHint => 'ابحث عن سورة…';
+
+  @override
+  String get noSearchResults => 'لا توجد سورة مطابقة لبحثك.';
+
+  @override
+  String get sectionInProgress => 'قيد الحفظ';
+
+  @override
+  String get sectionCompleted => 'مكتمل';
+
+  @override
+  String get sectionNotStarted => 'لم يبدأ بعد';
+
+  @override
+  String get startMemorizing => 'ابدأ الحفظ';
+
+  @override
+  String get pickSurahToBegin => 'اختر سورة من الأسفل للبدء';
+
+  @override
+  String continuePosition(int ayah, int part) {
+    return 'الآية $ayah • الجزء $part';
+  }
+
+  @override
+  String get continueMemorizingCaps => 'تابع الحفظ';
+
+  @override
+  String ayatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آية',
+      many: '$count آية',
+      few: '$count آيات',
+      two: 'آيتان',
+      one: 'آية واحدة',
+      zero: '$count آية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ayatWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آية',
+      many: 'آية',
+      few: 'آيات',
+      two: 'آيتان',
+      one: 'آية',
+      zero: 'آية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'يوم',
+      many: 'يومًا',
+      few: 'أيام',
+      two: 'يومان',
+      one: 'يوم',
+      zero: 'يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String surahProgressLine(int memorized, int total, int done, int parts) {
+    return '$memorized/$total آية · $done/$parts أجزاء';
+  }
+
+  @override
+  String get meccan => 'مكية';
+
+  @override
+  String get medinan => 'مدنية';
+
+  @override
+  String get mutasawiMethodCaps => 'طريقة المتساوي';
+
+  @override
+  String get chooseSurahToMemorize => 'اختر سورة لحفظها';
+
+  @override
+  String get mutasawiExplainer =>
+      'يُقسَّم كل جزء إلى ثلاثة مقاطع متساوية لمراجعة منظَّمة.';
+
+  @override
+  String get linkSection1 => 'اربط المقطع الأول';
+
+  @override
+  String get linkSections12 => 'اربط المقطعين الأول والثاني';
+
+  @override
+  String get linkAllSections => 'اربط المقاطع الثلاثة';
+
+  @override
+  String get chooseAPartCaps => 'اختر جزءًا';
+
+  @override
+  String partsSummary(int ayat, int parts) {
+    return 'عدد الآيات: $ayat · عدد الأجزاء: $parts (حتى ١٠ آيات لكل جزء)';
+  }
+
+  @override
+  String partN(int n) {
+    return 'الجزء $n';
+  }
+
+  @override
+  String sectionN(int n) {
+    return 'المقطع $n';
+  }
+
+  @override
+  String ayahRange(int start, int end) {
+    return 'الآيات $start–$end';
+  }
+
+  @override
+  String get recallDone => 'التذكّر ✓';
+
+  @override
+  String get splitIntoThree => 'مقسَّمة إلى ثلاثة مقاطع';
+
+  @override
+  String get emptyRange => '(فارغ)';
+
+  @override
+  String get tarmeezTitle => 'طريقة الترميز';
+
+  @override
+  String tarmeezPartEmojis(int n) {
+    return 'رموز الجزء $n';
+  }
+
+  @override
+  String get tarmeezCue => 'الترميز';
+
+  @override
+  String drillTitle(int section, int ayah) {
+    return 'المقطع $section — الآية $ayah';
+  }
+
+  @override
+  String get tapHint => 'اقرأ الآية واضغط على الزر مرة واحدة فقط في كل قراءة';
+
+  @override
+  String get linkInstructions =>
+      'اقرأ المقاطع المكتملة معًا من حفظك لتقوية الربط بين الآيات.';
+
+  @override
+  String get completeAndContinue => 'تم، تابع';
+
+  @override
+  String get partComplete => 'اكتمل الجزء!';
+
+  @override
+  String get allSectionsLinked => 'حُفظت المقاطع الثلاثة ورُبطت.';
+
+  @override
+  String get nextPart => 'الجزء التالي';
+
+  @override
+  String get repeatMutasawi => 'إعادة الحفظ بطريقة المتساوي';
+
+  @override
+  String get backToSurahs => 'العودة إلى السور';
+
+  @override
+  String get startRecallChallenge => 'ابدأ تحدي التذكّر';
+
+  @override
+  String get listenFullSurah => 'استمع للسورة كاملة';
+
+  @override
+  String recallTitle(String surah) {
+    return 'التذكّر – $surah';
+  }
+
+  @override
+  String get stepOrder => 'رتّب الآيات';
+
+  @override
+  String get stepNext => 'الآية التالية';
+
+  @override
+  String get stepDone => 'تم';
+
+  @override
+  String get dragToOrder => 'اسحب الآيات إلى ترتيبها الصحيح';
+
+  @override
+  String get outOfOrder =>
+      'بعض الآيات ليست في ترتيبها الصحيح. عدّلها وحاول مجددًا.';
+
+  @override
+  String get perfectRecall => 'تذكّر ممتاز!';
+
+  @override
+  String get checkOrder => 'تحقّق من الترتيب';
+
+  @override
+  String questionOf(int n, int total) {
+    return 'السؤال $n من $total';
+  }
+
+  @override
+  String get whatComesNext => 'ما الآية التي تلي هذه؟';
+
+  @override
+  String get recallComplete => 'اكتمل التذكّر!';
+
+  @override
+  String get bothGamesDone => 'أنهيت التحديين بنجاح.';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get yourJourney => 'رحلتك';
+
+  @override
+  String get consistencyKey => 'الاستمرار هو مفتاح الحفظ.';
+
+  @override
+  String get streakStartToday => 'ابدأ اليوم الأول من رحلتك مع الحفظ.';
+
+  @override
+  String get streakKeepGoing => 'استمر على هذا الإيقاع المبارك.';
+
+  @override
+  String get currentStreak => 'سلسلة الأيام الحالية';
+
+  @override
+  String get dailyTargetLabel => 'الهدف اليومي';
+
+  @override
+  String get totalAyatMemorized => 'إجمالي الآيات المحفوظة';
+
+  @override
+  String get outOfQuranAyat => 'من مجموع ٦٢٣٦ آية في القرآن';
+
+  @override
+  String get ofQuranCaps => 'من القرآن';
+
+  @override
+  String get needsReview => 'تحتاج إلى مراجعة';
+
+  @override
+  String surahPartLine(String surah, int part) {
+    return 'سورة $surah – الجزء $part';
+  }
+
+  @override
+  String get startRecall => 'بدء التذكّر';
+
+  @override
+  String get perSurahProgressCaps => 'التقدم في كل سورة';
+
+  @override
+  String get memorizedLabel => 'المحفوظ';
+
+  @override
+  String get partsCompletedLabel => 'الأجزاء المكتملة';
+
+  @override
+  String get emptyProgress => 'ابدأ حفظك الأول من تبويب المكتبة';
+
+  @override
+  String surahN(int n) {
+    return 'سورة $n';
+  }
+
+  @override
+  String get supportTitle => 'دعم تطبيق راسخ';
+
+  @override
+  String get supportBody =>
+      'التطبيق مجاني بالكامل وبدون إعلانات. أي تبرع تدعمه لنا يُصرف بإذن الله في سداد تكاليف تطوير التطبيق وخدماته، وفي صدقة جارية لدعم تعليم القرآن حول العالم.';
+
+  @override
+  String get bankTransfer => 'تحويل بنكي';
+
+  @override
+  String get supportRoadmap =>
+      'خارطة الطريق: عند وصول الدعم إلى حد معيّن سنضيف بإذن الله مزامنة سحابية بين الأجهزة، لوحة متابعة للحفظ، ومزايا أخرى لتحسين تجربتك مع الحفظ والمراجعة.';
+
+  @override
+  String copied(String label) {
+    return 'تم نسخ $label';
+  }
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get deviceLanguage => 'لغة الجهاز';
+
+  @override
+  String get requireRecall => 'اشتراط التذكّر في الإحصائيات';
+
+  @override
+  String get requireRecallDesc =>
+      'لا تُحتسب في الإحصائيات إلا الأجزاء التي أكملت تحدي التذكّر الخاص بها.';
+
+  @override
+  String get dailyTargetDesc => 'عدد الآيات التي تهدف إلى حفظها كل يوم.';
+
+  @override
+  String get maqamat => 'المقامات';
+
+  @override
+  String get voiceQuiz => 'اختبار صوتي';
+
+  @override
+  String get voiceQuizSoon => 'الاختبار الصوتي قريبًا…';
+
+  @override
+  String get privacyBody =>
+      'يقوم تطبيق راسخ بتخزين تقدمك في الحفظ محلياً على جهازك. لا نقوم بجمع أو تخزين أي بيانات شخصية لك أو إرسالها إلى أي خوادم خارجية.';
+
+  @override
+  String get privacyFullLink =>
+      'للاطلاع على سياسة الخصوصية كاملة، يرجى فتح الرابط التالي:';
+}

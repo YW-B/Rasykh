@@ -1,0 +1,368 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appNameCaps => 'RASYKH';
+
+  @override
+  String get navLibrary => 'Library';
+
+  @override
+  String get navMemorize => 'Memorize';
+
+  @override
+  String get navVoice => 'Voice';
+
+  @override
+  String get navProgress => 'Progress';
+
+  @override
+  String dayStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-DAY STREAK',
+      one: '1-DAY STREAK',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get welcomePrefix => 'Welcome back, ';
+
+  @override
+  String get welcomeName => 'Hafiz';
+
+  @override
+  String get searchHint => 'Search surahs…';
+
+  @override
+  String get noSearchResults => 'No surah matches your search.';
+
+  @override
+  String get sectionInProgress => 'In progress';
+
+  @override
+  String get sectionCompleted => 'Completed';
+
+  @override
+  String get sectionNotStarted => 'Not started';
+
+  @override
+  String get startMemorizing => 'Start memorizing';
+
+  @override
+  String get pickSurahToBegin => 'Pick a surah below to begin';
+
+  @override
+  String continuePosition(int ayah, int part) {
+    return 'Ayah $ayah • Part $part';
+  }
+
+  @override
+  String get continueMemorizingCaps => 'CONTINUE MEMORIZING';
+
+  @override
+  String ayatCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ayat',
+      one: '1 ayah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ayatWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ayat',
+      one: 'ayah',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysWord(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Days',
+      one: 'Day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String surahProgressLine(int memorized, int total, int done, int parts) {
+    return '$memorized/$total ayat · $done/$parts parts';
+  }
+
+  @override
+  String get meccan => 'Meccan';
+
+  @override
+  String get medinan => 'Medinan';
+
+  @override
+  String get mutasawiMethodCaps => 'MUTASAWI METHOD';
+
+  @override
+  String get chooseSurahToMemorize => 'Choose a surah to memorize';
+
+  @override
+  String get mutasawiExplainer =>
+      'Each part is split into 3 equal sections for structured review.';
+
+  @override
+  String get linkSection1 => 'Link Section 1';
+
+  @override
+  String get linkSections12 => 'Link Sections 1 & 2';
+
+  @override
+  String get linkAllSections => 'Link all 3 sections';
+
+  @override
+  String get chooseAPartCaps => 'CHOOSE A PART';
+
+  @override
+  String partsSummary(int ayat, int parts) {
+    return 'Ayat: $ayat · Parts: $parts (up to 10 ayat each)';
+  }
+
+  @override
+  String partN(int n) {
+    return 'Part $n';
+  }
+
+  @override
+  String sectionN(int n) {
+    return 'Section $n';
+  }
+
+  @override
+  String ayahRange(int start, int end) {
+    return 'Ayah $start–$end';
+  }
+
+  @override
+  String get recallDone => 'Recall ✓';
+
+  @override
+  String get splitIntoThree => 'split into 3 sections';
+
+  @override
+  String get emptyRange => '(empty)';
+
+  @override
+  String get tarmeezTitle => 'Tarmeez (emoji cues)';
+
+  @override
+  String tarmeezPartEmojis(int n) {
+    return 'Emojis for part $n';
+  }
+
+  @override
+  String get tarmeezCue => 'Memory cue';
+
+  @override
+  String drillTitle(int section, int ayah) {
+    return 'Section $section — Ayah $ayah';
+  }
+
+  @override
+  String get tapHint =>
+      'Read the ayah, then tap the button once for each reading';
+
+  @override
+  String get linkInstructions =>
+      'Recite the completed section(s) together from memory to strengthen the links between ayat.';
+
+  @override
+  String get completeAndContinue => 'Complete & continue';
+
+  @override
+  String get partComplete => 'Part complete!';
+
+  @override
+  String get allSectionsLinked => 'All 3 sections memorized & linked.';
+
+  @override
+  String get nextPart => 'Next part';
+
+  @override
+  String get repeatMutasawi => 'Memorize again (Mutasawi)';
+
+  @override
+  String get backToSurahs => 'Back to surahs';
+
+  @override
+  String get startRecallChallenge => 'Start recall challenge';
+
+  @override
+  String get listenFullSurah => 'Listen to the full surah';
+
+  @override
+  String recallTitle(String surah) {
+    return 'Recall – $surah';
+  }
+
+  @override
+  String get stepOrder => 'Order ayat';
+
+  @override
+  String get stepNext => 'Next ayah';
+
+  @override
+  String get stepDone => 'Done';
+
+  @override
+  String get dragToOrder => 'Drag the ayat into the correct order';
+
+  @override
+  String get outOfOrder => 'Some ayat are out of order. Adjust and try again.';
+
+  @override
+  String get perfectRecall => 'Perfect recall!';
+
+  @override
+  String get checkOrder => 'Check order';
+
+  @override
+  String questionOf(int n, int total) {
+    return 'Question $n of $total';
+  }
+
+  @override
+  String get whatComesNext => 'What comes after this ayah?';
+
+  @override
+  String get recallComplete => 'Recall complete!';
+
+  @override
+  String get bothGamesDone => 'Both games finished successfully.';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get yourJourney => 'Your Journey';
+
+  @override
+  String get consistencyKey => 'Consistency is the key to Hifz.';
+
+  @override
+  String get streakStartToday => 'Start the first day of your Hifz journey.';
+
+  @override
+  String get streakKeepGoing => 'Keep up this blessed rhythm.';
+
+  @override
+  String get currentStreak => 'Current streak';
+
+  @override
+  String get dailyTargetLabel => 'Daily target';
+
+  @override
+  String get totalAyatMemorized => 'Total ayat memorized';
+
+  @override
+  String get outOfQuranAyat => 'out of 6,236 ayat in the Qur\'an';
+
+  @override
+  String get ofQuranCaps => 'OF QUR\'AN';
+
+  @override
+  String get needsReview => 'Needs review';
+
+  @override
+  String surahPartLine(String surah, int part) {
+    return '$surah – Part $part';
+  }
+
+  @override
+  String get startRecall => 'Start recall';
+
+  @override
+  String get perSurahProgressCaps => 'PER-SURAH PROGRESS';
+
+  @override
+  String get memorizedLabel => 'Memorized';
+
+  @override
+  String get partsCompletedLabel => 'Parts completed';
+
+  @override
+  String get emptyProgress =>
+      'Start your first memorization from the Library tab';
+
+  @override
+  String surahN(int n) {
+    return 'Surah $n';
+  }
+
+  @override
+  String get supportTitle => 'Support Rasykh';
+
+  @override
+  String get supportBody =>
+      'The app is completely free and ad-free. Any donation helps cover development and running costs, and is an ongoing charity (sadaqah jariyah) supporting Qur\'an learning worldwide.';
+
+  @override
+  String get bankTransfer => 'Bank transfer';
+
+  @override
+  String get supportRoadmap =>
+      'Roadmap: once support reaches a certain level, we\'ll add, God willing, cloud sync across devices, a memorization dashboard, and more features to improve your Hifz and review.';
+
+  @override
+  String copied(String label) {
+    return 'Copied $label';
+  }
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get deviceLanguage => 'Device language';
+
+  @override
+  String get requireRecall => 'Require recall for stats';
+
+  @override
+  String get requireRecallDesc =>
+      'Only count parts with a completed recall challenge in your progress stats.';
+
+  @override
+  String get dailyTargetDesc => 'Number of ayat you aim to memorize each day.';
+
+  @override
+  String get maqamat => 'Maqamat';
+
+  @override
+  String get voiceQuiz => 'Voice quiz';
+
+  @override
+  String get voiceQuizSoon => 'Voice quiz coming soon…';
+
+  @override
+  String get privacyBody =>
+      'Rasykh stores your memorization progress locally on your device. We do not collect or store any of your personal data or send it to any external servers.';
+
+  @override
+  String get privacyFullLink =>
+      'To read the full privacy policy, open this link:';
+}

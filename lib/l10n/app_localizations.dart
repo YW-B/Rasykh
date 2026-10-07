@@ -1,0 +1,768 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_bn.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fa.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_ms.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_sw.dart';
+import 'app_localizations_tr.dart';
+import 'app_localizations_ur.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('bn'),
+    Locale('en'),
+    Locale('es'),
+    Locale('fa'),
+    Locale('fr'),
+    Locale('id'),
+    Locale('ms'),
+    Locale('ru'),
+    Locale('sw'),
+    Locale('tr'),
+    Locale('ur'),
+  ];
+
+  /// No description provided for @appNameCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'RASYKH'**
+  String get appNameCaps;
+
+  /// No description provided for @navLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get navLibrary;
+
+  /// No description provided for @navMemorize.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorize'**
+  String get navMemorize;
+
+  /// No description provided for @navVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get navVoice;
+
+  /// No description provided for @navProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get navProgress;
+
+  /// No description provided for @dayStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1-DAY STREAK} other{{count}-DAY STREAK}}'**
+  String dayStreak(int count);
+
+  /// No description provided for @welcomePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back, '**
+  String get welcomePrefix;
+
+  /// No description provided for @welcomeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Hafiz'**
+  String get welcomeName;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search surahs…'**
+  String get searchHint;
+
+  /// No description provided for @noSearchResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No surah matches your search.'**
+  String get noSearchResults;
+
+  /// No description provided for @sectionInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get sectionInProgress;
+
+  /// No description provided for @sectionCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get sectionCompleted;
+
+  /// No description provided for @sectionNotStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get sectionNotStarted;
+
+  /// No description provided for @startMemorizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Start memorizing'**
+  String get startMemorizing;
+
+  /// No description provided for @pickSurahToBegin.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a surah below to begin'**
+  String get pickSurahToBegin;
+
+  /// No description provided for @continuePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {ayah} • Part {part}'**
+  String continuePosition(int ayah, int part);
+
+  /// No description provided for @continueMemorizingCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'CONTINUE MEMORIZING'**
+  String get continueMemorizingCaps;
+
+  /// No description provided for @ayatCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 ayah} other{{count} ayat}}'**
+  String ayatCount(int count);
+
+  /// No description provided for @ayatWord.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{ayah} other{ayat}}'**
+  String ayatWord(int count);
+
+  /// No description provided for @daysWord.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Day} other{Days}}'**
+  String daysWord(int count);
+
+  /// No description provided for @surahProgressLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{memorized}/{total} ayat · {done}/{parts} parts'**
+  String surahProgressLine(int memorized, int total, int done, int parts);
+
+  /// No description provided for @meccan.
+  ///
+  /// In en, this message translates to:
+  /// **'Meccan'**
+  String get meccan;
+
+  /// No description provided for @medinan.
+  ///
+  /// In en, this message translates to:
+  /// **'Medinan'**
+  String get medinan;
+
+  /// No description provided for @mutasawiMethodCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'MUTASAWI METHOD'**
+  String get mutasawiMethodCaps;
+
+  /// No description provided for @chooseSurahToMemorize.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a surah to memorize'**
+  String get chooseSurahToMemorize;
+
+  /// No description provided for @mutasawiExplainer.
+  ///
+  /// In en, this message translates to:
+  /// **'Each part is split into 3 equal sections for structured review.'**
+  String get mutasawiExplainer;
+
+  /// No description provided for @linkSection1.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Section 1'**
+  String get linkSection1;
+
+  /// No description provided for @linkSections12.
+  ///
+  /// In en, this message translates to:
+  /// **'Link Sections 1 & 2'**
+  String get linkSections12;
+
+  /// No description provided for @linkAllSections.
+  ///
+  /// In en, this message translates to:
+  /// **'Link all 3 sections'**
+  String get linkAllSections;
+
+  /// No description provided for @chooseAPartCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'CHOOSE A PART'**
+  String get chooseAPartCaps;
+
+  /// No description provided for @partsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayat: {ayat} · Parts: {parts} (up to 10 ayat each)'**
+  String partsSummary(int ayat, int parts);
+
+  /// No description provided for @partN.
+  ///
+  /// In en, this message translates to:
+  /// **'Part {n}'**
+  String partN(int n);
+
+  /// No description provided for @sectionN.
+  ///
+  /// In en, this message translates to:
+  /// **'Section {n}'**
+  String sectionN(int n);
+
+  /// No description provided for @ayahRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {start}–{end}'**
+  String ayahRange(int start, int end);
+
+  /// No description provided for @recallDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Recall ✓'**
+  String get recallDone;
+
+  /// No description provided for @splitIntoThree.
+  ///
+  /// In en, this message translates to:
+  /// **'split into 3 sections'**
+  String get splitIntoThree;
+
+  /// No description provided for @emptyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'(empty)'**
+  String get emptyRange;
+
+  /// No description provided for @tarmeezTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tarmeez (emoji cues)'**
+  String get tarmeezTitle;
+
+  /// No description provided for @tarmeezPartEmojis.
+  ///
+  /// In en, this message translates to:
+  /// **'Emojis for part {n}'**
+  String tarmeezPartEmojis(int n);
+
+  /// No description provided for @tarmeezCue.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory cue'**
+  String get tarmeezCue;
+
+  /// No description provided for @drillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Section {section} — Ayah {ayah}'**
+  String drillTitle(int section, int ayah);
+
+  /// No description provided for @tapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the ayah, then tap the button once for each reading'**
+  String get tapHint;
+
+  /// No description provided for @linkInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recite the completed section(s) together from memory to strengthen the links between ayat.'**
+  String get linkInstructions;
+
+  /// No description provided for @completeAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete & continue'**
+  String get completeAndContinue;
+
+  /// No description provided for @partComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Part complete!'**
+  String get partComplete;
+
+  /// No description provided for @allSectionsLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'All 3 sections memorized & linked.'**
+  String get allSectionsLinked;
+
+  /// No description provided for @nextPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Next part'**
+  String get nextPart;
+
+  /// No description provided for @repeatMutasawi.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorize again (Mutasawi)'**
+  String get repeatMutasawi;
+
+  /// No description provided for @backToSurahs.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to surahs'**
+  String get backToSurahs;
+
+  /// No description provided for @startRecallChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Start recall challenge'**
+  String get startRecallChallenge;
+
+  /// No description provided for @listenFullSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the full surah'**
+  String get listenFullSurah;
+
+  /// No description provided for @recallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recall – {surah}'**
+  String recallTitle(String surah);
+
+  /// No description provided for @stepOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order ayat'**
+  String get stepOrder;
+
+  /// No description provided for @stepNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next ayah'**
+  String get stepNext;
+
+  /// No description provided for @stepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get stepDone;
+
+  /// No description provided for @dragToOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the ayat into the correct order'**
+  String get dragToOrder;
+
+  /// No description provided for @outOfOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Some ayat are out of order. Adjust and try again.'**
+  String get outOfOrder;
+
+  /// No description provided for @perfectRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Perfect recall!'**
+  String get perfectRecall;
+
+  /// No description provided for @checkOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Check order'**
+  String get checkOrder;
+
+  /// No description provided for @questionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {n} of {total}'**
+  String questionOf(int n, int total);
+
+  /// No description provided for @whatComesNext.
+  ///
+  /// In en, this message translates to:
+  /// **'What comes after this ayah?'**
+  String get whatComesNext;
+
+  /// No description provided for @recallComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Recall complete!'**
+  String get recallComplete;
+
+  /// No description provided for @bothGamesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Both games finished successfully.'**
+  String get bothGamesDone;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @yourJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Journey'**
+  String get yourJourney;
+
+  /// No description provided for @consistencyKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Consistency is the key to Hifz.'**
+  String get consistencyKey;
+
+  /// No description provided for @streakStartToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the first day of your Hifz journey.'**
+  String get streakStartToday;
+
+  /// No description provided for @streakKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep up this blessed rhythm.'**
+  String get streakKeepGoing;
+
+  /// No description provided for @currentStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get currentStreak;
+
+  /// No description provided for @dailyTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily target'**
+  String get dailyTargetLabel;
+
+  /// No description provided for @totalAyatMemorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Total ayat memorized'**
+  String get totalAyatMemorized;
+
+  /// No description provided for @outOfQuranAyat.
+  ///
+  /// In en, this message translates to:
+  /// **'out of 6,236 ayat in the Qur\'an'**
+  String get outOfQuranAyat;
+
+  /// No description provided for @ofQuranCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'OF QUR\'AN'**
+  String get ofQuranCaps;
+
+  /// No description provided for @needsReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs review'**
+  String get needsReview;
+
+  /// No description provided for @surahPartLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{surah} – Part {part}'**
+  String surahPartLine(String surah, int part);
+
+  /// No description provided for @startRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Start recall'**
+  String get startRecall;
+
+  /// No description provided for @perSurahProgressCaps.
+  ///
+  /// In en, this message translates to:
+  /// **'PER-SURAH PROGRESS'**
+  String get perSurahProgressCaps;
+
+  /// No description provided for @memorizedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorized'**
+  String get memorizedLabel;
+
+  /// No description provided for @partsCompletedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts completed'**
+  String get partsCompletedLabel;
+
+  /// No description provided for @emptyProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your first memorization from the Library tab'**
+  String get emptyProgress;
+
+  /// No description provided for @surahN.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah {n}'**
+  String surahN(int n);
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Rasykh'**
+  String get supportTitle;
+
+  /// No description provided for @supportBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is completely free and ad-free. Any donation helps cover development and running costs, and is an ongoing charity (sadaqah jariyah) supporting Qur\'an learning worldwide.'**
+  String get supportBody;
+
+  /// No description provided for @bankTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get bankTransfer;
+
+  /// No description provided for @supportRoadmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Roadmap: once support reaches a certain level, we\'ll add, God willing, cloud sync across devices, a memorization dashboard, and more features to improve your Hifz and review.'**
+  String get supportRoadmap;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied {label}'**
+  String copied(String label);
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @deviceLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Device language'**
+  String get deviceLanguage;
+
+  /// No description provided for @requireRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Require recall for stats'**
+  String get requireRecall;
+
+  /// No description provided for @requireRecallDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Only count parts with a completed recall challenge in your progress stats.'**
+  String get requireRecallDesc;
+
+  /// No description provided for @dailyTargetDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of ayat you aim to memorize each day.'**
+  String get dailyTargetDesc;
+
+  /// No description provided for @maqamat.
+  ///
+  /// In en, this message translates to:
+  /// **'Maqamat'**
+  String get maqamat;
+
+  /// No description provided for @voiceQuiz.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice quiz'**
+  String get voiceQuiz;
+
+  /// No description provided for @voiceQuizSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice quiz coming soon…'**
+  String get voiceQuizSoon;
+
+  /// No description provided for @privacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rasykh stores your memorization progress locally on your device. We do not collect or store any of your personal data or send it to any external servers.'**
+  String get privacyBody;
+
+  /// No description provided for @privacyFullLink.
+  ///
+  /// In en, this message translates to:
+  /// **'To read the full privacy policy, open this link:'**
+  String get privacyFullLink;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) => <String>[
+    'ar',
+    'bn',
+    'en',
+    'es',
+    'fa',
+    'fr',
+    'id',
+    'ms',
+    'ru',
+    'sw',
+    'tr',
+    'ur',
+  ].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'bn':
+      return AppLocalizationsBn();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fa':
+      return AppLocalizationsFa();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'id':
+      return AppLocalizationsId();
+    case 'ms':
+      return AppLocalizationsMs();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'sw':
+      return AppLocalizationsSw();
+    case 'tr':
+      return AppLocalizationsTr();
+    case 'ur':
+      return AppLocalizationsUr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

@@ -3,246 +3,12 @@ import 'package:google_fonts/google_fonts.dart';
 import '../data/quran_repository.dart';
 import '../data/progress_repository.dart';
 import '../data/mutasawi_logic.dart';
+import '../data/surah_names.dart';
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
+import '../l10n/l10n.dart';
 import 'mutasawi_session_screen.dart';
-
-// Canonical surah names used for search only.
-class SurahSearchNames {
-  static const Map<int, String> arabic = {
-    1: 'الفاتحة',
-    2: 'البقرة',
-    3: 'آل عمران',
-    4: 'النساء',
-    5: 'المائدة',
-    6: 'الأنعام',
-    7: 'الأعراف',
-    8: 'الأنفال',
-    9: 'التوبة',
-    10: 'يونس',
-    11: 'هود',
-    12: 'يوسف',
-    13: 'الرعد',
-    14: 'إبراهيم',
-    15: 'الحجر',
-    16: 'النحل',
-    17: 'الإسراء',
-    18: 'الكهف',
-    19: 'مريم',
-    20: 'طه',
-    21: 'الأنبياء',
-    22: 'الحج',
-    23: 'المؤمنون',
-    24: 'النور',
-    25: 'الفرقان',
-    26: 'الشعراء',
-    27: 'النمل',
-    28: 'القصص',
-    29: 'العنكبوت',
-    30: 'الروم',
-    31: 'لقمان',
-    32: 'السجدة',
-    33: 'الأحزاب',
-    34: 'سبأ',
-    35: 'فاطر',
-    36: 'يس',
-    37: 'الصافات',
-    38: 'ص',
-    39: 'الزمر',
-    40: 'غافر',
-    41: 'فصلت',
-    42: 'الشورى',
-    43: 'الزخرف',
-    44: 'الدخان',
-    45: 'الجاثية',
-    46: 'الأحقاف',
-    47: 'محمد',
-    48: 'الفتح',
-    49: 'الحجرات',
-    50: 'ق',
-    51: 'الذاريات',
-    52: 'الطور',
-    53: 'النجم',
-    54: 'القمر',
-    55: 'الرحمن',
-    56: 'الواقعة',
-    57: 'الحديد',
-    58: 'المجادلة',
-    59: 'الحشر',
-    60: 'الممتحنة',
-    61: 'الصف',
-    62: 'الجمعة',
-    63: 'المنافقون',
-    64: 'التغابن',
-    65: 'الطلاق',
-    66: 'التحريم',
-    67: 'الملك',
-    68: 'القلم',
-    69: 'الحاقة',
-    70: 'المعارج',
-    71: 'نوح',
-    72: 'الجن',
-    73: 'المزمل',
-    74: 'المدثر',
-    75: 'القيامة',
-    76: 'الإنسان',
-    77: 'المرسلات',
-    78: 'النبأ',
-    79: 'النازعات',
-    80: 'عبس',
-    81: 'التكوير',
-    82: 'الانفطار',
-    83: 'المطففين',
-    84: 'الانشقاق',
-    85: 'البروج',
-    86: 'الطارق',
-    87: 'الأعلى',
-    88: 'الغاشية',
-    89: 'الفجر',
-    90: 'البلد',
-    91: 'الشمس',
-    92: 'الليل',
-    93: 'الضحى',
-    94: 'الشرح',
-    95: 'التين',
-    96: 'العلق',
-    97: 'القدر',
-    98: 'البينة',
-    99: 'الزلزلة',
-    100: 'العاديات',
-    101: 'القارعة',
-    102: 'التكاثر',
-    103: 'العصر',
-    104: 'الهمزة',
-    105: 'الفيل',
-    106: 'قريش',
-    107: 'الماعون',
-    108: 'الكوثر',
-    109: 'الكافرون',
-    110: 'النصر',
-    111: 'المسد',
-    112: 'الإخلاص',
-    113: 'الفلق',
-    114: 'الناس',
-  };
-
-  static const Map<int, String> english = {
-    1: 'Al-Fatihah',
-    2: 'Al-Baqarah',
-    3: 'Aal Imran',
-    4: 'An-Nisa',
-    5: 'Al-Maidah',
-    6: 'Al-Anam',
-    7: 'Al-Araf',
-    8: 'Al-Anfal',
-    9: 'At-Tawbah',
-    10: 'Yunus',
-    11: 'Hud',
-    12: 'Yusuf',
-    13: 'Ar-Rad',
-    14: 'Ibrahim',
-    15: 'Al-Hijr',
-    16: 'An-Nahl',
-    17: 'Al-Isra',
-    18: 'Al-Kahf',
-    19: 'Maryam',
-    20: 'Ta-Ha',
-    21: 'Al-Anbiya',
-    22: 'Al-Hajj',
-    23: 'Al-Muminun',
-    24: 'An-Nur',
-    25: 'Al-Furqan',
-    26: 'Ash-Shuara',
-    27: 'An-Naml',
-    28: 'Al-Qasas',
-    29: 'Al-Ankabut',
-    30: 'Ar-Rum',
-    31: 'Luqman',
-    32: 'As-Sajdah',
-    33: 'Al-Ahzab',
-    34: 'Saba',
-    35: 'Fatir',
-    36: 'Ya-Sin',
-    37: 'As-Saffat',
-    38: 'Sad',
-    39: 'Az-Zumar',
-    40: 'Ghafir',
-    41: 'Fussilat',
-    42: 'Ash-Shura',
-    43: 'Az-Zukhruf',
-    44: 'Ad-Dukhan',
-    45: 'Al-Jathiyah',
-    46: 'Al-Ahqaf',
-    47: 'Muhammad',
-    48: 'Al-Fath',
-    49: 'Al-Hujurat',
-    50: 'Qaf',
-    51: 'Adh-Dhariyat',
-    52: 'At-Tur',
-    53: 'An-Najm',
-    54: 'Al-Qamar',
-    55: 'Ar-Rahman',
-    56: 'Al-Waqiah',
-    57: 'Al-Hadid',
-    58: 'Al-Mujadilah',
-    59: 'Al-Hashr',
-    60: 'Al-Mumtahanah',
-    61: 'As-Saff',
-    62: 'Al-Jumuah',
-    63: 'Al-Munafiqun',
-    64: 'At-Taghabun',
-    65: 'At-Talaq',
-    66: 'At-Tahrim',
-    67: 'Al-Mulk',
-    68: 'Al-Qalam',
-    69: 'Al-Haqqah',
-    70: 'Al-Maarij',
-    71: 'Nuh',
-    72: 'Al-Jinn',
-    73: 'Al-Muzzammil',
-    74: 'Al-Muddathir',
-    75: 'Al-Qiyamah',
-    76: 'Al-Insan',
-    77: 'Al-Mursalat',
-    78: 'An-Naba',
-    79: 'An-Naziat',
-    80: 'Abasa',
-    81: 'At-Takwir',
-    82: 'Al-Infitar',
-    83: 'Al-Mutaffifin',
-    84: 'Al-Inshiqaq',
-    85: 'Al-Buruj',
-    86: 'At-Tariq',
-    87: 'Al-Ala',
-    88: 'Al-Ghashiyah',
-    89: 'Al-Fajr',
-    90: 'Al-Balad',
-    91: 'Ash-Shams',
-    92: 'Al-Layl',
-    93: 'Ad-Duha',
-    94: 'Ash-Sharh',
-    95: 'At-Tin',
-    96: 'Al-Alaq',
-    97: 'Al-Qadr',
-    98: 'Al-Bayyinah',
-    99: 'Az-Zalzalah',
-    100: 'Al-Adiyat',
-    101: 'Al-Qariah',
-    102: 'At-Takathur',
-    103: 'Al-Asr',
-    104: 'Al-Humazah',
-    105: 'Al-Fil',
-    106: 'Quraysh',
-    107: 'Al-Maun',
-    108: 'Al-Kawthar',
-    109: 'Al-Kafirun',
-    110: 'An-Nasr',
-    111: 'Al-Masad',
-    112: 'Al-Ikhlas',
-    113: 'Al-Falaq',
-    114: 'An-Nas',
-  };
-}
+import 'stats_settings_screen.dart';
 
 /// Library / Home screen — live Hifz dashboard.
 class LibraryScreen extends StatefulWidget {
@@ -391,18 +157,21 @@ class _LibraryScreenState extends State<LibraryScreen> {
             Padding(
               padding: const EdgeInsets.only(bottom: 20),
               child: Text(
-                '\u0644\u0627 \u062a\u0648\u062c\u062f \u0633\u0648\u0631\u0629 \u0645\u0637\u0627\u0628\u0642\u0629 \u0644\u0628\u062d\u062b\u0643.',
-                textDirection: TextDirection.rtl,
-                style: GoogleFonts.scheherazadeNew(
+                context.l10n.noSearchResults,
+                style: uiText(
+                  context,
                   color: Colors.white.withValues(alpha: 0.60),
-                  fontSize: 15,
+                  fontSize: 13,
                 ),
               ),
             ),
 
           // In Progress surahs
           if (inProgressFiltered.isNotEmpty) ...[
-            _sectionTitle('قيد الحفظ', count: inProgressFiltered.length),
+            _sectionTitle(
+              context.l10n.sectionInProgress,
+              count: inProgressFiltered.length,
+            ),
             const SizedBox(height: 12),
             ...inProgressFiltered.map(
               (s) => _buildSurahCard(s, surahProgress[s.number]),
@@ -412,7 +181,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
           // Completed surahs
           if (completedFiltered.isNotEmpty) ...[
-            _sectionTitle('مكتمل', count: completedFiltered.length),
+            _sectionTitle(
+              context.l10n.sectionCompleted,
+              count: completedFiltered.length,
+            ),
             const SizedBox(height: 12),
             ...completedFiltered.map(
               (s) => _buildSurahCard(s, surahProgress[s.number]),
@@ -422,7 +194,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
 
           // Not Started surahs
           if (notStartedFiltered.isNotEmpty) ...[
-            _sectionTitle('لم يبدأ بعد', count: notStartedFiltered.length),
+            _sectionTitle(
+              context.l10n.sectionNotStarted,
+              count: notStartedFiltered.length,
+            ),
             const SizedBox(height: 12),
             ...notStartedFiltered.map((s) => _buildSurahCard(s, null)),
           ],
@@ -444,9 +219,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
           children: [
             Text(
               _progress.streakDays > 0
-                  ? '🔥 ${_progress.streakDays} DAY STREAK'
-                  : 'RASYKH',
-              style: GoogleFonts.inter(
+                  ? '🔥 ${context.l10n.dayStreak(_progress.streakDays)}'
+                  : context.l10n.appNameCaps,
+              style: uiText(
+                context,
                 color: AppColors.emerald200,
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
@@ -456,16 +232,18 @@ class _LibraryScreenState extends State<LibraryScreen> {
             const SizedBox(height: 4),
             RichText(
               text: TextSpan(
-                style: GoogleFonts.inter(
+                style: uiText(
+                  context,
                   color: Colors.white,
                   fontSize: 28,
                   fontWeight: FontWeight.w300,
                 ),
                 children: [
-                  const TextSpan(text: 'Welcome back, '),
+                  TextSpan(text: context.l10n.welcomePrefix),
                   TextSpan(
-                    text: 'Hafiz',
-                    style: GoogleFonts.inter(
+                    text: context.l10n.welcomeName,
+                    style: uiText(
+                      context,
                       color: AppColors.emerald400,
                       fontWeight: FontWeight.w500,
                     ),
@@ -476,6 +254,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
           ],
         ),
         GlassButton(
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const StatsSettingsScreen()),
+          ),
           child: Icon(
             Icons.settings_outlined,
             size: 20,
@@ -497,12 +278,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
         border: Border.all(color: Colors.white.withValues(alpha: 0.10)),
       ),
       child: TextField(
-        style: GoogleFonts.inter(color: AppColors.emerald100),
-        textDirection: TextDirection.ltr,
+        style: uiText(context, color: AppColors.emerald100),
         onChanged: (value) => setState(() => _searchQuery = value),
         decoration: InputDecoration(
-          hintText: 'Search Surah, Ayah, or Topic...',
-          hintStyle: GoogleFonts.inter(
+          hintText: context.l10n.searchHint,
+          hintStyle: uiText(
+            context,
             color: AppColors.emerald100.withValues(alpha: 0.30),
           ),
           prefixIcon: Icon(
@@ -527,11 +308,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
         ? _repo.getSurah(lastPos.surahNumber)
         : null;
 
-    final String surahName = surah?.name ?? 'Start Memorizing';
+    final l = context.l10n;
+    final String surahName = surah != null
+        ? surahTitle(context, surah)
+        : l.startMemorizing;
     final String surahNum = surah != null ? '${surah.number}' : '—';
     final String subtitle = lastPos != null
-        ? 'Ayah ${lastPos.ayahNumber} • Chunk ${lastPos.chunkIndex + 1}'
-        : 'Pick a surah below to begin';
+        ? l.continuePosition(lastPos.ayahNumber, lastPos.chunkIndex + 1)
+        : l.pickSurahToBegin;
 
     return GestureDetector(
       onTap: surah != null ? () => _openSurah(surah) : null,
@@ -583,8 +367,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'CONTINUE MEMORIZING',
-                            style: GoogleFonts.inter(
+                            l.continueMemorizingCaps,
+                            style: uiText(
+                              context,
                               color: AppColors.emerald200,
                               fontSize: 10,
                               fontWeight: FontWeight.w500,
@@ -594,7 +379,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
                           const SizedBox(height: 4),
                           Text(
                             surahName,
-                            style: GoogleFonts.inter(
+                            style: uiText(
+                              context,
                               color: Colors.white,
                               fontSize: 20,
                               fontWeight: FontWeight.w500,
@@ -603,7 +389,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
                           const SizedBox(height: 2),
                           Text(
                             subtitle,
-                            style: GoogleFonts.inter(
+                            style: uiText(
+                              context,
                               color: AppColors.emerald100.withValues(
                                 alpha: 0.60,
                               ),
@@ -621,12 +408,12 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   children: [
                     _statChip(
                       Icons.auto_awesome,
-                      '${_progress.totalAyatMemorized} ayat',
+                      l.ayatCount(_progress.totalAyatMemorized),
                     ),
                     const SizedBox(width: 12),
                     _statChip(
                       Icons.local_fire_department,
-                      '${_progress.streakDays} day streak',
+                      '${_progress.streakDays} ${l.daysWord(_progress.streakDays)}',
                     ),
                   ],
                 ),
@@ -673,7 +460,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
           const SizedBox(width: 6),
           Text(
             label,
-            style: GoogleFonts.inter(
+            style: uiText(
+              context,
               color: AppColors.emerald100.withValues(alpha: 0.60),
               fontSize: 11,
             ),
@@ -691,10 +479,10 @@ class _LibraryScreenState extends State<LibraryScreen> {
       children: [
         Text(
           title,
-          textDirection: TextDirection.rtl,
-          style: GoogleFonts.scheherazadeNew(
+          style: uiText(
+            context,
             color: Colors.white.withValues(alpha: 0.80),
-            fontSize: 22,
+            fontSize: 19,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -708,7 +496,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
             ),
             child: Text(
               '$count',
-              style: GoogleFonts.inter(
+              style: uiText(
+                context,
                 color: AppColors.emerald400,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -729,6 +518,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
     final fraction = totalAyat > 0 ? memorized / totalAyat : 0.0;
     final totalChunks = buildChunks(surah.ayat).length;
     final chunksCompleted = sp?.chunksCompleted ?? 0;
+    final subtitleText = surahSubtitle(context, surah);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -760,21 +550,27 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          surah.name,
-                          style: GoogleFonts.inter(
+                          surahTitle(context, surah),
+                          style: uiText(
+                            context,
                             color: Colors.white,
                             fontSize: 17,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          surah.english,
-                          style: GoogleFonts.inter(
-                            color: AppColors.emerald100.withValues(alpha: 0.40),
-                            fontSize: 13,
+                        if (subtitleText.isNotEmpty) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            subtitleText,
+                            style: uiText(
+                              context,
+                              color: AppColors.emerald100.withValues(
+                                alpha: 0.40,
+                              ),
+                              fontSize: 13,
+                            ),
                           ),
-                        ),
+                        ],
                       ],
                     ),
                   ),
@@ -792,8 +588,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
-                          surah.type,
-                          style: GoogleFonts.inter(
+                          surahType(context, surah),
+                          style: uiText(
+                            context,
                             color: AppColors.emerald200.withValues(alpha: 0.50),
                             fontSize: 11,
                           ),
@@ -801,8 +598,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        '${surah.verses} Ayahs',
-                        style: GoogleFonts.inter(
+                        context.l10n.ayatCount(surah.verses),
+                        style: uiText(
+                          context,
                           color: AppColors.emerald200.withValues(alpha: 0.50),
                           fontSize: 11,
                         ),
@@ -833,8 +631,14 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     ),
                     const SizedBox(width: 10),
                     Text(
-                      '$memorized / $totalAyat ayat · $chunksCompleted/$totalChunks chunks',
-                      style: GoogleFonts.inter(
+                      context.l10n.surahProgressLine(
+                        memorized,
+                        totalAyat,
+                        chunksCompleted,
+                        totalChunks,
+                      ),
+                      style: uiText(
+                        context,
                         color: AppColors.emerald100.withValues(alpha: 0.40),
                         fontSize: 10,
                       ),

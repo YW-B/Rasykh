@@ -14,12 +14,6 @@ class MemorizationChunk {
   final List<Ayah> ayat;
 
   const MemorizationChunk({required this.index, required this.ayat});
-
-  /// Human-readable range label, e.g. "Ayah 1–10".
-  String get rangeLabel {
-    if (ayat.isEmpty) return '(empty)';
-    return 'Ayah ${ayat.first.number}–${ayat.last.number}';
-  }
 }
 
 /// Slices surah ayat into page-sized chunks of up to [chunkSize] ayat each.
