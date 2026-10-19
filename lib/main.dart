@@ -5,6 +5,7 @@ import 'data/progress_repository.dart';
 import 'data/tarmeez_repository.dart';
 import 'l10n/l10n.dart';
 import 'theme/app_theme.dart';
+import 'widgets/achievement_card.dart';
 import 'widgets/ambient_background.dart';
 import 'screens/library_screen.dart';
 import 'screens/memorize_screen.dart';
@@ -60,6 +61,32 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _currentIndex = 0;
+  bool _showingMilestone = false;
+
+  @override
+  void initState() {
+    super.initState();
+    ProgressController().pendingMilestone.addListener(_onMilestone);
+  }
+
+  @override
+  void dispose() {
+    ProgressController().pendingMilestone.removeListener(_onMilestone);
+    super.dispose();
+  }
+
+  /// Celebrates milestones over whatever screen is open, one at a time.
+  Future<void> _onMilestone() async {
+    final controller = ProgressController();
+    final milestone = controller.pendingMilestone.value;
+    if (milestone == null || _showingMilestone) return;
+    _showingMilestone = true;
+    // Let the completion screen settle before the card slides up.
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+    if (mounted) await showAchievementSheet(context, milestone);
+    _showingMilestone = false;
+    controller.dismissMilestone();
+  }
 
   static const _screens = [
     LibraryScreen(),

@@ -96,5 +96,14 @@
   "voiceQuiz": "Jaribio la sauti",
   "voiceQuizSoon": "Jaribio la sauti linakuja hivi karibuni…",
   "privacyBody": "Rasykh huhifadhi maendeleo yako ya kuhifadhi kwenye kifaa chako pekee. Hatukusanyi, hatuhifadhi wala kutuma data yako binafsi kwenye seva yoyote ya nje.",
-  "privacyFullLink": "Kusoma sera kamili ya faragha, fungua kiungo hiki:"
+  "privacyFullLink": "Kusoma sera kamili ya faragha, fungua kiungo hiki:",
+  "milestoneReached": "Hatua mpya!",
+  "milestoneShareHint": "Shiriki maendeleo yako na uwahamasishe wengine kuhifadhi.",
+  "shareCard": "Shiriki",
+  "shareProgress": "Shiriki maendeleo",
+  "cardStreakCaption": "Siku za kudumu na Qur'ani",
+  "cardAyatCaption": "Aya za Qur'ani Tukufu ulizohifadhi",
+  "cardSurahCaption": "Sura imehifadhiwa, alhamdulillah",
+  "cardFooter": "Nahifadhi na Rasykh",
+  "shareMessage": "Ninahifadhi Qur'ani na Rasykh 🌿"
 }

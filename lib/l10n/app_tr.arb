@@ -96,5 +96,14 @@
   "voiceQuiz": "Sesli test",
   "voiceQuizSoon": "Sesli test yakında…",
   "privacyBody": "Rasykh, ezber ilerlemeni yalnızca cihazında saklar. Hiçbir kişisel verini toplamaz, saklamaz ve harici sunuculara göndermeyiz.",
-  "privacyFullLink": "Gizlilik politikasının tamamı için bu bağlantıyı aç:"
+  "privacyFullLink": "Gizlilik politikasının tamamı için bu bağlantıyı aç:",
+  "milestoneReached": "Yeni bir başarı!",
+  "milestoneShareHint": "İlerlemeni paylaş, başkalarını da ezberlemeye teşvik et.",
+  "shareCard": "Paylaş",
+  "shareProgress": "İlerlemeyi paylaş",
+  "cardStreakCaption": "Kur'an ile istikrarlı günler",
+  "cardAyatCaption": "Kur'an-ı Kerim'den ezberlenen ayetler",
+  "cardSurahCaption": "Sure ezberlendi, elhamdülillah",
+  "cardFooter": "Rasykh ile ezberliyorum",
+  "shareMessage": "Rasykh ile Kur'an ezberliyorum 🌿"
 }

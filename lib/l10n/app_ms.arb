@@ -96,5 +96,14 @@
   "voiceQuiz": "Kuiz suara",
   "voiceQuizSoon": "Kuiz suara akan datang…",
   "privacyBody": "Rasykh menyimpan kemajuan hafazan anda di peranti anda sahaja. Kami tidak mengumpul, menyimpan atau menghantar data peribadi anda ke mana-mana pelayan luar.",
-  "privacyFullLink": "Untuk membaca dasar privasi penuh, buka pautan ini:"
+  "privacyFullLink": "Untuk membaca dasar privasi penuh, buka pautan ini:",
+  "milestoneReached": "Pencapaian baharu!",
+  "milestoneShareHint": "Kongsi kemajuan anda dan galakkan orang lain menghafal.",
+  "shareCard": "Kongsi",
+  "shareProgress": "Kongsi kemajuan",
+  "cardStreakCaption": "Hari istiqamah bersama al-Quran",
+  "cardAyatCaption": "Ayat al-Quran yang telah dihafal",
+  "cardSurahCaption": "Surah selesai dihafal, alhamdulillah",
+  "cardFooter": "Menghafal bersama Rasykh",
+  "shareMessage": "Saya sedang menghafal al-Quran dengan Rasykh 🌿"
 }

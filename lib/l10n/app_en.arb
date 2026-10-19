@@ -242,5 +242,14 @@
   "voiceQuiz": "Voice quiz",
   "voiceQuizSoon": "Voice quiz coming soon…",
   "privacyBody": "Rasykh stores your memorization progress locally on your device. We do not collect or store any of your personal data or send it to any external servers.",
-  "privacyFullLink": "To read the full privacy policy, open this link:"
+  "privacyFullLink": "To read the full privacy policy, open this link:",
+  "milestoneReached": "Milestone reached!",
+  "milestoneShareHint": "Share your progress and encourage others to memorize.",
+  "shareCard": "Share",
+  "shareProgress": "Share progress",
+  "cardStreakCaption": "Days of consistency with the Quran",
+  "cardAyatCaption": "Ayat memorized from the Holy Quran",
+  "cardSurahCaption": "Surah memorized, alhamdulillah",
+  "cardFooter": "Memorizing with Rasykh",
+  "shareMessage": "I'm memorizing the Quran with Rasykh 🌿"
 }

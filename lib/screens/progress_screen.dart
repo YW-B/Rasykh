@@ -8,6 +8,8 @@ import '../data/quran_repository.dart';
 import '../data/mutasawi_logic.dart';
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
+import '../data/milestones.dart';
+import '../widgets/achievement_card.dart';
 import '../l10n/l10n.dart';
 import 'mutasawi_session_screen.dart';
 import 'privacy_policy_screen.dart';
@@ -197,14 +199,30 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Text(
-                    context.l10n.currentStreak,
-                    style: uiText(
-                      context,
-                      color: AppColors.emerald100,
-                      fontWeight: FontWeight.w500,
+                  Expanded(
+                    child: Text(
+                      context.l10n.currentStreak,
+                      style: uiText(
+                        context,
+                        color: AppColors.emerald100,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
+                  if (days > 0)
+                    IconButton(
+                      tooltip: context.l10n.shareProgress,
+                      onPressed: () => showAchievementSheet(
+                        context,
+                        Milestone(MilestoneKind.streak, days),
+                        celebrate: false,
+                      ),
+                      icon: const Icon(
+                        Icons.ios_share_rounded,
+                        size: 20,
+                        color: AppColors.emerald400,
+                      ),
+                    ),
                 ],
               ),
               const SizedBox(height: 16),
@@ -305,6 +323,27 @@ class _ProgressScreenState extends State<ProgressScreen> {
                     fontSize: 12,
                   ),
                 ),
+                if (stats.totalAyatMemorized > 0)
+                  TextButton.icon(
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      foregroundColor: AppColors.emerald400,
+                    ),
+                    onPressed: () => showAchievementSheet(
+                      context,
+                      Milestone(MilestoneKind.ayat, stats.totalAyatMemorized),
+                      celebrate: false,
+                    ),
+                    icon: const Icon(Icons.ios_share_rounded, size: 16),
+                    label: Text(
+                      context.l10n.shareProgress,
+                      style: uiText(
+                        context,
+                        color: AppColors.emerald400,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),

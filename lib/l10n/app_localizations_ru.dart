@@ -373,4 +373,32 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyFullLink => 'Полная политика конфиденциальности по ссылке:';
+
+  @override
+  String get milestoneReached => 'Новое достижение!';
+
+  @override
+  String get milestoneShareHint =>
+      'Поделитесь успехами и вдохновите других заучивать.';
+
+  @override
+  String get shareCard => 'Поделиться';
+
+  @override
+  String get shareProgress => 'Поделиться прогрессом';
+
+  @override
+  String get cardStreakCaption => 'Дней постоянства с Кораном';
+
+  @override
+  String get cardAyatCaption => 'Аятов Священного Корана выучено';
+
+  @override
+  String get cardSurahCaption => 'Сура выучена, альхамдулиллях';
+
+  @override
+  String get cardFooter => 'Заучиваю с Rasykh';
+
+  @override
+  String get shareMessage => 'Я заучиваю Коран с Rasykh 🌿';
 }

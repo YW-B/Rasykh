@@ -362,4 +362,32 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get privacyFullLink =>
       'مکمل رازداری پالیسی پڑھنے کے لیے یہ لنک کھولیں:';
+
+  @override
+  String get milestoneReached => 'نیا سنگِ میل!';
+
+  @override
+  String get milestoneShareHint =>
+      'اپنی پیش رفت شیئر کریں اور دوسروں کو حفظ کی ترغیب دیں۔';
+
+  @override
+  String get shareCard => 'شیئر کریں';
+
+  @override
+  String get shareProgress => 'پیش رفت شیئر کریں';
+
+  @override
+  String get cardStreakCaption => 'قرآن کے ساتھ پابندی کے دن';
+
+  @override
+  String get cardAyatCaption => 'قرآنِ کریم کی حفظ شدہ آیات';
+
+  @override
+  String get cardSurahCaption => 'سورت حفظ ہو گئی، الحمد للہ';
+
+  @override
+  String get cardFooter => 'راسخ کے ساتھ حفظ';
+
+  @override
+  String get shareMessage => 'میں راسخ کے ساتھ قرآن حفظ کر رہا ہوں 🌿';
 }

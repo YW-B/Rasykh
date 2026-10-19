@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'milestones.dart';
+import 'quran_repository.dart';
 
 // ---------------------------------------------------------------------------
 // Data models
@@ -129,6 +131,7 @@ class _K {
   static const lastActiveDate = 'last_active_date';
   static const requireRecallForStats = 'require_recall_for_stats';
   static const dailyTargetAyat = 'daily_target_ayat';
+  static const celebratedMilestones = 'celebrated_milestones';
 }
 
 // ---------------------------------------------------------------------------
@@ -153,6 +156,13 @@ class ProgressController extends ChangeNotifier {
   // Settings
   bool requireRecallForStats = false;
   int dailyTargetAyat = 10;
+
+  // Milestones
+  final Set<String> _celebrated = {};
+  final List<Milestone> _milestoneQueue = [];
+
+  /// The next milestone waiting to be celebrated, or null.
+  final ValueNotifier<Milestone?> pendingMilestone = ValueNotifier(null);
 
   bool get hasLastPosition => lastPosition != null;
 
@@ -213,6 +223,7 @@ class ProgressController extends ChangeNotifier {
     }
     requireRecallForStats = _prefs.getBool(_K.requireRecallForStats) ?? false;
     dailyTargetAyat = _prefs.getInt(_K.dailyTargetAyat) ?? 10;
+    _celebrated.addAll(_prefs.getStringList(_K.celebratedMilestones) ?? []);
   }
 
   // ---------- Public API ----------
@@ -312,6 +323,7 @@ class ProgressController extends ChangeNotifier {
     }
 
     await _updateStreak();
+    await _checkMilestones(surahNumber: surahNumber);
 
     // Advance last position to next chunk or keep as-is.
     if (nextChunkIndex != null && nextChunkFirstAyah != null) {
@@ -428,6 +440,9 @@ class ProgressController extends ChangeNotifier {
     debugPrint(
       '[Progress] markRecallCompleted → surah=$surahNumber chunk=$chunkIndex',
     );
+    // Revision counts toward the daily streak too.
+    await _updateStreak();
+    await _checkMilestones();
     notifyListeners();
   }
 
@@ -471,6 +486,52 @@ class ProgressController extends ChangeNotifier {
       'nextDue=${today.add(Duration(days: interval))}',
     );
     notifyListeners();
+  }
+
+  /// Call once the pending milestone has been shown; queues up the next one.
+  void dismissMilestone() {
+    if (_milestoneQueue.isNotEmpty) _milestoneQueue.removeAt(0);
+    pendingMilestone.value = _milestoneQueue.isEmpty
+        ? null
+        : _milestoneQueue.first;
+  }
+
+  /// Queues any newly reached milestones. When several thresholds of the
+  /// same kind are crossed at once (e.g. after an app update), only the
+  /// highest is celebrated; the rest are recorded silently.
+  Future<void> _checkMilestones({int? surahNumber}) async {
+    final fresh = <Milestone>[];
+
+    void consider(MilestoneKind kind, List<int> thresholds, int current) {
+      Milestone? best;
+      for (final t in thresholds) {
+        if (current < t) break;
+        final m = Milestone(kind, t);
+        if (_celebrated.add(m.id)) best = m;
+      }
+      if (best != null) fresh.add(best);
+    }
+
+    consider(MilestoneKind.streak, kStreakMilestones, streakDays);
+    consider(MilestoneKind.ayat, kAyatMilestones, totalAyatMemorized);
+
+    if (surahNumber != null) {
+      final total = QuranRepository().getSurah(surahNumber)?.verses ?? 0;
+      final done = _chunks.values
+          .where((c) => c.surahNumber == surahNumber && c.completedMemorization)
+          .fold<int>(0, (sum, c) => sum + c.ayatCount);
+      final m = Milestone(MilestoneKind.surah, surahNumber);
+      if (total > 0 && done >= total && _celebrated.add(m.id)) {
+        // A finished surah is the biggest moment; show it first.
+        fresh.insert(0, m);
+      }
+    }
+
+    if (fresh.isEmpty) return;
+    await _prefs.setStringList(_K.celebratedMilestones, _celebrated.toList());
+    _milestoneQueue.addAll(fresh);
+    pendingMilestone.value ??= _milestoneQueue.first;
+    debugPrint('[Progress] milestones reached → ${fresh.map((m) => m.id)}');
   }
 
   // ---------- Internal helpers ----------

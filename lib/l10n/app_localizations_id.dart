@@ -365,4 +365,32 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get privacyFullLink =>
       'Untuk membaca kebijakan privasi lengkap, buka tautan ini:';
+
+  @override
+  String get milestoneReached => 'Pencapaian baru!';
+
+  @override
+  String get milestoneShareHint =>
+      'Bagikan progresmu dan semangati orang lain untuk menghafal.';
+
+  @override
+  String get shareCard => 'Bagikan';
+
+  @override
+  String get shareProgress => 'Bagikan progres';
+
+  @override
+  String get cardStreakCaption => 'Hari istiqamah bersama Al-Qur\'an';
+
+  @override
+  String get cardAyatCaption => 'Ayat Al-Qur\'an yang telah dihafal';
+
+  @override
+  String get cardSurahCaption => 'Surah selesai dihafal, alhamdulillah';
+
+  @override
+  String get cardFooter => 'Menghafal bersama Rasykh';
+
+  @override
+  String get shareMessage => 'Aku sedang menghafal Al-Qur\'an dengan Rasykh 🌿';
 }

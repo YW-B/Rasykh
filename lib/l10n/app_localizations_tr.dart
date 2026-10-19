@@ -359,4 +359,32 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get privacyFullLink =>
       'Gizlilik politikasının tamamı için bu bağlantıyı aç:';
+
+  @override
+  String get milestoneReached => 'Yeni bir başarı!';
+
+  @override
+  String get milestoneShareHint =>
+      'İlerlemeni paylaş, başkalarını da ezberlemeye teşvik et.';
+
+  @override
+  String get shareCard => 'Paylaş';
+
+  @override
+  String get shareProgress => 'İlerlemeyi paylaş';
+
+  @override
+  String get cardStreakCaption => 'Kur\'an ile istikrarlı günler';
+
+  @override
+  String get cardAyatCaption => 'Kur\'an-ı Kerim\'den ezberlenen ayetler';
+
+  @override
+  String get cardSurahCaption => 'Sure ezberlendi, elhamdülillah';
+
+  @override
+  String get cardFooter => 'Rasykh ile ezberliyorum';
+
+  @override
+  String get shareMessage => 'Rasykh ile Kur\'an ezberliyorum 🌿';
 }

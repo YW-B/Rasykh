@@ -380,4 +380,32 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get privacyFullLink =>
       'للاطلاع على سياسة الخصوصية كاملة، يرجى فتح الرابط التالي:';
+
+  @override
+  String get milestoneReached => 'إنجاز جديد!';
+
+  @override
+  String get milestoneShareHint =>
+      'شارك إنجازك وكن سببًا في تحفيز غيرك على الحفظ.';
+
+  @override
+  String get shareCard => 'مشاركة';
+
+  @override
+  String get shareProgress => 'مشاركة التقدّم';
+
+  @override
+  String get cardStreakCaption => 'أيام من الالتزام مع القرآن';
+
+  @override
+  String get cardAyatCaption => 'آيات حفظتها من القرآن الكريم';
+
+  @override
+  String get cardSurahCaption => 'أتممت حفظ السورة، الحمد لله';
+
+  @override
+  String get cardFooter => 'أحفظ مع راسخ';
+
+  @override
+  String get shareMessage => 'أحفظ القرآن الكريم مع تطبيق راسخ 🌿';
 }

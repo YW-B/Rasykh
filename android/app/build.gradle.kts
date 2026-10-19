@@ -64,3 +64,8 @@ android {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // FileProvider for sharing milestone cards.
+    implementation("androidx.core:core:1.13.1")
+}

@@ -699,6 +699,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To read the full privacy policy, open this link:'**
   String get privacyFullLink;
+
+  /// No description provided for @milestoneReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone reached!'**
+  String get milestoneReached;
+
+  /// No description provided for @milestoneShareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your progress and encourage others to memorize.'**
+  String get milestoneShareHint;
+
+  /// No description provided for @shareCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareCard;
+
+  /// No description provided for @shareProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Share progress'**
+  String get shareProgress;
+
+  /// No description provided for @cardStreakCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Days of consistency with the Quran'**
+  String get cardStreakCaption;
+
+  /// No description provided for @cardAyatCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayat memorized from the Holy Quran'**
+  String get cardAyatCaption;
+
+  /// No description provided for @cardSurahCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Surah memorized, alhamdulillah'**
+  String get cardSurahCaption;
+
+  /// No description provided for @cardFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorizing with Rasykh'**
+  String get cardFooter;
+
+  /// No description provided for @shareMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m memorizing the Quran with Rasykh 🌿'**
+  String get shareMessage;
 }
 
 class _AppLocalizationsDelegate

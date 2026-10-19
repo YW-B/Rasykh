@@ -374,4 +374,32 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get privacyFullLink =>
       'Pour lire la politique de confidentialité complète, ouvrez ce lien :';
+
+  @override
+  String get milestoneReached => 'Nouveau palier atteint !';
+
+  @override
+  String get milestoneShareHint =>
+      'Partagez vos progrès et encouragez les autres à mémoriser.';
+
+  @override
+  String get shareCard => 'Partager';
+
+  @override
+  String get shareProgress => 'Partager mes progrès';
+
+  @override
+  String get cardStreakCaption => 'Jours de constance avec le Coran';
+
+  @override
+  String get cardAyatCaption => 'Versets mémorisés du Saint Coran';
+
+  @override
+  String get cardSurahCaption => 'Sourate mémorisée, alhamdulillah';
+
+  @override
+  String get cardFooter => 'Je mémorise avec Rasykh';
+
+  @override
+  String get shareMessage => 'Je mémorise le Coran avec Rasykh 🌿';
 }

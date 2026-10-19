@@ -96,5 +96,14 @@
   "voiceQuiz": "Prueba de voz",
   "voiceQuizSoon": "La prueba de voz llegará pronto…",
   "privacyBody": "Rasykh guarda tu progreso de memorización solo en tu dispositivo. No recopilamos ni almacenamos tus datos personales ni los enviamos a servidores externos.",
-  "privacyFullLink": "Para leer la política de privacidad completa, abre este enlace:"
+  "privacyFullLink": "Para leer la política de privacidad completa, abre este enlace:",
+  "milestoneReached": "¡Nuevo logro!",
+  "milestoneShareHint": "Comparte tu progreso y anima a otros a memorizar.",
+  "shareCard": "Compartir",
+  "shareProgress": "Compartir progreso",
+  "cardStreakCaption": "Días de constancia con el Corán",
+  "cardAyatCaption": "Aleyas memorizadas del Sagrado Corán",
+  "cardSurahCaption": "Sura memorizada, alhamdulillah",
+  "cardFooter": "Memorizando con Rasykh",
+  "shareMessage": "Estoy memorizando el Corán con Rasykh 🌿"
 }

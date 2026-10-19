@@ -359,4 +359,32 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get privacyFullLink =>
       'সম্পূর্ণ গোপনীয়তা নীতি পড়তে এই লিংকটি খুলুন:';
+
+  @override
+  String get milestoneReached => 'নতুন মাইলফলক!';
+
+  @override
+  String get milestoneShareHint =>
+      'আপনার অগ্রগতি শেয়ার করুন এবং অন্যদের হিফজে উৎসাহ দিন।';
+
+  @override
+  String get shareCard => 'শেয়ার';
+
+  @override
+  String get shareProgress => 'অগ্রগতি শেয়ার করুন';
+
+  @override
+  String get cardStreakCaption => 'কুরআনের সাথে নিয়মিত থাকার দিন';
+
+  @override
+  String get cardAyatCaption => 'কুরআন কারিমের মুখস্থ আয়াত';
+
+  @override
+  String get cardSurahCaption => 'সূরা মুখস্থ হয়েছে, আলহামদুলিল্লাহ';
+
+  @override
+  String get cardFooter => 'রাসিখের সাথে হিফজ করছি';
+
+  @override
+  String get shareMessage => 'আমি রাসিখ দিয়ে কুরআন মুখস্থ করছি 🌿';
 }

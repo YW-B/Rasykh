@@ -365,4 +365,32 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get privacyFullLink =>
       'Kusoma sera kamili ya faragha, fungua kiungo hiki:';
+
+  @override
+  String get milestoneReached => 'Hatua mpya!';
+
+  @override
+  String get milestoneShareHint =>
+      'Shiriki maendeleo yako na uwahamasishe wengine kuhifadhi.';
+
+  @override
+  String get shareCard => 'Shiriki';
+
+  @override
+  String get shareProgress => 'Shiriki maendeleo';
+
+  @override
+  String get cardStreakCaption => 'Siku za kudumu na Qur\'ani';
+
+  @override
+  String get cardAyatCaption => 'Aya za Qur\'ani Tukufu ulizohifadhi';
+
+  @override
+  String get cardSurahCaption => 'Sura imehifadhiwa, alhamdulillah';
+
+  @override
+  String get cardFooter => 'Nahifadhi na Rasykh';
+
+  @override
+  String get shareMessage => 'Ninahifadhi Qur\'ani na Rasykh 🌿';
 }

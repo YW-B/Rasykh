@@ -96,5 +96,14 @@
   "voiceQuiz": "Kuis suara",
   "voiceQuizSoon": "Kuis suara segera hadir…",
   "privacyBody": "Rasykh menyimpan kemajuan hafalan Anda hanya di perangkat Anda. Kami tidak mengumpulkan, menyimpan, atau mengirim data pribadi Anda ke server mana pun.",
-  "privacyFullLink": "Untuk membaca kebijakan privasi lengkap, buka tautan ini:"
+  "privacyFullLink": "Untuk membaca kebijakan privasi lengkap, buka tautan ini:",
+  "milestoneReached": "Pencapaian baru!",
+  "milestoneShareHint": "Bagikan progresmu dan semangati orang lain untuk menghafal.",
+  "shareCard": "Bagikan",
+  "shareProgress": "Bagikan progres",
+  "cardStreakCaption": "Hari istiqamah bersama Al-Qur'an",
+  "cardAyatCaption": "Ayat Al-Qur'an yang telah dihafal",
+  "cardSurahCaption": "Surah selesai dihafal, alhamdulillah",
+  "cardFooter": "Menghafal bersama Rasykh",
+  "shareMessage": "Aku sedang menghafal Al-Qur'an dengan Rasykh 🌿"
 }

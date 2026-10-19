@@ -360,4 +360,32 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get privacyFullLink =>
       'برای خواندن کامل سیاست حریم خصوصی، این پیوند را باز کن:';
+
+  @override
+  String get milestoneReached => 'دستاورد تازه!';
+
+  @override
+  String get milestoneShareHint =>
+      'پیشرفتت را به اشتراک بگذار و دیگران را به حفظ تشویق کن.';
+
+  @override
+  String get shareCard => 'اشتراک‌گذاری';
+
+  @override
+  String get shareProgress => 'اشتراک پیشرفت';
+
+  @override
+  String get cardStreakCaption => 'روزهای استمرار با قرآن';
+
+  @override
+  String get cardAyatCaption => 'آیه‌های حفظ‌شده از قرآن کریم';
+
+  @override
+  String get cardSurahCaption => 'حفظ سوره تمام شد، الحمدلله';
+
+  @override
+  String get cardFooter => 'با راسخ حفظ می‌کنم';
+
+  @override
+  String get shareMessage => 'با راسخ قرآن حفظ می‌کنم 🌿';
 }

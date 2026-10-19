@@ -364,4 +364,32 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get privacyFullLink =>
       'Untuk membaca dasar privasi penuh, buka pautan ini:';
+
+  @override
+  String get milestoneReached => 'Pencapaian baharu!';
+
+  @override
+  String get milestoneShareHint =>
+      'Kongsi kemajuan anda dan galakkan orang lain menghafal.';
+
+  @override
+  String get shareCard => 'Kongsi';
+
+  @override
+  String get shareProgress => 'Kongsi kemajuan';
+
+  @override
+  String get cardStreakCaption => 'Hari istiqamah bersama al-Quran';
+
+  @override
+  String get cardAyatCaption => 'Ayat al-Quran yang telah dihafal';
+
+  @override
+  String get cardSurahCaption => 'Surah selesai dihafal, alhamdulillah';
+
+  @override
+  String get cardFooter => 'Menghafal bersama Rasykh';
+
+  @override
+  String get shareMessage => 'Saya sedang menghafal al-Quran dengan Rasykh 🌿';
 }
