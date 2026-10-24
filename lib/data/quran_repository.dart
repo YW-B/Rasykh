@@ -154,9 +154,11 @@ class QuranRepository {
       final List<dynamic> ayahsList = s['ayahs'] as List<dynamic>;
 
       final ayat = ayahsList.map((a) {
+        final int ayahNum = a['number'] as int;
+        final String text = a['text'] as String;
         return Ayah(
-          number: a['number'] as int,
-          arabic: a['text'] as String,
+          number: ayahNum,
+          arabic: ayahNum == 1 ? stripBasmala(num, text) : text,
           english: '', // No translation in Tanzil Uthmani — add later
         );
       }).toList();
@@ -172,6 +174,33 @@ class QuranRepository {
     }).toList();
 
     _loaded = true;
+  }
+
+  // ---------- Basmala ----------
+
+  static const String _basmalaSkeleton = 'بسم الله الرحمن الرحيم';
+
+  /// Harakat, superscript alef, tatweel and Quranic annotation marks.
+  static final RegExp _marks = RegExp('[ً-ٰٟـۖ-ۭ]');
+
+  static final RegExp _firstFourWords = RegExp(r'^\s*(?:\S+\s+){4}');
+
+  /// The Tanzil text prefixes ayah 1 of surahs 2–114 (except 9) with the
+  /// Basmala, which is not part of that ayah. Removes it, matching on the
+  /// bare letters since the diacritics vary (e.g. «بِّسْمِ» in 95 and 97).
+  /// Surah 1 is returned unchanged: there the Basmala IS ayah 1.
+  static String stripBasmala(int surahNumber, String text) {
+    if (surahNumber == 1) return text;
+    final match = _firstFourWords.firstMatch(text);
+    if (match == null) return text;
+    final head = match
+        .group(0)!
+        .trim()
+        .split(RegExp(r'\s+'))
+        .join(' ')
+        .replaceAll(_marks, '');
+    if (head != _basmalaSkeleton) return text;
+    return text.substring(match.end);
   }
 
   /// Whether [init] has completed.
