@@ -395,4 +395,91 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shareMessage => 'Estoy memorizando el Corán con Rasykh 🌿';
+
+  @override
+  String get todayPlan => 'Plan de hoy';
+
+  @override
+  String get todayReviews => 'Partes por repasar';
+
+  @override
+  String get todayNewAyat => 'Aleyas nuevas hoy';
+
+  @override
+  String get todayAllReviewed => 'Listo';
+
+  @override
+  String get startReview => 'Empezar repaso';
+
+  @override
+  String get hideModeAuto => 'Auto';
+
+  @override
+  String get hideModeFull => 'Completa';
+
+  @override
+  String get hideModeHints => 'Pistas';
+
+  @override
+  String get hideModeHidden => 'Oculta';
+
+  @override
+  String get hideHint =>
+      'Recita de memoria — mantén pulsada la aleya para verla';
+
+  @override
+  String get weakJoinsTitle => 'Uniones débiles';
+
+  @override
+  String get weakJoinsDesc =>
+      'Uniones que fallaste en el juego de memoria. Lee el final de la aleya, recuerda cómo empieza la siguiente y toca para comprobar.';
+
+  @override
+  String get orderMushaf => 'Orden del Mushaf';
+
+  @override
+  String get orderJuzAmma => 'Primero Juz \'Amma';
+
+  @override
+  String get quranTextSize => 'Tamaño del texto coránico';
+
+  @override
+  String get nightReading => 'Lectura nocturna';
+
+  @override
+  String get nightReadingDesc =>
+      'Texto más cálido y suave y fondo quieto para leer de noche.';
+
+  @override
+  String get backupTitle => 'Copia de seguridad';
+
+  @override
+  String get backupDesc =>
+      'Tu progreso solo se guarda en este teléfono. Guarda una copia para restaurarlo en un teléfono nuevo.';
+
+  @override
+  String get exportBackup => 'Guardar copia';
+
+  @override
+  String get importBackup => 'Restaurar copia';
+
+  @override
+  String get restoreConfirmTitle => '¿Restaurar esta copia?';
+
+  @override
+  String get restoreConfirmBody =>
+      'Tu progreso actual en este teléfono se reemplazará.';
+
+  @override
+  String get restoreAction => 'Restaurar';
+
+  @override
+  String get backupRestored => 'Copia restaurada';
+
+  @override
+  String get backupInvalid => 'Este archivo no es una copia de Rasykh.';
+
+  @override
+  String get audioUnavailable =>
+      'El audio no está disponible ahora. Revisa tu conexión — memorizar funciona sin internet.';
 }

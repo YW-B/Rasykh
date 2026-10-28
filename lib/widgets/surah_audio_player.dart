@@ -36,15 +36,24 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
       stream: _player.playerStateStream,
       builder: (context, snapshot) {
         final state = snapshot.data;
+        final isThisSurah =
+            AudioService.instance.loadedSurah == widget.surahNumber;
         final playing =
+            isThisSurah &&
             state?.playing == true &&
             state?.processingState != ProcessingState.completed;
+        final loading =
+            isThisSurah &&
+            (state?.processingState == ProcessingState.loading ||
+                state?.processingState == ProcessingState.buffering);
 
         return StreamBuilder<Duration>(
           stream: _player.positionStream,
           builder: (context, posSnap) {
             final position = posSnap.data ?? Duration.zero;
-            final duration = _player.duration ?? Duration.zero;
+            final duration = isThisSurah
+                ? (_player.duration ?? Duration.zero)
+                : Duration.zero;
             final max = duration.inMilliseconds > 0
                 ? duration.inMilliseconds.toDouble()
                 : 0.0;
@@ -77,9 +86,16 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
                       onTap: () async {
                         if (playing) {
                           await AudioService.instance.pause();
-                        } else {
-                          await AudioService.instance.playSurah(
-                            widget.surahNumber,
+                          return;
+                        }
+                        final messenger = ScaffoldMessenger.maybeOf(context);
+                        final message = context.l10n.audioUnavailable;
+                        final ok = await AudioService.instance.playSurah(
+                          widget.surahNumber,
+                        );
+                        if (!ok) {
+                          messenger?.showSnackBar(
+                            SnackBar(content: Text(message)),
                           );
                         }
                       },
@@ -98,10 +114,18 @@ class _SurahAudioPlayerState extends State<SurahAudioPlayer> {
                             ),
                           ],
                         ),
-                        child: Icon(
-                          playing ? Icons.pause : Icons.play_arrow,
-                          color: Colors.white,
-                        ),
+                        child: loading
+                            ? const Padding(
+                                padding: EdgeInsets.all(11),
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: Colors.white,
+                                ),
+                              )
+                            : Icon(
+                                playing ? Icons.pause : Icons.play_arrow,
+                                color: Colors.white,
+                              ),
                       ),
                     ),
                     const SizedBox(width: 4),

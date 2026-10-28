@@ -408,4 +408,89 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareMessage => 'أحفظ القرآن الكريم مع تطبيق راسخ 🌿';
+
+  @override
+  String get todayPlan => 'خطة اليوم';
+
+  @override
+  String get todayReviews => 'أجزاء للمراجعة';
+
+  @override
+  String get todayNewAyat => 'آيات جديدة اليوم';
+
+  @override
+  String get todayAllReviewed => 'تمّ';
+
+  @override
+  String get startReview => 'ابدأ المراجعة';
+
+  @override
+  String get hideModeAuto => 'تلقائي';
+
+  @override
+  String get hideModeFull => 'كاملة';
+
+  @override
+  String get hideModeHints => 'تلميح';
+
+  @override
+  String get hideModeHidden => 'مخفية';
+
+  @override
+  String get hideHint => 'اقرأ من حفظك — اضغط مطوّلًا على الآية لتنظر إليها';
+
+  @override
+  String get weakJoinsTitle => 'روابط ضعيفة';
+
+  @override
+  String get weakJoinsDesc =>
+      'مواضع أخطأت فيها في لعبة التذكّر. اقرأ آخر الآية، وتذكّر بداية التي تليها، ثم اضغط للتحقق.';
+
+  @override
+  String get orderMushaf => 'ترتيب المصحف';
+
+  @override
+  String get orderJuzAmma => 'جزء عمّ أولًا';
+
+  @override
+  String get quranTextSize => 'حجم خط القرآن';
+
+  @override
+  String get nightReading => 'القراءة الليلية';
+
+  @override
+  String get nightReadingDesc => 'خط أدفأ وأهدأ وخلفية ثابتة للقراءة ليلًا.';
+
+  @override
+  String get backupTitle => 'النسخ الاحتياطي';
+
+  @override
+  String get backupDesc =>
+      'تقدّمك محفوظ على هذا الهاتف فقط. احفظ نسخة احتياطية لتستعيده على هاتف جديد.';
+
+  @override
+  String get exportBackup => 'حفظ نسخة';
+
+  @override
+  String get importBackup => 'استعادة نسخة';
+
+  @override
+  String get restoreConfirmTitle => 'استعادة هذه النسخة؟';
+
+  @override
+  String get restoreConfirmBody =>
+      'سيُستبدل تقدّمك الحالي على هذا الهاتف بما في النسخة الاحتياطية.';
+
+  @override
+  String get restoreAction => 'استعادة';
+
+  @override
+  String get backupRestored => 'تمت استعادة النسخة';
+
+  @override
+  String get backupInvalid => 'هذا الملف ليس نسخة احتياطية من راسخ.';
+
+  @override
+  String get audioUnavailable =>
+      'الصوت غير متاح الآن. تحقّق من اتصالك بالإنترنت — الحفظ يعمل دون إنترنت.';
 }

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../data/backup.dart';
 import '../data/progress_repository.dart';
+import '../data/reading_prefs.dart';
+import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
 import '../l10n/l10n.dart';
@@ -76,9 +79,16 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
                       children: [
                         _buildLanguagePicker(),
                         const SizedBox(height: 16),
+                        ListenableBuilder(
+                          listenable: ReadingPrefs(),
+                          builder: (context, _) => _buildReading(),
+                        ),
+                        const SizedBox(height: 16),
                         _buildRecallToggle(),
                         const SizedBox(height: 16),
                         _buildDailyTarget(),
+                        const SizedBox(height: 16),
+                        _buildBackup(),
                       ],
                     ),
                   ),
@@ -166,6 +176,234 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
         },
       ),
     );
+  }
+
+  // ---- Reading: Quran text size + night reading ----
+  Widget _buildReading() {
+    final prefs = ReadingPrefs();
+    final l = context.l10n;
+    return GlassPanel(
+      borderRadius: 20,
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.quranTextSize,
+            style: uiText(
+              context,
+              color: Colors.white,
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              for (final scale in ReadingPrefs.scales)
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () => prefs.setQuranScale(scale),
+                      child: Container(
+                        height: 52,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          color: prefs.quranScale == scale
+                              ? AppColors.emerald500.withValues(alpha: 0.25)
+                              : Colors.white.withValues(alpha: 0.04),
+                          border: Border.all(
+                            color: prefs.quranScale == scale
+                                ? AppColors.emerald400
+                                : Colors.white.withValues(alpha: 0.08),
+                          ),
+                        ),
+                        child: Text(
+                          'ع',
+                          style: GoogleFonts.amiri(
+                            color: Colors.white,
+                            fontSize: 20 * scale,
+                            height: 1.2,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Center(
+            child: Text(
+              'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+              textDirection: TextDirection.rtl,
+              style: prefs.quranStyle(22),
+            ),
+          ),
+          const Divider(height: 28, color: Colors.white12),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.nightReading,
+                      style: uiText(
+                        context,
+                        color: Colors.white,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l.nightReadingDesc,
+                      style: uiText(
+                        context,
+                        color: AppColors.emerald100.withValues(alpha: 0.40),
+                        fontSize: 12,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Switch.adaptive(
+                value: prefs.night,
+                activeTrackColor: AppColors.emerald500,
+                onChanged: prefs.setNight,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ---- Backup: export / restore all on-device data ----
+  Widget _buildBackup() {
+    final l = context.l10n;
+    Widget button(IconData icon, String label, VoidCallback onTap) => Expanded(
+      child: OutlinedButton.icon(
+        onPressed: onTap,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.emerald400,
+          side: BorderSide(color: AppColors.emerald400.withValues(alpha: 0.45)),
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+        icon: Icon(icon, size: 18),
+        label: Text(
+          label,
+          style: uiText(context, color: AppColors.emerald400, fontSize: 13),
+        ),
+      ),
+    );
+
+    return GlassPanel(
+      borderRadius: 20,
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l.backupTitle,
+            style: uiText(
+              context,
+              color: Colors.white,
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            l.backupDesc,
+            style: uiText(
+              context,
+              color: AppColors.emerald100.withValues(alpha: 0.40),
+              fontSize: 12,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              button(Icons.upload_file, l.exportBackup, _exportBackup),
+              const SizedBox(width: 10),
+              button(Icons.restore, l.importBackup, _importBackup),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _exportBackup() async {
+    final bytes = await Backup.create();
+    await ShareService.shareFile(
+      bytes,
+      fileName: Backup.fileName(),
+      mime: 'application/json',
+    );
+  }
+
+  Future<void> _importBackup() async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final material = MaterialLocalizations.of(context);
+    final bytes = await ShareService.pickFile();
+    if (bytes == null || !mounted) return;
+    final values = Backup.parse(bytes);
+    if (values == null) {
+      messenger.showSnackBar(SnackBar(content: Text(l.backupInvalid)));
+      return;
+    }
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.darkerEmerald,
+        title: Text(
+          l.restoreConfirmTitle,
+          style: uiText(ctx, color: Colors.white, fontSize: 18),
+        ),
+        content: Text(
+          l.restoreConfirmBody,
+          style: uiText(
+            ctx,
+            color: AppColors.emerald100.withValues(alpha: 0.75),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(material.cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.emerald500,
+            ),
+            child: Text(l.restoreAction),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    await Backup.restore(values);
+    if (!mounted) return;
+    final pc = ProgressController();
+    setState(() {
+      _requireRecall = pc.requireRecallForStats;
+      _dailyTarget = pc.dailyTargetAyat;
+    });
+    messenger.showSnackBar(SnackBar(content: Text(l.backupRestored)));
   }
 
   Widget _buildRecallToggle() {

@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../data/quran_repository.dart';
 import '../data/mutasawi_logic.dart';
 import '../data/progress_repository.dart';
+import '../data/reading_prefs.dart';
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
 import '../widgets/ambient_background.dart';
@@ -39,6 +40,12 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
   late List<_NextAyahQuestion> _questions;
   int? _selectedOption;
   bool _answered = false;
+
+  /// Any wrong move in either game makes the next review come sooner.
+  bool _hadMistake = false;
+
+  /// Questions answered wrong at least once (index into [_questions]).
+  final Set<int> _missedQuestions = {};
 
   @override
   void initState() {
@@ -95,6 +102,17 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
         ),
       );
     }
+    // Joins missed in earlier sessions come first.
+    final pc = ProgressController();
+    final weak = [
+      for (final q in _questions)
+        if (pc.isWeakJoin(widget.surah.number, q.prompt.number)) q,
+    ];
+    _questions = [
+      ...weak,
+      for (final q in _questions)
+        if (!weak.contains(q)) q,
+    ];
     _questionIndex = 0;
     _selectedOption = null;
     _answered = false;
@@ -110,6 +128,7 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
         wrong.add(i);
       }
     }
+    if (wrong.isNotEmpty) _hadMistake = true;
     setState(() {
       _orderChecked = true;
       _wrongIndices = wrong;
@@ -143,6 +162,12 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
       _selectedOption = index;
       if (isCorrect) {
         _answered = true;
+        if (!_missedQuestions.contains(_questionIndex)) {
+          ProgressController().clearWeakJoin(
+            widget.surah.number,
+            q.prompt.number,
+          );
+        }
         // Auto-advance after brief pause.
         Future.delayed(const Duration(milliseconds: 600), () {
           if (!mounted) return;
@@ -159,18 +184,17 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
             pc.scheduleRecall(
               surahNumber: widget.surah.number,
               chunkIndex: widget.chunk.index,
-              wasEasy: true,
+              wasEasy: !_hadMistake,
             );
             setState(() => _step = _RecallStep.complete);
           }
         });
       } else {
-        // Wrong answer — schedule sooner review (chunk stays in queue).
-        ProgressController().scheduleRecall(
-          surahNumber: widget.surah.number,
-          chunkIndex: widget.chunk.index,
-          wasEasy: false,
-        );
+        // Wrong answer — remember the weak join; the review will come
+        // back sooner when the game ends.
+        _hadMistake = true;
+        _missedQuestions.add(_questionIndex);
+        ProgressController().markWeakJoin(widget.surah.number, q.prompt.number);
       }
     });
   }
@@ -362,8 +386,8 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: GoogleFonts.scheherazadeNew(
-                            color: Colors.white,
-                            fontSize: 18,
+                            color: ReadingPrefs().quranStyle(18).color,
+                            fontSize: 18 * ReadingPrefs().quranScale,
                             height: 1.8,
                           ),
                         ),
@@ -523,7 +547,7 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
                   q.prompt.arabic,
                   textDirection: TextDirection.rtl,
                   textAlign: TextAlign.center,
-                  style: AppTheme.quranTextStyle.copyWith(fontSize: 26),
+                  style: ReadingPrefs().quranStyle(26),
                 ),
               ],
             ),
@@ -600,8 +624,8 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
                           maxLines: 3,
                           overflow: TextOverflow.ellipsis,
                           style: GoogleFonts.scheherazadeNew(
-                            color: Colors.white,
-                            fontSize: 18,
+                            color: ReadingPrefs().quranStyle(18).color,
+                            fontSize: 18 * ReadingPrefs().quranScale,
                             height: 1.8,
                           ),
                         ),

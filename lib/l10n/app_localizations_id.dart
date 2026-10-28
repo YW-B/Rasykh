@@ -393,4 +393,91 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shareMessage => 'Aku sedang menghafal Al-Qur\'an dengan Rasykh 🌿';
+
+  @override
+  String get todayPlan => 'Rencana hari ini';
+
+  @override
+  String get todayReviews => 'Bagian untuk diulang';
+
+  @override
+  String get todayNewAyat => 'Ayat baru hari ini';
+
+  @override
+  String get todayAllReviewed => 'Selesai';
+
+  @override
+  String get startReview => 'Mulai murajaah';
+
+  @override
+  String get hideModeAuto => 'Otomatis';
+
+  @override
+  String get hideModeFull => 'Lengkap';
+
+  @override
+  String get hideModeHints => 'Petunjuk';
+
+  @override
+  String get hideModeHidden => 'Tersembunyi';
+
+  @override
+  String get hideHint =>
+      'Bacalah dari hafalan — tekan lama ayat untuk mengintip';
+
+  @override
+  String get weakJoinsTitle => 'Sambungan lemah';
+
+  @override
+  String get weakJoinsDesc =>
+      'Sambungan yang salah di permainan mengingat. Baca akhir ayat, ingat awal ayat berikutnya, lalu ketuk untuk memeriksa.';
+
+  @override
+  String get orderMushaf => 'Urutan mushaf';
+
+  @override
+  String get orderJuzAmma => 'Juz \'Amma dulu';
+
+  @override
+  String get quranTextSize => 'Ukuran teks Al-Qur\'an';
+
+  @override
+  String get nightReading => 'Mode baca malam';
+
+  @override
+  String get nightReadingDesc =>
+      'Teks lebih lembut dan latar diam untuk membaca di malam hari.';
+
+  @override
+  String get backupTitle => 'Cadangan';
+
+  @override
+  String get backupDesc =>
+      'Progresmu hanya tersimpan di ponsel ini. Simpan file cadangan untuk memulihkannya di ponsel baru.';
+
+  @override
+  String get exportBackup => 'Simpan cadangan';
+
+  @override
+  String get importBackup => 'Pulihkan cadangan';
+
+  @override
+  String get restoreConfirmTitle => 'Pulihkan cadangan ini?';
+
+  @override
+  String get restoreConfirmBody =>
+      'Progresmu saat ini di ponsel ini akan diganti.';
+
+  @override
+  String get restoreAction => 'Pulihkan';
+
+  @override
+  String get backupRestored => 'Cadangan dipulihkan';
+
+  @override
+  String get backupInvalid => 'File ini bukan cadangan Rasykh.';
+
+  @override
+  String get audioUnavailable =>
+      'Audio tidak tersedia saat ini. Periksa koneksi internet — menghafal tetap bisa offline.';
 }

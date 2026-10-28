@@ -8,6 +8,7 @@ import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
 import '../l10n/l10n.dart';
 import 'mutasawi_session_screen.dart';
+import 'recall_challenge_screen.dart';
 import 'stats_settings_screen.dart';
 
 /// Library / Home screen — live Hifz dashboard.
@@ -150,6 +151,8 @@ class _LibraryScreenState extends State<LibraryScreen> {
           const SizedBox(height: 24),
           _buildSearchBar(),
           const SizedBox(height: 28),
+          _buildTodayCard(),
+          const SizedBox(height: 16),
           _buildContinueCard(lastPos),
           const SizedBox(height: 28),
 
@@ -444,6 +447,139 @@ class _LibraryScreenState extends State<LibraryScreen> {
         ),
       ),
     );
+  }
+
+  // ===========================================================================
+  // Today's plan: reviews first, then new ayat toward the daily target.
+  Widget _buildTodayCard() {
+    final l = context.l10n;
+    final due = _progress.chunksNeedingRecall(limit: 1 << 30);
+    final newToday = _progress.ayatMemorizedToday;
+    final target = _progress.dailyTargetAyat;
+
+    return GlassPanel(
+      borderRadius: 20,
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.today, size: 18, color: AppColors.amber400),
+              const SizedBox(width: 8),
+              Text(
+                l.todayPlan,
+                style: uiText(
+                  context,
+                  color: Colors.white,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          _todayRow(
+            Icons.psychology,
+            l.todayReviews,
+            due.isEmpty ? l.todayAllReviewed : '${due.length}',
+            done: due.isEmpty,
+          ),
+          const SizedBox(height: 8),
+          _todayRow(
+            Icons.auto_awesome,
+            l.todayNewAyat,
+            '$newToday / $target',
+            done: newToday >= target,
+          ),
+          if (due.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () => _openReview(due.first),
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.emerald500,
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                icon: const Icon(Icons.play_arrow, size: 20),
+                label: Text(
+                  l.startReview,
+                  style: uiText(
+                    context,
+                    color: Colors.white,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _todayRow(
+    IconData icon,
+    String label,
+    String value, {
+    required bool done,
+  }) {
+    return Row(
+      children: [
+        Icon(
+          done ? Icons.check_circle : icon,
+          size: 16,
+          color: done
+              ? AppColors.emerald400
+              : AppColors.emerald100.withValues(alpha: 0.55),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            label,
+            style: uiText(
+              context,
+              color: AppColors.emerald100.withValues(alpha: 0.75),
+              fontSize: 13,
+            ),
+          ),
+        ),
+        Text(
+          value,
+          style: uiText(
+            context,
+            color: done ? AppColors.emerald400 : Colors.white,
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _openReview(ChunkProgress cp) {
+    final surah = _repo.getSurah(cp.surahNumber);
+    if (surah == null) return;
+    final chunks = buildChunks(surah.ayat);
+    if (cp.chunkIndex >= chunks.length) return;
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute(
+            builder: (_) => RecallChallengeScreen(
+              surah: surah,
+              chunk: chunks[cp.chunkIndex],
+            ),
+          ),
+        )
+        .then((_) {
+          if (mounted) setState(() {});
+        });
   }
 
   Widget _statChip(IconData icon, String label) {

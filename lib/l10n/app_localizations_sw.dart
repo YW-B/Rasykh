@@ -393,4 +393,90 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get shareMessage => 'Ninahifadhi Qur\'ani na Rasykh 🌿';
+
+  @override
+  String get todayPlan => 'Mpango wa leo';
+
+  @override
+  String get todayReviews => 'Sehemu za kurudia';
+
+  @override
+  String get todayNewAyat => 'Aya mpya leo';
+
+  @override
+  String get todayAllReviewed => 'Imekamilika';
+
+  @override
+  String get startReview => 'Anza kurudia';
+
+  @override
+  String get hideModeAuto => 'Otomatiki';
+
+  @override
+  String get hideModeFull => 'Kamili';
+
+  @override
+  String get hideModeHints => 'Vidokezo';
+
+  @override
+  String get hideModeHidden => 'Imefichwa';
+
+  @override
+  String get hideHint => 'Soma kwa moyo — bonyeza na ushikilie aya ili kuona';
+
+  @override
+  String get weakJoinsTitle => 'Viungo dhaifu';
+
+  @override
+  String get weakJoinsDesc =>
+      'Viungo ulivyokosea katika mchezo wa kukumbuka. Soma mwisho wa aya, kumbuka mwanzo wa inayofuata, kisha gusa ili kuhakiki.';
+
+  @override
+  String get orderMushaf => 'Mpangilio wa msahafu';
+
+  @override
+  String get orderJuzAmma => 'Juzuu \'Amma kwanza';
+
+  @override
+  String get quranTextSize => 'Ukubwa wa maandishi ya Qur\'ani';
+
+  @override
+  String get nightReading => 'Kusoma usiku';
+
+  @override
+  String get nightReadingDesc =>
+      'Maandishi laini zaidi na mandharinyuma tulivu kwa kusoma usiku.';
+
+  @override
+  String get backupTitle => 'Nakala rudufu';
+
+  @override
+  String get backupDesc =>
+      'Maendeleo yako yamehifadhiwa kwenye simu hii tu. Hifadhi nakala ili kuyarejesha kwenye simu mpya.';
+
+  @override
+  String get exportBackup => 'Hifadhi nakala';
+
+  @override
+  String get importBackup => 'Rejesha nakala';
+
+  @override
+  String get restoreConfirmTitle => 'Rejesha nakala hii?';
+
+  @override
+  String get restoreConfirmBody =>
+      'Maendeleo yako ya sasa kwenye simu hii yatabadilishwa.';
+
+  @override
+  String get restoreAction => 'Rejesha';
+
+  @override
+  String get backupRestored => 'Nakala imerejeshwa';
+
+  @override
+  String get backupInvalid => 'Faili hii si nakala ya Rasykh.';
+
+  @override
+  String get audioUnavailable =>
+      'Sauti haipatikani sasa. Angalia muunganisho wa intaneti — kuhifadhi kunafanya kazi bila intaneti.';
 }

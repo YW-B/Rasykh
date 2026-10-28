@@ -401,4 +401,91 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareMessage => 'Я заучиваю Коран с Rasykh 🌿';
+
+  @override
+  String get todayPlan => 'План на сегодня';
+
+  @override
+  String get todayReviews => 'Части для повторения';
+
+  @override
+  String get todayNewAyat => 'Новые аяты сегодня';
+
+  @override
+  String get todayAllReviewed => 'Готово';
+
+  @override
+  String get startReview => 'Начать повторение';
+
+  @override
+  String get hideModeAuto => 'Авто';
+
+  @override
+  String get hideModeFull => 'Полностью';
+
+  @override
+  String get hideModeHints => 'Подсказки';
+
+  @override
+  String get hideModeHidden => 'Скрыто';
+
+  @override
+  String get hideHint =>
+      'Читайте по памяти — удерживайте аят, чтобы подсмотреть';
+
+  @override
+  String get weakJoinsTitle => 'Слабые связки';
+
+  @override
+  String get weakJoinsDesc =>
+      'Связки, в которых вы ошиблись в игре на память. Прочитайте конец аята, вспомните начало следующего и нажмите для проверки.';
+
+  @override
+  String get orderMushaf => 'Порядок мусхафа';
+
+  @override
+  String get orderJuzAmma => 'Сначала джуз Амма';
+
+  @override
+  String get quranTextSize => 'Размер текста Корана';
+
+  @override
+  String get nightReading => 'Ночное чтение';
+
+  @override
+  String get nightReadingDesc =>
+      'Более тёплый и мягкий текст и неподвижный фон для чтения ночью.';
+
+  @override
+  String get backupTitle => 'Резервная копия';
+
+  @override
+  String get backupDesc =>
+      'Ваш прогресс хранится только на этом телефоне. Сохраните копию, чтобы восстановить его на новом телефоне.';
+
+  @override
+  String get exportBackup => 'Сохранить копию';
+
+  @override
+  String get importBackup => 'Восстановить копию';
+
+  @override
+  String get restoreConfirmTitle => 'Восстановить эту копию?';
+
+  @override
+  String get restoreConfirmBody =>
+      'Текущий прогресс на этом телефоне будет заменён.';
+
+  @override
+  String get restoreAction => 'Восстановить';
+
+  @override
+  String get backupRestored => 'Копия восстановлена';
+
+  @override
+  String get backupInvalid => 'Этот файл не является копией Rasykh.';
+
+  @override
+  String get audioUnavailable =>
+      'Аудио сейчас недоступно. Проверьте подключение к интернету — заучивание работает офлайн.';
 }

@@ -7,10 +7,7 @@ class MaqamLesson {
   final String title;
   final String body;
 
-  const MaqamLesson({
-    required this.title,
-    required this.body,
-  });
+  const MaqamLesson({required this.title, required this.body});
 }
 
 /// Lessons in the app language, falling back to English.

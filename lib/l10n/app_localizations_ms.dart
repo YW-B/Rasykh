@@ -392,4 +392,90 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get shareMessage => 'Saya sedang menghafal al-Quran dengan Rasykh 🌿';
+
+  @override
+  String get todayPlan => 'Rancangan hari ini';
+
+  @override
+  String get todayReviews => 'Bahagian untuk diulang';
+
+  @override
+  String get todayNewAyat => 'Ayat baharu hari ini';
+
+  @override
+  String get todayAllReviewed => 'Selesai';
+
+  @override
+  String get startReview => 'Mula ulangan';
+
+  @override
+  String get hideModeAuto => 'Auto';
+
+  @override
+  String get hideModeFull => 'Penuh';
+
+  @override
+  String get hideModeHints => 'Petunjuk';
+
+  @override
+  String get hideModeHidden => 'Tersembunyi';
+
+  @override
+  String get hideHint => 'Baca dari hafalan — tekan lama ayat untuk melihat';
+
+  @override
+  String get weakJoinsTitle => 'Sambungan lemah';
+
+  @override
+  String get weakJoinsDesc =>
+      'Sambungan yang anda salah dalam permainan ingatan. Baca hujung ayat, ingat permulaan ayat seterusnya, kemudian ketik untuk semak.';
+
+  @override
+  String get orderMushaf => 'Susunan mushaf';
+
+  @override
+  String get orderJuzAmma => 'Juz \'Amma dahulu';
+
+  @override
+  String get quranTextSize => 'Saiz teks al-Quran';
+
+  @override
+  String get nightReading => 'Bacaan malam';
+
+  @override
+  String get nightReadingDesc =>
+      'Teks lebih lembut dan latar pegun untuk membaca pada waktu malam.';
+
+  @override
+  String get backupTitle => 'Sandaran';
+
+  @override
+  String get backupDesc =>
+      'Kemajuan anda hanya disimpan di telefon ini. Simpan fail sandaran untuk memulihkannya di telefon baharu.';
+
+  @override
+  String get exportBackup => 'Simpan sandaran';
+
+  @override
+  String get importBackup => 'Pulihkan sandaran';
+
+  @override
+  String get restoreConfirmTitle => 'Pulihkan sandaran ini?';
+
+  @override
+  String get restoreConfirmBody =>
+      'Kemajuan semasa anda di telefon ini akan diganti.';
+
+  @override
+  String get restoreAction => 'Pulihkan';
+
+  @override
+  String get backupRestored => 'Sandaran dipulihkan';
+
+  @override
+  String get backupInvalid => 'Fail ini bukan sandaran Rasykh.';
+
+  @override
+  String get audioUnavailable =>
+      'Audio tidak tersedia sekarang. Semak sambungan internet — menghafal tetap berfungsi luar talian.';
 }

@@ -388,4 +388,90 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get shareMessage => 'با راسخ قرآن حفظ می‌کنم 🌿';
+
+  @override
+  String get todayPlan => 'برنامهٔ امروز';
+
+  @override
+  String get todayReviews => 'بخش‌های مرور';
+
+  @override
+  String get todayNewAyat => 'آیه‌های جدید امروز';
+
+  @override
+  String get todayAllReviewed => 'انجام شد';
+
+  @override
+  String get startReview => 'شروع مرور';
+
+  @override
+  String get hideModeAuto => 'خودکار';
+
+  @override
+  String get hideModeFull => 'کامل';
+
+  @override
+  String get hideModeHints => 'اشاره';
+
+  @override
+  String get hideModeHidden => 'پنهان';
+
+  @override
+  String get hideHint => 'از حفظ بخوانید — برای دیدن، آیه را نگه دارید';
+
+  @override
+  String get weakJoinsTitle => 'پیوندهای ضعیف';
+
+  @override
+  String get weakJoinsDesc =>
+      'جاهایی که در بازی یادآوری اشتباه کردید. پایان آیه را بخوانید، آغاز آیهٔ بعد را به یاد آورید، سپس برای بررسی بزنید.';
+
+  @override
+  String get orderMushaf => 'ترتیب مصحف';
+
+  @override
+  String get orderJuzAmma => 'اول جزء عمّ';
+
+  @override
+  String get quranTextSize => 'اندازهٔ متن قرآن';
+
+  @override
+  String get nightReading => 'مطالعهٔ شبانه';
+
+  @override
+  String get nightReadingDesc =>
+      'متن گرم‌تر و آرام‌تر و پس‌زمینهٔ ثابت برای خواندن در شب.';
+
+  @override
+  String get backupTitle => 'پشتیبان‌گیری';
+
+  @override
+  String get backupDesc =>
+      'پیشرفت شما فقط روی همین گوشی ذخیره می‌شود. یک فایل پشتیبان ذخیره کنید تا روی گوشی جدید بازیابی شود.';
+
+  @override
+  String get exportBackup => 'ذخیرهٔ پشتیبان';
+
+  @override
+  String get importBackup => 'بازیابی پشتیبان';
+
+  @override
+  String get restoreConfirmTitle => 'این پشتیبان بازیابی شود؟';
+
+  @override
+  String get restoreConfirmBody =>
+      'پیشرفت فعلی شما روی این گوشی با پشتیبان جایگزین می‌شود.';
+
+  @override
+  String get restoreAction => 'بازیابی';
+
+  @override
+  String get backupRestored => 'پشتیبان بازیابی شد';
+
+  @override
+  String get backupInvalid => 'این فایل پشتیبان راسخ نیست.';
+
+  @override
+  String get audioUnavailable =>
+      'صدا اکنون در دسترس نیست. اتصال اینترنت را بررسی کنید — حفظ بدون اینترنت هم کار می‌کند.';
 }

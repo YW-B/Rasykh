@@ -50,6 +50,10 @@ class ChunkProgress {
   final int intervalDays; // current interval in days
   final DateTime? dueDate; // next scheduled recall date
 
+  /// Reps per ayah for each of the 3 sections, so a drill interrupted
+  /// mid-section resumes where it stopped.
+  final List<List<int>>? sectionReps;
+
   const ChunkProgress({
     required this.surahNumber,
     required this.chunkIndex,
@@ -61,6 +65,7 @@ class ChunkProgress {
     this.ease = 250,
     this.intervalDays = 0,
     this.dueDate,
+    this.sectionReps,
   });
 
   Map<String, dynamic> toJson() => {
@@ -74,6 +79,7 @@ class ChunkProgress {
     'ease': ease,
     'intervalDays': intervalDays,
     'dueDate': dueDate?.toIso8601String(),
+    if (sectionReps != null) 'sectionReps': sectionReps,
   };
 
   factory ChunkProgress.fromJson(Map<String, dynamic> j) => ChunkProgress(
@@ -89,6 +95,9 @@ class ChunkProgress {
     dueDate: j['dueDate'] != null
         ? DateTime.tryParse(j['dueDate'] as String)
         : null,
+    sectionReps: (j['sectionReps'] as List?)
+        ?.map((s) => (s as List).map((r) => r as int).toList())
+        .toList(),
   );
 
   String get key => '$surahNumber:$chunkIndex';
@@ -132,6 +141,9 @@ class _K {
   static const requireRecallForStats = 'require_recall_for_stats';
   static const dailyTargetAyat = 'daily_target_ayat';
   static const celebratedMilestones = 'celebrated_milestones';
+  static const weakJoins = 'weak_joins';
+  static const todayDate = 'today_ayat_date';
+  static const todayAyat = 'today_ayat_count';
 }
 
 // ---------------------------------------------------------------------------
@@ -156,6 +168,13 @@ class ProgressController extends ChangeNotifier {
   // Settings
   bool requireRecallForStats = false;
   int dailyTargetAyat = 10;
+
+  // Joins ("surah:ayah", the ayah BEFORE the join) missed in recall.
+  final Set<String> _weakJoins = {};
+
+  // Ayat newly memorized today (resets each day).
+  String? _ayatDay;
+  int _todayAyat = 0;
 
   // Milestones
   final Set<String> _celebrated = {};
@@ -224,6 +243,22 @@ class ProgressController extends ChangeNotifier {
     requireRecallForStats = _prefs.getBool(_K.requireRecallForStats) ?? false;
     dailyTargetAyat = _prefs.getInt(_K.dailyTargetAyat) ?? 10;
     _celebrated.addAll(_prefs.getStringList(_K.celebratedMilestones) ?? []);
+    _weakJoins.addAll(_prefs.getStringList(_K.weakJoins) ?? []);
+    _ayatDay = _prefs.getString(_K.todayDate);
+    _todayAyat = _prefs.getInt(_K.todayAyat) ?? 0;
+  }
+
+  /// Re-reads everything from storage (used after restoring a backup).
+  void reloadFromPrefs() {
+    lastPosition = null;
+    lastActiveDate = null;
+    _chunks.clear();
+    _celebrated.clear();
+    _weakJoins.clear();
+    _milestoneQueue.clear();
+    pendingMilestone.value = null;
+    _readAll();
+    notifyListeners();
   }
 
   // ---------- Public API ----------
@@ -258,6 +293,36 @@ class ProgressController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Saves an in-progress drill (called on every rep). Keeps what earlier
+  /// sessions recorded — completion, recall and the review schedule — so
+  /// repeating a finished part never un-finishes it.
+  Future<void> saveDrillState({
+    required int surahNumber,
+    required int chunkIndex,
+    required int ayatCount,
+    required int lastAyahNumber,
+    required int completedSections,
+    required List<List<int>> sectionReps,
+  }) async {
+    final existing = _chunks['$surahNumber:$chunkIndex'];
+    final done = existing?.completedMemorization ?? false;
+    await saveChunkProgress(
+      ChunkProgress(
+        surahNumber: surahNumber,
+        chunkIndex: chunkIndex,
+        ayatCount: ayatCount,
+        completedMemorization: done,
+        completedRecall: existing?.completedRecall ?? false,
+        lastAyahNumberInsideChunk: lastAyahNumber,
+        completedSections: done ? 3 : completedSections,
+        ease: existing?.ease ?? 250,
+        intervalDays: existing?.intervalDays ?? 0,
+        dueDate: existing?.dueDate,
+        sectionReps: [for (final s in sectionReps) List<int>.of(s)],
+      ),
+    );
+  }
+
   /// Called when the user completes "Link All 3 Sections" for a chunk.
   ///
   /// Guards against double-counting: if the chunk is already marked complete,
@@ -281,12 +346,14 @@ class ProgressController extends ChangeNotifier {
     final prevEase = _chunks[key]?.ease ?? 250;
     final prevInterval = _chunks[key]?.intervalDays ?? 0;
     final prevDue = _chunks[key]?.dueDate;
+    final prevRecall = _chunks[key]?.completedRecall ?? false;
 
     _chunks[key] = ChunkProgress(
       surahNumber: surahNumber,
       chunkIndex: chunkIndex,
       ayatCount: ayatCount,
       completedMemorization: true,
+      completedRecall: prevRecall,
       lastAyahNumberInsideChunk: lastAyahNumber,
       completedSections: 3,
       ease: prevEase,
@@ -298,6 +365,7 @@ class ProgressController extends ChangeNotifier {
     if (!alreadyDone) {
       totalAyatMemorized += ayatCount;
       await _prefs.setInt(_K.totalAyat, totalAyatMemorized);
+      await _addTodayAyat(ayatCount);
       debugPrint('[Progress]   new totalAyatMemorized = $totalAyatMemorized');
 
       // Initialize recall: first review tomorrow.
@@ -386,6 +454,47 @@ class ProgressController extends ChangeNotifier {
 
     return due.length > limit ? due.sublist(0, limit) : due;
   }
+
+  /// Number of parts whose review is due today or overdue.
+  int get dueReviewCount => chunksNeedingRecall(limit: 1 << 30).length;
+
+  /// Ayat newly memorized today.
+  int get ayatMemorizedToday =>
+      _ayatDay == _dayKey(_todayDate()) ? _todayAyat : 0;
+
+  Future<void> _addTodayAyat(int n) async {
+    final today = _dayKey(_todayDate());
+    if (_ayatDay != today) {
+      _ayatDay = today;
+      _todayAyat = 0;
+    }
+    _todayAyat += n;
+    await _prefs.setString(_K.todayDate, today);
+    await _prefs.setInt(_K.todayAyat, _todayAyat);
+  }
+
+  String _dayKey(DateTime d) => '${d.year}-${d.month}-${d.day}';
+
+  // ---------- Weak joins ----------
+
+  /// Records that the user didn't know which ayah follows [ayahNumber].
+  Future<void> markWeakJoin(int surahNumber, int ayahNumber) async {
+    if (_weakJoins.add('$surahNumber:$ayahNumber')) {
+      await _prefs.setStringList(_K.weakJoins, _weakJoins.toList());
+      notifyListeners();
+    }
+  }
+
+  /// The join was answered correctly first time; it is no longer weak.
+  Future<void> clearWeakJoin(int surahNumber, int ayahNumber) async {
+    if (_weakJoins.remove('$surahNumber:$ayahNumber')) {
+      await _prefs.setStringList(_K.weakJoins, _weakJoins.toList());
+      notifyListeners();
+    }
+  }
+
+  bool isWeakJoin(int surahNumber, int ayahNumber) =>
+      _weakJoins.contains('$surahNumber:$ayahNumber');
 
   /// Update the requireRecallForStats setting.
   Future<void> setRequireRecallForStats(bool value) async {

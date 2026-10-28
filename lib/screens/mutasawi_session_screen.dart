@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../data/quran_repository.dart';
 import '../data/mutasawi_logic.dart';
 import '../data/progress_repository.dart';
+import '../data/reading_prefs.dart';
 import '../data/tarmeez_repository.dart';
 import '../l10n/l10n.dart';
 import '../theme/app_theme.dart';
@@ -11,6 +12,7 @@ import '../theme/glass_widgets.dart';
 import '../widgets/ambient_background.dart';
 import '../widgets/surah_audio_player.dart';
 import '../widgets/tarmeez_chain.dart';
+import '../widgets/weak_joins_card.dart';
 import 'recall_challenge_screen.dart';
 
 //Mutasawi session screen
@@ -51,6 +53,9 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
   List<List<int>> _reps = [];
   int _currentAyahIndex = 0;
   bool _isDrilling = false;
+
+  /// True while the user presses and holds the ayah to peek at hidden text.
+  bool _peeking = false;
 
   @override
   void initState() {
@@ -103,6 +108,22 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
       // Set phase to the next incomplete section.
       if (completed >= 1) _phase = SessionPhase.section2;
       if (completed >= 2) _phase = SessionPhase.section3;
+
+      // Restore taps from a drill that was left mid-section.
+      final savedReps = saved.sectionReps;
+      if (!saved.completedMemorization &&
+          savedReps != null &&
+          savedReps.length == _sections.length) {
+        for (int s = 0; s < _sections.length; s++) {
+          if (savedReps[s].length != _reps[s].length) continue;
+          for (int a = 0; a < _reps[s].length; a++) {
+            _reps[s][a] = math.max(
+              _reps[s][a],
+              savedReps[s][a].clamp(0, kRepetitionTarget),
+            );
+          }
+        }
+      }
 
       // If chunk fully completed, jump to complete phase.
       if (saved.completedMemorization) {
@@ -315,15 +336,13 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
     final completedSections = _computeCompletedSections();
     final pc = ProgressController();
 
-    await pc.saveChunkProgress(
-      ChunkProgress(
-        surahNumber: widget.surah.number,
-        chunkIndex: chunk.index,
-        ayatCount: chunk.ayat.length,
-        completedMemorization: false,
-        lastAyahNumberInsideChunk: currentAyah.number,
-        completedSections: completedSections,
-      ),
+    await pc.saveDrillState(
+      surahNumber: widget.surah.number,
+      chunkIndex: chunk.index,
+      ayatCount: chunk.ayat.length,
+      lastAyahNumber: currentAyah.number,
+      completedSections: completedSections,
+      sectionReps: _reps,
     );
 
     await pc.saveLastPosition(
@@ -644,6 +663,11 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                   const SizedBox(height: 14),
                 ],
                 _buildTarmeezCard(),
+                const SizedBox(height: 14),
+                WeakJoinsCard(
+                  surahNumber: widget.surah.number,
+                  ayat: chunk.ayat,
+                ),
               ],
             ),
           ),
@@ -860,36 +884,10 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                   SurahAudioPlayer(surahNumber: widget.surah.number),
                   const SizedBox(height: 24),
 
-                  // Ayah card — grows as needed.
-                  GlassPanel(
-                    borderRadius: 24,
-                    padding: const EdgeInsets.all(28),
-                    child: Column(
-                      children: [
-                        Text(
-                          ayah.arabic,
-                          textDirection: TextDirection.rtl,
-                          textAlign: TextAlign.center,
-                          style: AppTheme.quranTextStyle.copyWith(fontSize: 32),
-                        ),
-                        if (ayah.english.isNotEmpty) ...[
-                          const SizedBox(height: 16),
-                          Text(
-                            ayah.english,
-                            textAlign: TextAlign.center,
-                            style: uiText(
-                              context,
-                              color: AppColors.emerald100.withValues(
-                                alpha: 0.60,
-                              ),
-                              fontSize: 14,
-                              fontWeight: FontWeight.w300,
-                              height: 1.5,
-                            ),
-                          ),
-                        ],
-                      ],
-                    ),
+                  // Ayah card — full, first-letter hints or hidden.
+                  ListenableBuilder(
+                    listenable: ReadingPrefs(),
+                    builder: (context, _) => _buildAyahCard(ayah, reps),
                   ),
 
                   const SizedBox(height: 32),
@@ -981,87 +979,234 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
     );
   }
 
+  HideMode _effectiveHideMode(int reps) {
+    final mode = ReadingPrefs().hideMode;
+    if (mode != HideMode.auto) return mode;
+    if (reps < 10) return HideMode.full;
+    if (reps < 15) return HideMode.hints;
+    return HideMode.hidden;
+  }
+
+  Widget _buildAyahCard(Ayah ayah, int reps) {
+    final prefs = ReadingPrefs();
+    final shown = _peeking ? HideMode.full : _effectiveHideMode(reps);
+    final style = prefs.quranStyle(32);
+    final l = context.l10n;
+
+    late final Widget body;
+    switch (shown) {
+      case HideMode.full:
+      case HideMode.auto:
+        body = Text(
+          ayah.arabic,
+          textDirection: TextDirection.rtl,
+          textAlign: TextAlign.center,
+          style: style,
+        );
+      case HideMode.hints:
+        body = Text(
+          firstLetterHints(ayah.arabic),
+          textDirection: TextDirection.rtl,
+          textAlign: TextAlign.center,
+          style: style.copyWith(color: style.color!.withValues(alpha: 0.75)),
+        );
+      case HideMode.hidden:
+        final words = ayah.arabic
+            .split(RegExp(r'\s+'))
+            .where((w) => w.isNotEmpty)
+            .toList();
+        final shownWords = words.take(60).toList();
+        body = Wrap(
+          textDirection: TextDirection.rtl,
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 14,
+          children: [
+            for (final w in shownWords)
+              Container(
+                width: (w.length * 7.0).clamp(14.0, 64.0) * prefs.quranScale,
+                height: 8,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ),
+            if (words.length > shownWords.length)
+              Text(
+                '+${words.length - shownWords.length}',
+                style: uiText(
+                  context,
+                  color: AppColors.emerald100.withValues(alpha: 0.40),
+                  fontSize: 12,
+                ),
+              ),
+          ],
+        );
+    }
+
+    final modes = [
+      (HideMode.auto, l.hideModeAuto),
+      (HideMode.full, l.hideModeFull),
+      (HideMode.hints, l.hideModeHints),
+      (HideMode.hidden, l.hideModeHidden),
+    ];
+
+    return Column(
+      children: [
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final (mode, label) in modes)
+              ChoiceChip(
+                label: Text(
+                  label,
+                  style: uiText(
+                    context,
+                    fontSize: 12,
+                    color: prefs.hideMode == mode
+                        ? AppColors.darkerEmerald
+                        : AppColors.emerald100.withValues(alpha: 0.75),
+                  ),
+                ),
+                selected: prefs.hideMode == mode,
+                showCheckmark: false,
+                selectedColor: AppColors.emerald400,
+                backgroundColor: Colors.white.withValues(alpha: 0.05),
+                side: BorderSide(color: Colors.white.withValues(alpha: 0.10)),
+                onSelected: (_) => prefs.setHideMode(mode),
+              ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        GestureDetector(
+          onLongPressStart: (_) => setState(() => _peeking = true),
+          onLongPressEnd: (_) => setState(() => _peeking = false),
+          child: GlassPanel(
+            borderRadius: 24,
+            padding: const EdgeInsets.all(28),
+            child: SizedBox(width: double.infinity, child: body),
+          ),
+        ),
+        if (shown == HideMode.hints || shown == HideMode.hidden) ...[
+          const SizedBox(height: 10),
+          Text(
+            l.hideHint,
+            textAlign: TextAlign.center,
+            style: uiText(
+              context,
+              color: AppColors.amber400.withValues(alpha: 0.75),
+              fontSize: 12,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
   // ===========================================================================
   // LINK STEP
   // ===========================================================================
   Widget _buildLinkStep() {
+    final linked = [
+      for (int s = 0; s <= _activeSectionIndex; s++) ..._sections[s],
+    ];
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, 100),
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
       child: Column(
         children: [
           _buildAppBar(title: surahTitle(context, widget.surah)),
-          const Spacer(),
+          Expanded(
+            child: Center(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: 100, top: 16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: 100,
+                      height: 100,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: AppColors.emerald500.withValues(alpha: 0.15),
+                        border: Border.all(
+                          color: AppColors.emerald500.withValues(alpha: 0.30),
+                        ),
+                      ),
+                      child: const Icon(
+                        Icons.link,
+                        size: 44,
+                        color: AppColors.emerald400,
+                      ),
+                    ),
 
-          Container(
-            width: 100,
-            height: 100,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.emerald500.withValues(alpha: 0.15),
-              border: Border.all(
-                color: AppColors.emerald500.withValues(alpha: 0.30),
-              ),
-            ),
-            child: const Icon(
-              Icons.link,
-              size: 44,
-              color: AppColors.emerald400,
-            ),
-          ),
+                    const SizedBox(height: 28),
 
-          const SizedBox(height: 28),
+                    Text(
+                      _linkLabel,
+                      textAlign: TextAlign.center,
+                      style: uiText(context, color: Colors.white, fontSize: 22),
+                    ),
 
-          Text(
-            _linkLabel,
-            textAlign: TextAlign.center,
-            style: uiText(context, color: Colors.white, fontSize: 22),
-          ),
+                    const SizedBox(height: 12),
 
-          const SizedBox(height: 12),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Text(
+                        context.l10n.linkInstructions,
+                        textAlign: TextAlign.center,
+                        style: uiText(
+                          context,
+                          color: AppColors.emerald100.withValues(alpha: 0.50),
+                          fontSize: 14,
+                          height: 1.6,
+                        ),
+                      ),
+                    ),
 
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24),
-            child: Text(
-              context.l10n.linkInstructions,
-              textAlign: TextAlign.center,
-              style: uiText(
-                context,
-                color: AppColors.emerald100.withValues(alpha: 0.50),
-                fontSize: 14,
-                height: 1.6,
-              ),
-            ),
-          ),
+                    const SizedBox(height: 24),
+                    WeakJoinsCard(
+                      surahNumber: widget.surah.number,
+                      ayat: linked,
+                    ),
+                    const SizedBox(height: 24),
 
-          const SizedBox(height: 36),
-
-          GestureDetector(
-            onTap: _advancePhase,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-              decoration: BoxDecoration(
-                color: AppColors.emerald500,
-                borderRadius: BorderRadius.circular(16),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.emerald500.withValues(alpha: 0.40),
-                    blurRadius: 20,
-                  ),
-                ],
-              ),
-              child: Text(
-                context.l10n.completeAndContinue,
-                style: uiText(
-                  context,
-                  color: Colors.white,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
+                    GestureDetector(
+                      onTap: _advancePhase,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 32,
+                          vertical: 16,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.emerald500,
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.emerald500.withValues(
+                                alpha: 0.40,
+                              ),
+                              blurRadius: 20,
+                            ),
+                          ],
+                        ),
+                        child: Text(
+                          context.l10n.completeAndContinue,
+                          style: uiText(
+                            context,
+                            color: Colors.white,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
           ),
-
-          const Spacer(),
         ],
       ),
     );

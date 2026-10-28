@@ -44,7 +44,9 @@ class LocaleController extends ValueNotifier<Locale?> {
   Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
     final code = prefs.getString(_prefsKey);
-    if (code != null && kLanguageNames.containsKey(code)) value = Locale(code);
+    value = code != null && kLanguageNames.containsKey(code)
+        ? Locale(code)
+        : null;
   }
 
   Future<void> setLocale(Locale? locale) async {

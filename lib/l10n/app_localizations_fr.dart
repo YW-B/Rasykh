@@ -402,4 +402,91 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get shareMessage => 'Je mémorise le Coran avec Rasykh 🌿';
+
+  @override
+  String get todayPlan => 'Programme du jour';
+
+  @override
+  String get todayReviews => 'Parties à réviser';
+
+  @override
+  String get todayNewAyat => 'Nouveaux versets aujourd\'hui';
+
+  @override
+  String get todayAllReviewed => 'Terminé';
+
+  @override
+  String get startReview => 'Commencer la révision';
+
+  @override
+  String get hideModeAuto => 'Auto';
+
+  @override
+  String get hideModeFull => 'Complet';
+
+  @override
+  String get hideModeHints => 'Indices';
+
+  @override
+  String get hideModeHidden => 'Masqué';
+
+  @override
+  String get hideHint =>
+      'Récitez de mémoire — appuyez longuement sur le verset pour le voir';
+
+  @override
+  String get weakJoinsTitle => 'Liaisons fragiles';
+
+  @override
+  String get weakJoinsDesc =>
+      'Liaisons manquées dans le jeu de rappel. Lisez la fin du verset, rappelez-vous le début du suivant, puis touchez pour vérifier.';
+
+  @override
+  String get orderMushaf => 'Ordre du Mushaf';
+
+  @override
+  String get orderJuzAmma => 'Juz \'Amma d\'abord';
+
+  @override
+  String get quranTextSize => 'Taille du texte coranique';
+
+  @override
+  String get nightReading => 'Lecture de nuit';
+
+  @override
+  String get nightReadingDesc =>
+      'Texte plus doux et fond immobile pour lire la nuit.';
+
+  @override
+  String get backupTitle => 'Sauvegarde';
+
+  @override
+  String get backupDesc =>
+      'Votre progression est enregistrée uniquement sur ce téléphone. Créez une sauvegarde pour la restaurer sur un nouveau téléphone.';
+
+  @override
+  String get exportBackup => 'Sauvegarder';
+
+  @override
+  String get importBackup => 'Restaurer';
+
+  @override
+  String get restoreConfirmTitle => 'Restaurer cette sauvegarde ?';
+
+  @override
+  String get restoreConfirmBody =>
+      'Votre progression actuelle sur ce téléphone sera remplacée.';
+
+  @override
+  String get restoreAction => 'Restaurer';
+
+  @override
+  String get backupRestored => 'Sauvegarde restaurée';
+
+  @override
+  String get backupInvalid => 'Ce fichier n\'est pas une sauvegarde Rasykh.';
+
+  @override
+  String get audioUnavailable =>
+      'Audio indisponible pour le moment. Vérifiez votre connexion — la mémorisation fonctionne hors ligne.';
 }

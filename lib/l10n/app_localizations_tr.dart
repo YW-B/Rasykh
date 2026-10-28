@@ -387,4 +387,90 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shareMessage => 'Rasykh ile Kur\'an ezberliyorum 🌿';
+
+  @override
+  String get todayPlan => 'Bugünün planı';
+
+  @override
+  String get todayReviews => 'Tekrar edilecek bölümler';
+
+  @override
+  String get todayNewAyat => 'Bugünkü yeni ayetler';
+
+  @override
+  String get todayAllReviewed => 'Tamam';
+
+  @override
+  String get startReview => 'Tekrara başla';
+
+  @override
+  String get hideModeAuto => 'Otomatik';
+
+  @override
+  String get hideModeFull => 'Tam';
+
+  @override
+  String get hideModeHints => 'İpuçları';
+
+  @override
+  String get hideModeHidden => 'Gizli';
+
+  @override
+  String get hideHint => 'Ezberden okuyun — görmek için ayete basılı tutun';
+
+  @override
+  String get weakJoinsTitle => 'Zayıf geçişler';
+
+  @override
+  String get weakJoinsDesc =>
+      'Hatırlama oyununda kaçırdığınız geçişler. Ayetin sonunu okuyun, sonrakinin başını hatırlayın, kontrol için dokunun.';
+
+  @override
+  String get orderMushaf => 'Mushaf sırası';
+
+  @override
+  String get orderJuzAmma => 'Önce Amme cüzü';
+
+  @override
+  String get quranTextSize => 'Kur\'an yazı boyutu';
+
+  @override
+  String get nightReading => 'Gece okuma';
+
+  @override
+  String get nightReadingDesc =>
+      'Gece okumak için daha sıcak, yumuşak yazı ve sabit arka plan.';
+
+  @override
+  String get backupTitle => 'Yedekleme';
+
+  @override
+  String get backupDesc =>
+      'İlerlemeniz yalnızca bu telefonda saklanır. Yeni telefonda geri yüklemek için yedek dosyası kaydedin.';
+
+  @override
+  String get exportBackup => 'Yedeği kaydet';
+
+  @override
+  String get importBackup => 'Yedeği geri yükle';
+
+  @override
+  String get restoreConfirmTitle => 'Bu yedek geri yüklensin mi?';
+
+  @override
+  String get restoreConfirmBody =>
+      'Bu telefondaki mevcut ilerlemeniz yedekle değiştirilecek.';
+
+  @override
+  String get restoreAction => 'Geri yükle';
+
+  @override
+  String get backupRestored => 'Yedek geri yüklendi';
+
+  @override
+  String get backupInvalid => 'Bu dosya bir Rasykh yedeği değil.';
+
+  @override
+  String get audioUnavailable =>
+      'Ses şu anda kullanılamıyor. İnternet bağlantınızı kontrol edin — ezberleme çevrimdışı çalışır.';
 }

@@ -10,8 +10,9 @@ class MaqamatScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lessons =
-        maqamLessonsFor(Localizations.localeOf(context).languageCode);
+    final lessons = maqamLessonsFor(
+      Localizations.localeOf(context).languageCode,
+    );
     return ListView.separated(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
       itemCount: lessons.length,

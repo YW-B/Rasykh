@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../data/quran_repository.dart';
+import '../data/reading_prefs.dart';
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
 import '../l10n/l10n.dart';
@@ -14,16 +15,60 @@ class MemorizeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       bottom: false,
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),
-        children: [
-          _buildHeader(context),
-          const SizedBox(height: 24),
-          ...QuranRepository().getAllSurahs().map(
-            (surah) => _buildSurahTile(context, surah),
-          ),
-        ],
+      child: ListenableBuilder(
+        listenable: ReadingPrefs(),
+        builder: (context, _) {
+          final surahs = QuranRepository().getAllSurahs();
+          // Juz 'Amma first: An-Nas backwards, the order most learners use.
+          final ordered = ReadingPrefs().juzAmmaFirst
+              ? surahs.reversed.toList()
+              : surahs;
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 100),
+            children: [
+              _buildHeader(context),
+              const SizedBox(height: 16),
+              _buildOrderToggle(context),
+              const SizedBox(height: 20),
+              ...ordered.map((surah) => _buildSurahTile(context, surah)),
+            ],
+          );
+        },
       ),
+    );
+  }
+
+  Widget _buildOrderToggle(BuildContext context) {
+    final prefs = ReadingPrefs();
+    Widget chip(String label, bool juzAmma) {
+      final selected = prefs.juzAmmaFirst == juzAmma;
+      return ChoiceChip(
+        label: Text(
+          label,
+          style: uiText(
+            context,
+            fontSize: 12,
+            color: selected
+                ? AppColors.darkerEmerald
+                : AppColors.emerald100.withValues(alpha: 0.75),
+          ),
+        ),
+        selected: selected,
+        showCheckmark: false,
+        selectedColor: AppColors.emerald400,
+        backgroundColor: Colors.white.withValues(alpha: 0.05),
+        side: BorderSide(color: Colors.white.withValues(alpha: 0.10)),
+        onSelected: (_) => prefs.setJuzAmmaFirst(juzAmma),
+      );
+    }
+
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        chip(context.l10n.orderMushaf, false),
+        chip(context.l10n.orderJuzAmma, true),
+      ],
     );
   }
 

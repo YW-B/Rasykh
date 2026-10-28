@@ -390,4 +390,90 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get shareMessage => 'میں راسخ کے ساتھ قرآن حفظ کر رہا ہوں 🌿';
+
+  @override
+  String get todayPlan => 'آج کا منصوبہ';
+
+  @override
+  String get todayReviews => 'دہرانے کے حصے';
+
+  @override
+  String get todayNewAyat => 'آج کی نئی آیات';
+
+  @override
+  String get todayAllReviewed => 'مکمل';
+
+  @override
+  String get startReview => 'دہرائی شروع کریں';
+
+  @override
+  String get hideModeAuto => 'خودکار';
+
+  @override
+  String get hideModeFull => 'مکمل';
+
+  @override
+  String get hideModeHints => 'اشارے';
+
+  @override
+  String get hideModeHidden => 'پوشیدہ';
+
+  @override
+  String get hideHint => 'یاد سے پڑھیں — دیکھنے کے لیے آیت کو دبائے رکھیں';
+
+  @override
+  String get weakJoinsTitle => 'کمزور جوڑ';
+
+  @override
+  String get weakJoinsDesc =>
+      'یاد دہانی کے کھیل میں جن جوڑوں میں غلطی ہوئی۔ آیت کا آخر پڑھیں، اگلی کی ابتدا یاد کریں، پھر دیکھنے کے لیے ٹیپ کریں۔';
+
+  @override
+  String get orderMushaf => 'مصحف کی ترتیب';
+
+  @override
+  String get orderJuzAmma => 'پہلے پارہ عمّ';
+
+  @override
+  String get quranTextSize => 'قرآنی متن کا سائز';
+
+  @override
+  String get nightReading => 'رات کا مطالعہ';
+
+  @override
+  String get nightReadingDesc =>
+      'رات کو پڑھنے کے لیے نرم اور گرم متن اور ساکن پس منظر۔';
+
+  @override
+  String get backupTitle => 'بیک اپ';
+
+  @override
+  String get backupDesc =>
+      'آپ کی پیش رفت صرف اسی فون پر محفوظ ہے۔ نئے فون پر بحال کرنے کے لیے بیک اپ فائل محفوظ کریں۔';
+
+  @override
+  String get exportBackup => 'بیک اپ محفوظ کریں';
+
+  @override
+  String get importBackup => 'بیک اپ بحال کریں';
+
+  @override
+  String get restoreConfirmTitle => 'یہ بیک اپ بحال کریں؟';
+
+  @override
+  String get restoreConfirmBody =>
+      'اس فون پر آپ کی موجودہ پیش رفت بیک اپ سے بدل جائے گی۔';
+
+  @override
+  String get restoreAction => 'بحال کریں';
+
+  @override
+  String get backupRestored => 'بیک اپ بحال ہو گیا';
+
+  @override
+  String get backupInvalid => 'یہ فائل راسخ کا بیک اپ نہیں ہے۔';
+
+  @override
+  String get audioUnavailable =>
+      'آڈیو ابھی دستیاب نہیں۔ انٹرنیٹ کنکشن چیک کریں — حفظ آف لائن بھی چلتا ہے۔';
 }

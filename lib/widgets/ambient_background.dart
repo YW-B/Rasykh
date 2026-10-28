@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import '../data/reading_prefs.dart';
 import '../theme/app_theme.dart';
 
 /// Full-screen ambient background with gradient, floating orbs, and particles.
@@ -26,7 +27,9 @@ class _AmbientBackgroundState extends State<AmbientBackground>
     _orbController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 10),
-    )..repeat(reverse: true);
+    );
+    if (!ReadingPrefs().night) _orbController.repeat(reverse: true);
+    ReadingPrefs().addListener(_onPrefs);
 
     // Pre-generate particle configs once
     final rng = Random(42);
@@ -40,8 +43,20 @@ class _AmbientBackgroundState extends State<AmbientBackground>
     });
   }
 
+  /// Night reading keeps the background still: no drifting orbs or particles.
+  void _onPrefs() {
+    final night = ReadingPrefs().night;
+    if (night && _orbController.isAnimating) {
+      _orbController.stop();
+    } else if (!night && !_orbController.isAnimating) {
+      _orbController.repeat(reverse: true);
+    }
+    if (mounted) setState(() {});
+  }
+
   @override
   void dispose() {
+    ReadingPrefs().removeListener(_onPrefs);
     _orbController.dispose();
     super.dispose();
   }
@@ -103,15 +118,17 @@ class _AmbientBackgroundState extends State<AmbientBackground>
             );
           },
           // child is built once and reused across animation frames
-          child: Stack(
-            children: [
-              for (int i = 0; i < _particleCount; i++)
-                _Particle(
-                  key: ValueKey('particle_$i'),
-                  config: _particleConfigs[i],
+          child: ReadingPrefs().night
+              ? const SizedBox.shrink()
+              : Stack(
+                  children: [
+                    for (int i = 0; i < _particleCount; i++)
+                      _Particle(
+                        key: ValueKey('particle_$i'),
+                        config: _particleConfigs[i],
+                      ),
+                  ],
                 ),
-            ],
-          ),
         ),
       ),
     );

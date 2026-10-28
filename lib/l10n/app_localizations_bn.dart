@@ -387,4 +387,90 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get shareMessage => 'আমি রাসিখ দিয়ে কুরআন মুখস্থ করছি 🌿';
+
+  @override
+  String get todayPlan => 'আজকের পরিকল্পনা';
+
+  @override
+  String get todayReviews => 'রিভিউয়ের অংশ';
+
+  @override
+  String get todayNewAyat => 'আজকের নতুন আয়াত';
+
+  @override
+  String get todayAllReviewed => 'সম্পন্ন';
+
+  @override
+  String get startReview => 'রিভিউ শুরু করুন';
+
+  @override
+  String get hideModeAuto => 'স্বয়ংক্রিয়';
+
+  @override
+  String get hideModeFull => 'পূর্ণ';
+
+  @override
+  String get hideModeHints => 'ইঙ্গিত';
+
+  @override
+  String get hideModeHidden => 'লুকানো';
+
+  @override
+  String get hideHint => 'মুখস্থ থেকে পড়ুন — দেখতে আয়াতটি চেপে ধরুন';
+
+  @override
+  String get weakJoinsTitle => 'দুর্বল সংযোগ';
+
+  @override
+  String get weakJoinsDesc =>
+      'স্মরণ খেলায় যেসব সংযোগে ভুল হয়েছে। আয়াতের শেষ পড়ুন, পরেরটির শুরু মনে করুন, তারপর যাচাই করতে ট্যাপ করুন।';
+
+  @override
+  String get orderMushaf => 'মুসহাফের ক্রম';
+
+  @override
+  String get orderJuzAmma => 'আগে আম্মা পারা';
+
+  @override
+  String get quranTextSize => 'কুরআনের লেখার আকার';
+
+  @override
+  String get nightReading => 'রাতের পাঠ';
+
+  @override
+  String get nightReadingDesc =>
+      'রাতে পড়ার জন্য নরম উষ্ণ লেখা ও স্থির পটভূমি।';
+
+  @override
+  String get backupTitle => 'ব্যাকআপ';
+
+  @override
+  String get backupDesc =>
+      'আপনার অগ্রগতি শুধু এই ফোনে সংরক্ষিত। নতুন ফোনে ফিরিয়ে আনতে একটি ব্যাকআপ ফাইল সংরক্ষণ করুন।';
+
+  @override
+  String get exportBackup => 'ব্যাকআপ সংরক্ষণ';
+
+  @override
+  String get importBackup => 'ব্যাকআপ ফেরত আনুন';
+
+  @override
+  String get restoreConfirmTitle => 'এই ব্যাকআপ ফেরত আনবেন?';
+
+  @override
+  String get restoreConfirmBody =>
+      'এই ফোনে আপনার বর্তমান অগ্রগতি ব্যাকআপ দিয়ে প্রতিস্থাপিত হবে।';
+
+  @override
+  String get restoreAction => 'ফেরত আনুন';
+
+  @override
+  String get backupRestored => 'ব্যাকআপ ফেরত আনা হয়েছে';
+
+  @override
+  String get backupInvalid => 'এটি রাসিখের ব্যাকআপ ফাইল নয়।';
+
+  @override
+  String get audioUnavailable =>
+      'এখন অডিও পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখুন — মুখস্থ অফলাইনেও চলে।';
 }

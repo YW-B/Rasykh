@@ -393,4 +393,90 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareMessage => 'I\'m memorizing the Quran with Rasykh 🌿';
+
+  @override
+  String get todayPlan => 'Today\'s plan';
+
+  @override
+  String get todayReviews => 'Parts to review';
+
+  @override
+  String get todayNewAyat => 'New ayat today';
+
+  @override
+  String get todayAllReviewed => 'All done';
+
+  @override
+  String get startReview => 'Start review';
+
+  @override
+  String get hideModeAuto => 'Auto';
+
+  @override
+  String get hideModeFull => 'Full';
+
+  @override
+  String get hideModeHints => 'Hints';
+
+  @override
+  String get hideModeHidden => 'Hidden';
+
+  @override
+  String get hideHint => 'Recite from memory — press and hold the ayah to peek';
+
+  @override
+  String get weakJoinsTitle => 'Weak joins';
+
+  @override
+  String get weakJoinsDesc =>
+      'Joins you missed in the recall game. Read the end of the ayah, recall how the next begins, then tap to check.';
+
+  @override
+  String get orderMushaf => 'Mushaf order';
+
+  @override
+  String get orderJuzAmma => 'Juz \'Amma first';
+
+  @override
+  String get quranTextSize => 'Quran text size';
+
+  @override
+  String get nightReading => 'Night reading';
+
+  @override
+  String get nightReadingDesc =>
+      'Warmer, softer text and a still background for reading at night.';
+
+  @override
+  String get backupTitle => 'Backup';
+
+  @override
+  String get backupDesc =>
+      'Your progress is stored only on this phone. Save a backup file to restore it on a new phone.';
+
+  @override
+  String get exportBackup => 'Save backup';
+
+  @override
+  String get importBackup => 'Restore backup';
+
+  @override
+  String get restoreConfirmTitle => 'Restore this backup?';
+
+  @override
+  String get restoreConfirmBody =>
+      'Your current progress on this phone will be replaced by the backup.';
+
+  @override
+  String get restoreAction => 'Restore';
+
+  @override
+  String get backupRestored => 'Backup restored';
+
+  @override
+  String get backupInvalid => 'This file isn\'t a Rasykh backup.';
+
+  @override
+  String get audioUnavailable =>
+      'Audio isn\'t available right now. Check your internet connection — memorizing still works offline.';
 }

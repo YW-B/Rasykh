@@ -753,6 +753,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I\'m memorizing the Quran with Rasykh 🌿'**
   String get shareMessage;
+
+  /// No description provided for @todayPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s plan'**
+  String get todayPlan;
+
+  /// No description provided for @todayReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Parts to review'**
+  String get todayReviews;
+
+  /// No description provided for @todayNewAyat.
+  ///
+  /// In en, this message translates to:
+  /// **'New ayat today'**
+  String get todayNewAyat;
+
+  /// No description provided for @todayAllReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'All done'**
+  String get todayAllReviewed;
+
+  /// No description provided for @startReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Start review'**
+  String get startReview;
+
+  /// No description provided for @hideModeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get hideModeAuto;
+
+  /// No description provided for @hideModeFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get hideModeFull;
+
+  /// No description provided for @hideModeHints.
+  ///
+  /// In en, this message translates to:
+  /// **'Hints'**
+  String get hideModeHints;
+
+  /// No description provided for @hideModeHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get hideModeHidden;
+
+  /// No description provided for @hideHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Recite from memory — press and hold the ayah to peek'**
+  String get hideHint;
+
+  /// No description provided for @weakJoinsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak joins'**
+  String get weakJoinsTitle;
+
+  /// No description provided for @weakJoinsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Joins you missed in the recall game. Read the end of the ayah, recall how the next begins, then tap to check.'**
+  String get weakJoinsDesc;
+
+  /// No description provided for @orderMushaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Mushaf order'**
+  String get orderMushaf;
+
+  /// No description provided for @orderJuzAmma.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz \'Amma first'**
+  String get orderJuzAmma;
+
+  /// No description provided for @quranTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Quran text size'**
+  String get quranTextSize;
+
+  /// No description provided for @nightReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Night reading'**
+  String get nightReading;
+
+  /// No description provided for @nightReadingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmer, softer text and a still background for reading at night.'**
+  String get nightReadingDesc;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backupTitle;
+
+  /// No description provided for @backupDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is stored only on this phone. Save a backup file to restore it on a new phone.'**
+  String get backupDesc;
+
+  /// No description provided for @exportBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Save backup'**
+  String get exportBackup;
+
+  /// No description provided for @importBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore backup'**
+  String get importBackup;
+
+  /// No description provided for @restoreConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore this backup?'**
+  String get restoreConfirmTitle;
+
+  /// No description provided for @restoreConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current progress on this phone will be replaced by the backup.'**
+  String get restoreConfirmBody;
+
+  /// No description provided for @restoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreAction;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored'**
+  String get backupRestored;
+
+  /// No description provided for @backupInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn\'t a Rasykh backup.'**
+  String get backupInvalid;
+
+  /// No description provided for @audioUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio isn\'t available right now. Check your internet connection — memorizing still works offline.'**
+  String get audioUnavailable;
 }
 
 class _AppLocalizationsDelegate

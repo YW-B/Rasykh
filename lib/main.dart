@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'data/quran_repository.dart';
 import 'data/progress_repository.dart';
+import 'data/reading_prefs.dart';
 import 'data/tarmeez_repository.dart';
 import 'l10n/l10n.dart';
 import 'theme/app_theme.dart';
@@ -27,6 +28,7 @@ Future<void> main() async {
   await TarmeezRepository().init();
   await LocaleController().init();
   await ProgressController().init();
+  await ReadingPrefs().init();
   runApp(const RasykhApp());
 }
 
