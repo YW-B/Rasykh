@@ -259,7 +259,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get recallComplete => 'Повторение завершено!';
 
   @override
-  String get bothGamesDone => 'Обе игры успешно пройдены.';
+  String get bothGamesDone => 'Все игры успешно пройдены.';
 
   @override
   String get privacyPolicy => 'Политика конфиденциальности';
@@ -369,7 +369,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Расих хранит ваш прогресс только на вашем устройстве. Мы не собираем и не храним ваши личные данные и не отправляем их на внешние серверы.';
+      'Rasykh хранит ваш прогресс на вашем телефоне. Если включено резервное копирование Android, телефон может также сохранить копию в вашем аккаунте Google. Мы никогда не собираем и не видим ваши данные. При воспроизведении звука чтение передаётся с общедоступных серверов с аудио Корана.';
 
   @override
   String get privacyFullLink => 'Полная политика конфиденциальности по ссылке:';
@@ -461,7 +461,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupDesc =>
-      'Ваш прогресс хранится только на этом телефоне. Сохраните копию, чтобы восстановить его на новом телефоне.';
+      'Ваш прогресс хранится на этом телефоне, а не на наших серверах. Сохраните копию, чтобы восстановить его на новом телефоне.';
 
   @override
   String get exportBackup => 'Сохранить копию';
@@ -488,4 +488,75 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get audioUnavailable =>
       'Аудио сейчас недоступно. Проверьте подключение к интернету — заучивание работает офлайн.';
+
+  @override
+  String get knownOpen => 'Я уже знаю некоторые суры';
+
+  @override
+  String get knownDesc =>
+      'Отметьте суры, которые вы уже выучили. Они сразу попадут в повторение и распределятся на ближайшие дни.';
+
+  @override
+  String get knownAdd => 'Добавить в повторение';
+
+  @override
+  String get knownPart => 'Я уже знаю эту часть';
+
+  @override
+  String get knownAdded => 'Добавлено в повторение';
+
+  @override
+  String get undo => 'Отменить';
+
+  @override
+  String get juzAmma => 'Джуз Амма';
+
+  @override
+  String get randomTest => 'Случайная проверка';
+
+  @override
+  String get randomTestDesc =>
+      'Прочитайте следующий аят по памяти, затем проверьте себя.';
+
+  @override
+  String get showNext => 'Показать следующий аят';
+
+  @override
+  String get iKnewIt => 'Знаю';
+
+  @override
+  String get iMissedIt => 'Ошибка';
+
+  @override
+  String testResult(int correct, int total) {
+    return 'Верно: $correct из $total';
+  }
+
+  @override
+  String get testAgain => 'Проверить ещё раз';
+
+  @override
+  String get repeatAyah => 'Повторять этот аят';
+
+  @override
+  String get stopRepeat => 'Остановить повтор';
+
+  @override
+  String get stepWord => 'Пропущенное слово';
+
+  @override
+  String get missingWord => 'Какое слово пропущено?';
+
+  @override
+  String get reminderTitle => 'Ежедневное напоминание';
+
+  @override
+  String get reminderDesc => 'Ненавязчивое уведомление в выбранное время.';
+
+  @override
+  String get reminderBody => 'Несколько минут с Кораном укрепляют заученное.';
+
+  @override
+  String get reminderDenied =>
+      'Уведомления Rasykh отключены. Их можно разрешить в настройках телефона.';
 }

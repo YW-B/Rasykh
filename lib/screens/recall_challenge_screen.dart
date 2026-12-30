@@ -6,11 +6,13 @@ import '../data/quran_repository.dart';
 import '../data/mutasawi_logic.dart';
 import '../data/progress_repository.dart';
 import '../data/reading_prefs.dart';
+import '../data/recall_questions.dart';
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
 import '../widgets/ambient_background.dart';
 
-/// Active recall challenge: Game A (order) + Game B (next ayah).
+/// Active recall challenge: Game A (order), Game B (next ayah) and
+/// Game C (missing word).
 class RecallChallengeScreen extends StatefulWidget {
   final Surah surah;
   final MemorizationChunk chunk;
@@ -25,7 +27,7 @@ class RecallChallengeScreen extends StatefulWidget {
   State<RecallChallengeScreen> createState() => _RecallChallengeScreenState();
 }
 
-enum _RecallStep { gameA, gameB, complete }
+enum _RecallStep { gameA, gameB, gameC, complete }
 
 class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
   _RecallStep _step = _RecallStep.gameA;
@@ -41,7 +43,14 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
   int? _selectedOption;
   bool _answered = false;
 
-  /// Any wrong move in either game makes the next review come sooner.
+  // ---- Game C state ----
+  late final List<MissingWordQuestion> _wordQuestions =
+      buildMissingWordQuestions(widget.chunk.ayat);
+  int _wordIndex = 0;
+  int? _selectedWord;
+  bool _wordAnswered = false;
+
+  /// Any wrong move in any game makes the next review come sooner.
   bool _hadMistake = false;
 
   /// Questions answered wrong at least once (index into [_questions]).
@@ -135,7 +144,7 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
       if (wrong.isEmpty) {
         // Perfect — move to Game B after brief delay.
         Future.delayed(const Duration(milliseconds: 800), () {
-          if (mounted) setState(() => _step = _RecallStep.gameB);
+          if (mounted) _advanceTo(_RecallStep.gameB);
         });
       }
     });
@@ -148,6 +157,55 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
       _shuffledAyat.insert(newIndex, item);
       _orderChecked = false;
       _wrongIndices = {};
+    });
+  }
+
+  /// Moves to [step], skipping games this part is too short for.
+  void _advanceTo(_RecallStep step) {
+    if (step == _RecallStep.gameB && _questions.isEmpty) {
+      step = _RecallStep.gameC;
+    }
+    if (step == _RecallStep.gameC && _wordQuestions.isEmpty) {
+      step = _RecallStep.complete;
+    }
+    if (step == _RecallStep.complete) {
+      // All done — mark recall complete & schedule next review.
+      final pc = ProgressController();
+      pc.markRecallCompleted(widget.surah.number, widget.chunk.index);
+      pc.scheduleRecall(
+        surahNumber: widget.surah.number,
+        chunkIndex: widget.chunk.index,
+        wasEasy: !_hadMistake,
+      );
+    }
+    setState(() => _step = step);
+  }
+
+  // ---- Game C actions ----
+
+  void _selectWord(int index) {
+    if (_wordAnswered) return;
+    final q = _wordQuestions[_wordIndex];
+    setState(() {
+      _selectedWord = index;
+      _wordAnswered = q.options[index] == q.answer;
+    });
+    if (!_wordAnswered) {
+      _hadMistake = true;
+      return;
+    }
+    // Leave the complete ayah on screen for a moment.
+    Future.delayed(const Duration(milliseconds: 1200), () {
+      if (!mounted) return;
+      if (_wordIndex < _wordQuestions.length - 1) {
+        setState(() {
+          _wordIndex++;
+          _selectedWord = null;
+          _wordAnswered = false;
+        });
+      } else {
+        _advanceTo(_RecallStep.complete);
+      }
     });
   }
 
@@ -178,15 +236,7 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
               _answered = false;
             });
           } else {
-            // All done — mark recall complete & schedule next review.
-            final pc = ProgressController();
-            pc.markRecallCompleted(widget.surah.number, widget.chunk.index);
-            pc.scheduleRecall(
-              surahNumber: widget.surah.number,
-              chunkIndex: widget.chunk.index,
-              wasEasy: !_hadMistake,
-            );
-            setState(() => _step = _RecallStep.complete);
+            _advanceTo(_RecallStep.gameC);
           }
         });
       } else {
@@ -264,11 +314,10 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
     final steps = [
       context.l10n.stepOrder,
       context.l10n.stepNext,
+      context.l10n.stepWord,
       context.l10n.stepDone,
     ];
-    final currentIdx = _step == _RecallStep.gameA
-        ? 0
-        : (_step == _RecallStep.gameB ? 1 : 2);
+    final currentIdx = _step.index;
 
     return Row(
       children: List.generate(steps.length, (i) {
@@ -316,6 +365,8 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
         return _buildGameA();
       case _RecallStep.gameB:
         return _buildGameB();
+      case _RecallStep.gameC:
+        return _buildGameC();
       case _RecallStep.complete:
         return _buildComplete();
     }
@@ -483,20 +534,6 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
   // GAME B — Next Ayah Challenge
   // ===========================================================================
   Widget _buildGameB() {
-    if (_questions.isEmpty) {
-      // Edge case: chunk with < 2 ayat.
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          ProgressController().markRecallCompleted(
-            widget.surah.number,
-            widget.chunk.index,
-          );
-          setState(() => _step = _RecallStep.complete);
-        }
-      });
-      return const SizedBox.shrink();
-    }
-
     final q = _questions[_questionIndex];
 
     return SingleChildScrollView(
@@ -648,6 +685,111 @@ class _RecallChallengeScreenState extends State<RecallChallengeScreen> {
               ),
             );
           }),
+        ],
+      ),
+    );
+  }
+
+  // ===========================================================================
+  // GAME C — Missing Word
+  // ===========================================================================
+  Widget _buildGameC() {
+    final q = _wordQuestions[_wordIndex];
+    final style = ReadingPrefs().quranStyle(26);
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: 100),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            context.l10n.questionOf(_wordIndex + 1, _wordQuestions.length),
+            style: uiText(
+              context,
+              color: AppColors.emerald200.withValues(alpha: 0.50),
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              letterSpacing: 1,
+            ),
+          ),
+          const SizedBox(height: 4),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(3),
+            child: LinearProgressIndicator(
+              value: (_wordIndex + 1) / _wordQuestions.length,
+              minHeight: 4,
+              backgroundColor: Colors.white.withValues(alpha: 0.08),
+              valueColor: const AlwaysStoppedAnimation(AppColors.emerald500),
+            ),
+          ),
+          const SizedBox(height: 20),
+          GlassPanel(
+            borderRadius: 20,
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              children: [
+                Text(
+                  context.l10n.missingWord,
+                  style: uiText(
+                    context,
+                    color: AppColors.emerald200.withValues(alpha: 0.50),
+                    fontSize: 12,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Text.rich(
+                  TextSpan(
+                    children: [
+                      for (int i = 0; i < q.words.length; i++) ...[
+                        if (i > 0) const TextSpan(text: ' '),
+                        if (i != q.hiddenIndex)
+                          TextSpan(text: q.words[i])
+                        else
+                          TextSpan(
+                            text: _wordAnswered ? q.words[i] : '…………',
+                            style: TextStyle(
+                              color: _wordAnswered
+                                  ? AppColors.emerald400
+                                  : AppColors.amber400,
+                            ),
+                          ),
+                      ],
+                    ],
+                  ),
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.center,
+                  style: style,
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          for (int i = 0; i < q.options.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: OutlinedButton(
+                onPressed: () => _selectWord(i),
+                style: OutlinedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  backgroundColor: Colors.white.withValues(alpha: 0.04),
+                  side: BorderSide(
+                    color: _selectedWord != i
+                        ? Colors.white.withValues(alpha: 0.10)
+                        : _wordAnswered
+                        ? AppColors.emerald400
+                        : Colors.redAccent,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                ),
+                child: Text(
+                  q.options[i],
+                  textDirection: TextDirection.rtl,
+                  style: ReadingPrefs().quranStyle(22).copyWith(height: 1.8),
+                ),
+              ),
+            ),
         ],
       ),
     );

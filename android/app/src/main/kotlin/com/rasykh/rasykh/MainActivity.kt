@@ -1,19 +1,28 @@
 package com.rasykh.rasykh
 
+import android.Manifest
 import android.app.Activity
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.io.ByteArrayOutputStream
 import java.io.File
 
 class MainActivity : FlutterActivity() {
     private var pendingPick: MethodChannel.Result? = null
+    private var pendingPermission: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "rasykh/share")
+        val messenger = flutterEngine.dartExecutor.binaryMessenger
+        MethodChannel(messenger, "rasykh/share")
             .setMethodCallHandler { call, result ->
                 try {
                     when (call.method) {
@@ -31,6 +40,17 @@ class MainActivity : FlutterActivity() {
                     }
                 } catch (e: Exception) {
                     result.error("share_failed", e.message, null)
+                }
+            }
+        MethodChannel(messenger, "rasykh/reminder")
+            .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "requestPermission" -> requestNotificationPermission(result)
+                    "sync" -> {
+                        syncReminder(call)
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
                 }
             }
     }
@@ -76,14 +96,71 @@ class MainActivity : FlutterActivity() {
             return
         }
         try {
-            val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
-            result.success(bytes)
+            result.success(readSmallFile(uri))
         } catch (e: Exception) {
             result.error("read_failed", e.message, null)
         }
     }
 
+    /** Backups are well under 1 MB; refuses anything huge, such as a video. */
+    private fun readSmallFile(uri: Uri): ByteArray {
+        val out = ByteArrayOutputStream()
+        contentResolver.openInputStream(uri)!!.use { input ->
+            val buffer = ByteArray(64 * 1024)
+            while (true) {
+                val n = input.read(buffer)
+                if (n < 0) break
+                out.write(buffer, 0, n)
+                require(out.size() <= MAX_FILE_BYTES) { "File too large" }
+            }
+        }
+        return out.toByteArray()
+    }
+
+    private fun notificationsAllowed() =
+        NotificationManagerCompat.from(this).areNotificationsEnabled()
+
+    private fun requestNotificationPermission(result: MethodChannel.Result) {
+        val permission = Manifest.permission.POST_NOTIFICATIONS
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+            checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+        ) {
+            result.success(notificationsAllowed())
+            return
+        }
+        pendingPermission?.success(false)
+        pendingPermission = result
+        requestPermissions(arrayOf(permission), NOTIFICATIONS)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != NOTIFICATIONS) return
+        pendingPermission?.success(notificationsAllowed())
+        pendingPermission = null
+    }
+
+    private fun syncReminder(call: MethodCall) {
+        ReminderReceiver.prefs(this).edit()
+            .putBoolean("enabled", call.argument<Boolean>("enabled") ?: false)
+            .putInt("minutes", call.argument<Int>("minutes") ?: (20 * 60))
+            .putInt("lastDay", call.argument<Int>("lastDay") ?: 0)
+            .apply {
+                for (key in listOf("channelName", "title", "dueLabel", "body", "dueDays")) {
+                    putString(key, call.argument<String>(key))
+                }
+            }
+            .apply()
+        ReminderReceiver.schedule(this)
+    }
+
     companion object {
         private const val PICK_FILE = 4711
+        private const val NOTIFICATIONS = 4712
+        private const val MAX_FILE_BYTES = 5 * 1024 * 1024
     }
 }

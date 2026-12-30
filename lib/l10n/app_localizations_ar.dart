@@ -266,7 +266,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get recallComplete => 'اكتمل التذكّر!';
 
   @override
-  String get bothGamesDone => 'أنهيت التحديين بنجاح.';
+  String get bothGamesDone => 'أنهيت جميع التحديات بنجاح.';
 
   @override
   String get privacyPolicy => 'سياسة الخصوصية';
@@ -375,7 +375,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'يقوم تطبيق راسخ بتخزين تقدمك في الحفظ محلياً على جهازك. لا نقوم بجمع أو تخزين أي بيانات شخصية لك أو إرسالها إلى أي خوادم خارجية.';
+      'يحفظ راسخ تقدّمك في الحفظ على هاتفك. وإذا كان النسخ الاحتياطي الخاص بأندرويد مفعّلًا، فقد يحفظ هاتفك نسخة في حسابك على Google. نحن لا نجمع بياناتك ولا نطّلع عليها. وعند تشغيل الصوت تُبثّ التلاوة من خوادم عامة لتلاوات القرآن.';
 
   @override
   String get privacyFullLink =>
@@ -466,7 +466,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backupDesc =>
-      'تقدّمك محفوظ على هذا الهاتف فقط. احفظ نسخة احتياطية لتستعيده على هاتف جديد.';
+      'تقدّمك محفوظ على هذا الهاتف وليس على خوادمنا. احفظ نسخة احتياطية لتستعيده متى شئت على هاتف جديد.';
 
   @override
   String get exportBackup => 'حفظ نسخة';
@@ -493,4 +493,74 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get audioUnavailable =>
       'الصوت غير متاح الآن. تحقّق من اتصالك بالإنترنت — الحفظ يعمل دون إنترنت.';
+
+  @override
+  String get knownOpen => 'أحفظ بعض السور من قبل';
+
+  @override
+  String get knownDesc =>
+      'حدّد السور التي تحفظها. ستتجاوز التكرار وتنتقل مباشرة إلى المراجعة، موزّعة على الأيام القادمة.';
+
+  @override
+  String get knownAdd => 'أضف إلى المراجعة';
+
+  @override
+  String get knownPart => 'أحفظ هذا الجزء من قبل';
+
+  @override
+  String get knownAdded => 'أُضيفت إلى مراجعتك';
+
+  @override
+  String get undo => 'تراجع';
+
+  @override
+  String get juzAmma => 'جزء عمّ';
+
+  @override
+  String get randomTest => 'اختبار عشوائي';
+
+  @override
+  String get randomTestDesc => 'اقرأ الآية التالية من حفظك، ثم تحقّق بنفسك.';
+
+  @override
+  String get showNext => 'أظهر الآية التالية';
+
+  @override
+  String get iKnewIt => 'عرفتها';
+
+  @override
+  String get iMissedIt => 'أخطأت فيها';
+
+  @override
+  String testResult(int correct, int total) {
+    return '$correct صحيحة من $total';
+  }
+
+  @override
+  String get testAgain => 'اختبار جديد';
+
+  @override
+  String get repeatAyah => 'كرّر هذه الآية';
+
+  @override
+  String get stopRepeat => 'أوقف التكرار';
+
+  @override
+  String get stepWord => 'الكلمة الناقصة';
+
+  @override
+  String get missingWord => 'ما الكلمة الناقصة؟';
+
+  @override
+  String get reminderTitle => 'تذكير يومي';
+
+  @override
+  String get reminderDesc => 'إشعار هادئ في الوقت الذي تختاره.';
+
+  @override
+  String get reminderBody => 'دقائق قليلة مع القرآن تُثبّت حفظك.';
+
+  @override
+  String get reminderDenied =>
+      'الإشعارات متوقفة لتطبيق راسخ. يمكنك السماح بها من إعدادات الهاتف.';
 }

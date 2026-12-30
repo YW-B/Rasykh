@@ -232,6 +232,15 @@ class QuranRepository {
     return getSurah(surahNumber)?.ayat ?? [];
   }
 
+  /// Position of an ayah in the whole Quran, 1 to 6236.
+  int globalAyahNumber(int surahNumber, int ayahNumber) {
+    var n = ayahNumber;
+    for (final s in _surahs.take(surahNumber - 1)) {
+      n += s.ayat.length;
+    }
+    return n;
+  }
+
   /// Returns a single ayah, or `null` if not found.
   Ayah? getAyah(int surahNumber, int ayahNumber) {
     final ayat = getSurahAyat(surahNumber);

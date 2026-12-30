@@ -10,9 +10,11 @@ import '../l10n/l10n.dart';
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
 import '../widgets/ambient_background.dart';
+import '../widgets/ayah_repeat_button.dart';
 import '../widgets/surah_audio_player.dart';
 import '../widgets/tarmeez_chain.dart';
 import '../widgets/weak_joins_card.dart';
+import 'known_surahs_screen.dart';
 import 'recall_challenge_screen.dart';
 
 //Mutasawi session screen
@@ -668,6 +670,25 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                   surahNumber: widget.surah.number,
                   ayat: chunk.ayat,
                 ),
+                if (!ProgressController().isChunkCompleted(
+                  widget.surah.number,
+                  chunk.index,
+                ))
+                  TextButton.icon(
+                    onPressed: () => _markPartKnown(chunk),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.emerald400,
+                    ),
+                    icon: const Icon(Icons.done_all, size: 18),
+                    label: Text(
+                      context.l10n.knownPart,
+                      style: uiText(
+                        context,
+                        color: AppColors.emerald400,
+                        fontSize: 13,
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
@@ -676,6 +697,32 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
     );
   }
   // I manually edited Line 620 to 623 to add the SurahAudioPlayer widget
+
+  /// Sends a part the user already memorized straight to review.
+  Future<void> _markPartKnown(MemorizationChunk chunk) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l = context.l10n;
+    final pc = ProgressController();
+    final previous = await pc.markKnown([knownPart(widget.surah, chunk)]);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(l.knownAdded),
+        action: SnackBarAction(
+          label: l.undo,
+          onPressed: () async {
+            await pc.undoKnown(previous);
+            if (mounted) setState(() {});
+          },
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (_chunks.length > 1) {
+      _backToChunkPicker();
+    } else {
+      Navigator.of(context).pop();
+    }
+  }
 
   Widget _buildSectionCard(int index) {
     final section = _sections[index];
@@ -889,8 +936,13 @@ class _MutasawiSessionScreenState extends State<MutasawiSessionScreen> {
                     listenable: ReadingPrefs(),
                     builder: (context, _) => _buildAyahCard(ayah, reps),
                   ),
+                  const SizedBox(height: 8),
+                  AyahRepeatButton(
+                    surahNumber: widget.surah.number,
+                    ayahNumber: ayah.number,
+                  ),
 
-                  const SizedBox(height: 32),
+                  const SizedBox(height: 16),
 
                   // Repetition counter ring
                   SizedBox(

@@ -257,7 +257,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recallComplete => 'Rappel terminé !';
 
   @override
-  String get bothGamesDone => 'Les deux jeux sont terminés avec succès.';
+  String get bothGamesDone => 'Tous les jeux sont terminés avec succès.';
 
   @override
   String get privacyPolicy => 'Politique de confidentialité';
@@ -369,7 +369,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Rasykh enregistre votre progression de mémorisation localement sur votre appareil. Nous ne collectons ni ne stockons aucune donnée personnelle, et ne l\'envoyons à aucun serveur externe.';
+      'Rasykh conserve votre progression sur votre téléphone. Si la sauvegarde d\'Android est activée, votre téléphone peut aussi en garder une copie dans votre compte Google. Nous ne collectons ni ne voyons jamais vos données. Quand vous lancez l\'audio, la récitation est diffusée depuis des serveurs publics de récitation du Coran.';
 
   @override
   String get privacyFullLink =>
@@ -462,7 +462,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupDesc =>
-      'Votre progression est enregistrée uniquement sur ce téléphone. Créez une sauvegarde pour la restaurer sur un nouveau téléphone.';
+      'Votre progression est conservée sur ce téléphone, pas sur nos serveurs. Enregistrez une sauvegarde pour pouvoir la restaurer sur un nouveau téléphone.';
 
   @override
   String get exportBackup => 'Sauvegarder';
@@ -489,4 +489,77 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get audioUnavailable =>
       'Audio indisponible pour le moment. Vérifiez votre connexion — la mémorisation fonctionne hors ligne.';
+
+  @override
+  String get knownOpen => 'Je connais déjà des sourates';
+
+  @override
+  String get knownDesc =>
+      'Cochez les sourates que vous avez déjà mémorisées. Elles passent directement en révision, réparties sur les prochains jours.';
+
+  @override
+  String get knownAdd => 'Ajouter à la révision';
+
+  @override
+  String get knownPart => 'Je connais déjà cette partie';
+
+  @override
+  String get knownAdded => 'Ajouté à votre révision';
+
+  @override
+  String get undo => 'Annuler';
+
+  @override
+  String get juzAmma => 'Juz \'Amma';
+
+  @override
+  String get randomTest => 'Test aléatoire';
+
+  @override
+  String get randomTestDesc =>
+      'Récitez de mémoire le verset suivant, puis vérifiez.';
+
+  @override
+  String get showNext => 'Afficher le verset suivant';
+
+  @override
+  String get iKnewIt => 'Je le savais';
+
+  @override
+  String get iMissedIt => 'Je me suis trompé';
+
+  @override
+  String testResult(int correct, int total) {
+    return '$correct sur $total corrects';
+  }
+
+  @override
+  String get testAgain => 'Refaire un test';
+
+  @override
+  String get repeatAyah => 'Répéter ce verset';
+
+  @override
+  String get stopRepeat => 'Arrêter la répétition';
+
+  @override
+  String get stepWord => 'Mot manquant';
+
+  @override
+  String get missingWord => 'Quel mot manque ?';
+
+  @override
+  String get reminderTitle => 'Rappel quotidien';
+
+  @override
+  String get reminderDesc =>
+      'Une notification discrète à l\'heure de votre choix.';
+
+  @override
+  String get reminderBody =>
+      'Quelques minutes avec le Coran entretiennent votre mémorisation.';
+
+  @override
+  String get reminderDenied =>
+      'Les notifications sont désactivées pour Rasykh. Vous pouvez les autoriser dans les réglages du téléphone.';
 }

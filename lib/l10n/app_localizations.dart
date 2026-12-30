@@ -493,7 +493,7 @@ abstract class AppLocalizations {
   /// No description provided for @bothGamesDone.
   ///
   /// In en, this message translates to:
-  /// **'Both games finished successfully.'**
+  /// **'All games finished successfully.'**
   String get bothGamesDone;
 
   /// No description provided for @privacyPolicy.
@@ -691,7 +691,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'Rasykh stores your memorization progress locally on your device. We do not collect or store any of your personal data or send it to any external servers.'**
+  /// **'Rasykh keeps your memorization progress on your phone. If you have Android\'s own backup turned on, your phone may also save a copy to your Google account. We never collect or see your data. When you play audio, the recitation is streamed from public Quran audio servers.'**
   String get privacyBody;
 
   /// No description provided for @privacyFullLink.
@@ -865,7 +865,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupDesc.
   ///
   /// In en, this message translates to:
-  /// **'Your progress is stored only on this phone. Save a backup file to restore it on a new phone.'**
+  /// **'Your progress is kept on this phone, not on our servers. Save a backup file so you can always restore it on a new phone.'**
   String get backupDesc;
 
   /// No description provided for @exportBackup.
@@ -915,6 +915,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Audio isn\'t available right now. Check your internet connection — memorizing still works offline.'**
   String get audioUnavailable;
+
+  /// No description provided for @knownOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'I already know some surahs'**
+  String get knownOpen;
+
+  /// No description provided for @knownDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the surahs you have already memorized. They skip the drill and go straight into your review, spread over the coming days.'**
+  String get knownDesc;
+
+  /// No description provided for @knownAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to review'**
+  String get knownAdd;
+
+  /// No description provided for @knownPart.
+  ///
+  /// In en, this message translates to:
+  /// **'I already know this part'**
+  String get knownPart;
+
+  /// No description provided for @knownAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your review'**
+  String get knownAdded;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @juzAmma.
+  ///
+  /// In en, this message translates to:
+  /// **'Juz \'Amma'**
+  String get juzAmma;
+
+  /// No description provided for @randomTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Random test'**
+  String get randomTest;
+
+  /// No description provided for @randomTestDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Recite the ayah that comes next from memory, then check yourself.'**
+  String get randomTestDesc;
+
+  /// No description provided for @showNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the next ayah'**
+  String get showNext;
+
+  /// No description provided for @iKnewIt.
+  ///
+  /// In en, this message translates to:
+  /// **'I knew it'**
+  String get iKnewIt;
+
+  /// No description provided for @iMissedIt.
+  ///
+  /// In en, this message translates to:
+  /// **'I missed it'**
+  String get iMissedIt;
+
+  /// No description provided for @testResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{correct} of {total} correct'**
+  String testResult(int correct, int total);
+
+  /// No description provided for @testAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Test again'**
+  String get testAgain;
+
+  /// No description provided for @repeatAyah.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat this ayah'**
+  String get repeatAyah;
+
+  /// No description provided for @stopRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop repeating'**
+  String get stopRepeat;
+
+  /// No description provided for @stepWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing word'**
+  String get stepWord;
+
+  /// No description provided for @missingWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Which word is missing?'**
+  String get missingWord;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get reminderTitle;
+
+  /// No description provided for @reminderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet notification at the time you choose.'**
+  String get reminderDesc;
+
+  /// No description provided for @reminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A few minutes with the Quran keep your memorization strong.'**
+  String get reminderBody;
+
+  /// No description provided for @reminderDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Rasykh. You can allow them in your phone\'s settings.'**
+  String get reminderDenied;
 }
 
 class _AppLocalizationsDelegate

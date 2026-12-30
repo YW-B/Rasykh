@@ -1,10 +1,13 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'data/quran_repository.dart';
 import 'data/progress_repository.dart';
 import 'data/reading_prefs.dart';
 import 'data/tarmeez_repository.dart';
 import 'l10n/l10n.dart';
+import 'services/reminder_service.dart';
 import 'theme/app_theme.dart';
 import 'widgets/achievement_card.dart';
 import 'widgets/ambient_background.dart';
@@ -15,6 +18,10 @@ import 'screens/progress_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // Fonts ship inside the app (assets/google_fonts); never download them.
+  GoogleFonts.config.allowRuntimeFetching = false;
+  // Keep progress details out of the phone's log.
+  if (kReleaseMode) debugPrint = (String? message, {int? wrapWidth}) {};
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
@@ -29,6 +36,7 @@ Future<void> main() async {
   await LocaleController().init();
   await ProgressController().init();
   await ReadingPrefs().init();
+  await ReminderService().init();
   runApp(const RasykhApp());
 }
 
@@ -61,18 +69,33 @@ class AppShell extends StatefulWidget {
   State<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> {
+class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   int _currentIndex = 0;
   bool _showingMilestone = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     ProgressController().pendingMilestone.addListener(_onMilestone);
+  }
+
+  /// Keeps the reminder's texts and review counts current: after a language
+  /// change, and with today's progress whenever the app is left.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    ReminderService().sync(context.l10n);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) ReminderService().sync(context.l10n);
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     ProgressController().pendingMilestone.removeListener(_onMilestone);
     super.dispose();
   }

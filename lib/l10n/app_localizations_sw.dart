@@ -249,7 +249,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get recallComplete => 'Kukumbuka kumekamilika!';
 
   @override
-  String get bothGamesDone => 'Michezo yote miwili imekamilika kwa mafanikio.';
+  String get bothGamesDone => 'Michezo yote imekamilika kwa mafanikio.';
 
   @override
   String get privacyPolicy => 'Sera ya Faragha';
@@ -360,7 +360,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Rasykh huhifadhi maendeleo yako ya kuhifadhi kwenye kifaa chako pekee. Hatukusanyi, hatuhifadhi wala kutuma data yako binafsi kwenye seva yoyote ya nje.';
+      'Rasykh huhifadhi maendeleo yako kwenye simu yako. Ikiwa nakala rudufu ya Android imewashwa, simu yako inaweza pia kuhifadhi nakala kwenye akaunti yako ya Google. Hatukusanyi wala kuona data yako kamwe. Unapocheza sauti, usomaji hutoka kwenye seva za umma za sauti za Qur\'ani.';
 
   @override
   String get privacyFullLink =>
@@ -452,7 +452,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get backupDesc =>
-      'Maendeleo yako yamehifadhiwa kwenye simu hii tu. Hifadhi nakala ili kuyarejesha kwenye simu mpya.';
+      'Maendeleo yako yako kwenye simu hii, si kwenye seva zetu. Hifadhi faili ya nakala ili uweze kuyarejesha kwenye simu mpya.';
 
   @override
   String get exportBackup => 'Hifadhi nakala';
@@ -479,4 +479,75 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get audioUnavailable =>
       'Sauti haipatikani sasa. Angalia muunganisho wa intaneti — kuhifadhi kunafanya kazi bila intaneti.';
+
+  @override
+  String get knownOpen => 'Tayari ninajua baadhi ya sura';
+
+  @override
+  String get knownDesc =>
+      'Weka alama kwenye sura ulizohifadhi. Zitaingia moja kwa moja kwenye marudio, zikigawanywa katika siku zijazo.';
+
+  @override
+  String get knownAdd => 'Ongeza kwenye marudio';
+
+  @override
+  String get knownPart => 'Tayari ninajua sehemu hii';
+
+  @override
+  String get knownAdded => 'Imeongezwa kwenye marudio yako';
+
+  @override
+  String get undo => 'Tendua';
+
+  @override
+  String get juzAmma => 'Juzuu \'Amma';
+
+  @override
+  String get randomTest => 'Jaribio la nasibu';
+
+  @override
+  String get randomTestDesc => 'Soma aya inayofuata kwa moyo, kisha ujihakiki.';
+
+  @override
+  String get showNext => 'Onyesha aya inayofuata';
+
+  @override
+  String get iKnewIt => 'Niliijua';
+
+  @override
+  String get iMissedIt => 'Nilikosea';
+
+  @override
+  String testResult(int correct, int total) {
+    return '$correct kati ya $total sahihi';
+  }
+
+  @override
+  String get testAgain => 'Jaribu tena';
+
+  @override
+  String get repeatAyah => 'Rudia aya hii';
+
+  @override
+  String get stopRepeat => 'Acha kurudia';
+
+  @override
+  String get stepWord => 'Neno lililokosekana';
+
+  @override
+  String get missingWord => 'Neno gani limekosekana?';
+
+  @override
+  String get reminderTitle => 'Kikumbusho cha kila siku';
+
+  @override
+  String get reminderDesc => 'Arifa tulivu kwa wakati unaochagua.';
+
+  @override
+  String get reminderBody =>
+      'Dakika chache na Qur\'ani huimarisha hifadhi yako.';
+
+  @override
+  String get reminderDenied =>
+      'Arifa za Rasykh zimezimwa. Unaweza kuziruhusu kwenye mipangilio ya simu.';
 }

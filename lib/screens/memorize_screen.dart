@@ -5,6 +5,7 @@ import '../data/reading_prefs.dart';
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
 import '../l10n/l10n.dart';
+import 'known_surahs_screen.dart';
 import 'mutasawi_session_screen.dart';
 
 /// Memorize tab — pick a surah, then navigate into a Mutasawi session.
@@ -29,7 +30,30 @@ class MemorizeScreen extends StatelessWidget {
               _buildHeader(context),
               const SizedBox(height: 16),
               _buildOrderToggle(context),
-              const SizedBox(height: 20),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const KnownSurahsScreen(),
+                    ),
+                  ),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.emerald400,
+                    padding: EdgeInsets.zero,
+                  ),
+                  icon: const Icon(Icons.done_all, size: 18),
+                  label: Text(
+                    context.l10n.knownOpen,
+                    style: uiText(
+                      context,
+                      color: AppColors.emerald400,
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
               ...ordered.map((surah) => _buildSurahTile(context, surah)),
             ],
           );

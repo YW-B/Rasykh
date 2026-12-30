@@ -248,7 +248,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get recallComplete => 'دہرائی مکمل!';
 
   @override
-  String get bothGamesDone => 'دونوں کھیل کامیابی سے مکمل ہو گئے۔';
+  String get bothGamesDone => 'تمام کھیل کامیابی سے مکمل ہو گئے۔';
 
   @override
   String get privacyPolicy => 'رازداری کی پالیسی';
@@ -357,7 +357,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'راسخ آپ کے حفظ کی پیش رفت صرف آپ کے آلے پر محفوظ کرتا ہے۔ ہم آپ کا کوئی ذاتی ڈیٹا نہ جمع کرتے ہیں، نہ محفوظ کرتے ہیں اور نہ کسی بیرونی سرور پر بھیجتے ہیں۔';
+      'راسخ آپ کی حفظ کی پیش رفت آپ کے فون پر رکھتا ہے۔ اگر اینڈرائیڈ کا اپنا بیک اپ آن ہے تو آپ کا فون اس کی ایک نقل آپ کے Google اکاؤنٹ میں بھی محفوظ کر سکتا ہے۔ ہم آپ کا ڈیٹا نہ جمع کرتے ہیں نہ دیکھتے ہیں۔ آڈیو چلانے پر تلاوت قرآن کے عوامی آڈیو سرورز سے آتی ہے۔';
 
   @override
   String get privacyFullLink =>
@@ -449,7 +449,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get backupDesc =>
-      'آپ کی پیش رفت صرف اسی فون پر محفوظ ہے۔ نئے فون پر بحال کرنے کے لیے بیک اپ فائل محفوظ کریں۔';
+      'آپ کی پیش رفت اسی فون پر محفوظ ہے، ہمارے سرورز پر نہیں۔ بیک اپ فائل محفوظ کریں تاکہ نئے فون پر بحال کر سکیں۔';
 
   @override
   String get exportBackup => 'بیک اپ محفوظ کریں';
@@ -476,4 +476,75 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get audioUnavailable =>
       'آڈیو ابھی دستیاب نہیں۔ انٹرنیٹ کنکشن چیک کریں — حفظ آف لائن بھی چلتا ہے۔';
+
+  @override
+  String get knownOpen => 'مجھے کچھ سورتیں پہلے سے یاد ہیں';
+
+  @override
+  String get knownDesc =>
+      'جو سورتیں آپ کو یاد ہیں ان پر نشان لگائیں۔ وہ براہِ راست دہرائی میں شامل ہوں گی اور آنے والے دنوں میں تقسیم ہوں گی۔';
+
+  @override
+  String get knownAdd => 'دہرائی میں شامل کریں';
+
+  @override
+  String get knownPart => 'یہ حصہ مجھے پہلے سے یاد ہے';
+
+  @override
+  String get knownAdded => 'آپ کی دہرائی میں شامل ہو گیا';
+
+  @override
+  String get undo => 'واپس لیں';
+
+  @override
+  String get juzAmma => 'پارہ عمّ';
+
+  @override
+  String get randomTest => 'بے ترتیب امتحان';
+
+  @override
+  String get randomTestDesc => 'اگلی آیت زبانی پڑھیں، پھر خود جانچیں۔';
+
+  @override
+  String get showNext => 'اگلی آیت دکھائیں';
+
+  @override
+  String get iKnewIt => 'مجھے یاد تھی';
+
+  @override
+  String get iMissedIt => 'مجھ سے غلطی ہوئی';
+
+  @override
+  String testResult(int correct, int total) {
+    return '$total میں سے $correct درست';
+  }
+
+  @override
+  String get testAgain => 'دوبارہ امتحان';
+
+  @override
+  String get repeatAyah => 'یہ آیت دہرائیں';
+
+  @override
+  String get stopRepeat => 'دہرانا روکیں';
+
+  @override
+  String get stepWord => 'گمشدہ لفظ';
+
+  @override
+  String get missingWord => 'کون سا لفظ غائب ہے؟';
+
+  @override
+  String get reminderTitle => 'روزانہ یاد دہانی';
+
+  @override
+  String get reminderDesc => 'آپ کے منتخب وقت پر ایک خاموش اطلاع۔';
+
+  @override
+  String get reminderBody =>
+      'قرآن کے ساتھ چند منٹ آپ کے حفظ کو مضبوط رکھتے ہیں۔';
+
+  @override
+  String get reminderDenied =>
+      'راسخ کے لیے اطلاعات بند ہیں۔ آپ فون کی سیٹنگز میں اجازت دے سکتے ہیں۔';
 }

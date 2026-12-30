@@ -250,7 +250,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recallComplete => 'Recall complete!';
 
   @override
-  String get bothGamesDone => 'Both games finished successfully.';
+  String get bothGamesDone => 'All games finished successfully.';
 
   @override
   String get privacyPolicy => 'Privacy Policy';
@@ -360,7 +360,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Rasykh stores your memorization progress locally on your device. We do not collect or store any of your personal data or send it to any external servers.';
+      'Rasykh keeps your memorization progress on your phone. If you have Android\'s own backup turned on, your phone may also save a copy to your Google account. We never collect or see your data. When you play audio, the recitation is streamed from public Quran audio servers.';
 
   @override
   String get privacyFullLink =>
@@ -452,7 +452,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupDesc =>
-      'Your progress is stored only on this phone. Save a backup file to restore it on a new phone.';
+      'Your progress is kept on this phone, not on our servers. Save a backup file so you can always restore it on a new phone.';
 
   @override
   String get exportBackup => 'Save backup';
@@ -479,4 +479,76 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get audioUnavailable =>
       'Audio isn\'t available right now. Check your internet connection — memorizing still works offline.';
+
+  @override
+  String get knownOpen => 'I already know some surahs';
+
+  @override
+  String get knownDesc =>
+      'Tick the surahs you have already memorized. They skip the drill and go straight into your review, spread over the coming days.';
+
+  @override
+  String get knownAdd => 'Add to review';
+
+  @override
+  String get knownPart => 'I already know this part';
+
+  @override
+  String get knownAdded => 'Added to your review';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get juzAmma => 'Juz \'Amma';
+
+  @override
+  String get randomTest => 'Random test';
+
+  @override
+  String get randomTestDesc =>
+      'Recite the ayah that comes next from memory, then check yourself.';
+
+  @override
+  String get showNext => 'Show the next ayah';
+
+  @override
+  String get iKnewIt => 'I knew it';
+
+  @override
+  String get iMissedIt => 'I missed it';
+
+  @override
+  String testResult(int correct, int total) {
+    return '$correct of $total correct';
+  }
+
+  @override
+  String get testAgain => 'Test again';
+
+  @override
+  String get repeatAyah => 'Repeat this ayah';
+
+  @override
+  String get stopRepeat => 'Stop repeating';
+
+  @override
+  String get stepWord => 'Missing word';
+
+  @override
+  String get missingWord => 'Which word is missing?';
+
+  @override
+  String get reminderTitle => 'Daily reminder';
+
+  @override
+  String get reminderDesc => 'A quiet notification at the time you choose.';
+
+  @override
+  String get reminderBody =>
+      'A few minutes with the Quran keep your memorization strong.';
+
+  @override
+  String get reminderDenied =>
+      'Notifications are off for Rasykh. You can allow them in your phone\'s settings.';
 }

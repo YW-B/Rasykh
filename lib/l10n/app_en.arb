@@ -184,7 +184,7 @@
   },
   "whatComesNext": "What comes after this ayah?",
   "recallComplete": "Recall complete!",
-  "bothGamesDone": "Both games finished successfully.",
+  "bothGamesDone": "All games finished successfully.",
   "privacyPolicy": "Privacy Policy",
   "yourJourney": "Your Journey",
   "consistencyKey": "Consistency is the key to Hifz.",
@@ -241,7 +241,7 @@
   "maqamat": "Maqamat",
   "voiceQuiz": "Voice quiz",
   "voiceQuizSoon": "Voice quiz coming soon…",
-  "privacyBody": "Rasykh stores your memorization progress locally on your device. We do not collect or store any of your personal data or send it to any external servers.",
+  "privacyBody": "Rasykh keeps your memorization progress on your phone. If you have Android's own backup turned on, your phone may also save a copy to your Google account. We never collect or see your data. When you play audio, the recitation is streamed from public Quran audio servers.",
   "privacyFullLink": "To read the full privacy policy, open this link:",
   "milestoneReached": "Milestone reached!",
   "milestoneShareHint": "Share your progress and encourage others to memorize.",
@@ -270,7 +270,7 @@
   "nightReading": "Night reading",
   "nightReadingDesc": "Warmer, softer text and a still background for reading at night.",
   "backupTitle": "Backup",
-  "backupDesc": "Your progress is stored only on this phone. Save a backup file to restore it on a new phone.",
+  "backupDesc": "Your progress is kept on this phone, not on our servers. Save a backup file so you can always restore it on a new phone.",
   "exportBackup": "Save backup",
   "importBackup": "Restore backup",
   "restoreConfirmTitle": "Restore this backup?",
@@ -278,5 +278,37 @@
   "restoreAction": "Restore",
   "backupRestored": "Backup restored",
   "backupInvalid": "This file isn't a Rasykh backup.",
-  "audioUnavailable": "Audio isn't available right now. Check your internet connection — memorizing still works offline."
+  "audioUnavailable": "Audio isn't available right now. Check your internet connection — memorizing still works offline.",
+  "knownOpen": "I already know some surahs",
+  "knownDesc": "Tick the surahs you have already memorized. They skip the drill and go straight into your review, spread over the coming days.",
+  "knownAdd": "Add to review",
+  "knownPart": "I already know this part",
+  "knownAdded": "Added to your review",
+  "undo": "Undo",
+  "juzAmma": "Juz 'Amma",
+  "randomTest": "Random test",
+  "randomTestDesc": "Recite the ayah that comes next from memory, then check yourself.",
+  "showNext": "Show the next ayah",
+  "iKnewIt": "I knew it",
+  "iMissedIt": "I missed it",
+  "testResult": "{correct} of {total} correct",
+  "@testResult": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "testAgain": "Test again",
+  "repeatAyah": "Repeat this ayah",
+  "stopRepeat": "Stop repeating",
+  "stepWord": "Missing word",
+  "missingWord": "Which word is missing?",
+  "reminderTitle": "Daily reminder",
+  "reminderDesc": "A quiet notification at the time you choose.",
+  "reminderBody": "A few minutes with the Quran keep your memorization strong.",
+  "reminderDenied": "Notifications are off for Rasykh. You can allow them in your phone's settings."
 }

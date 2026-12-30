@@ -8,6 +8,7 @@ import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
 import '../l10n/l10n.dart';
 import 'mutasawi_session_screen.dart';
+import 'random_test_screen.dart';
 import 'recall_challenge_screen.dart';
 import 'stats_settings_screen.dart';
 
@@ -152,6 +153,37 @@ class _LibraryScreenState extends State<LibraryScreen> {
           _buildSearchBar(),
           const SizedBox(height: 28),
           _buildTodayCard(),
+          if (_progress.canTest) ...[
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const RandomTestScreen()),
+              ),
+              style: OutlinedButton.styleFrom(
+                side: BorderSide(
+                  color: AppColors.emerald400.withValues(alpha: 0.40),
+                ),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              icon: const Icon(
+                Icons.shuffle,
+                size: 18,
+                color: AppColors.emerald400,
+              ),
+              label: Text(
+                context.l10n.randomTest,
+                style: uiText(
+                  context,
+                  color: AppColors.emerald400,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 16),
           _buildContinueCard(lastPos),
           const SizedBox(height: 28),
@@ -217,45 +249,48 @@ class _LibraryScreenState extends State<LibraryScreen> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              _progress.streakDays > 0
-                  ? '🔥 ${context.l10n.dayStreak(_progress.streakDays)}'
-                  : context.l10n.appNameCaps,
-              style: uiText(
-                context,
-                color: AppColors.emerald200,
-                fontSize: 12,
-                fontWeight: FontWeight.w500,
-                letterSpacing: 2,
-              ),
-            ),
-            const SizedBox(height: 4),
-            RichText(
-              text: TextSpan(
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _progress.streakDays > 0
+                    ? '🔥 ${context.l10n.dayStreak(_progress.streakDays)}'
+                    : context.l10n.appNameCaps,
                 style: uiText(
                   context,
-                  color: Colors.white,
-                  fontSize: 28,
-                  fontWeight: FontWeight.w300,
+                  color: AppColors.emerald200,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  letterSpacing: 2,
                 ),
-                children: [
-                  TextSpan(text: context.l10n.welcomePrefix),
-                  TextSpan(
-                    text: context.l10n.welcomeName,
-                    style: uiText(
-                      context,
-                      color: AppColors.emerald400,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
               ),
-            ),
-          ],
+              const SizedBox(height: 4),
+              RichText(
+                text: TextSpan(
+                  style: uiText(
+                    context,
+                    color: Colors.white,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w300,
+                  ),
+                  children: [
+                    TextSpan(text: context.l10n.welcomePrefix),
+                    TextSpan(
+                      text: context.l10n.welcomeName,
+                      style: uiText(
+                        context,
+                        color: AppColors.emerald400,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
+        const SizedBox(width: 12),
         GlassButton(
           onTap: () => Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const StatsSettingsScreen()),
@@ -673,7 +708,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
                     width: 32,
                     child: Text(
                       surah.number.toString().padLeft(2, '0'),
-                      style: GoogleFonts.robotoMono(
+                      style: GoogleFonts.inter(
                         color: AppColors.emerald500.withValues(alpha: 0.50),
                         fontSize: 14,
                       ),

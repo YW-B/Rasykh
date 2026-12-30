@@ -245,7 +245,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get recallComplete => 'Tekrar tamamlandı!';
 
   @override
-  String get bothGamesDone => 'İki oyun da başarıyla tamamlandı.';
+  String get bothGamesDone => 'Tüm oyunlar başarıyla tamamlandı.';
 
   @override
   String get privacyPolicy => 'Gizlilik Politikası';
@@ -354,7 +354,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Rasykh, ezber ilerlemeni yalnızca cihazında saklar. Hiçbir kişisel verini toplamaz, saklamaz ve harici sunuculara göndermeyiz.';
+      'Rasykh ezber ilerlemenizi telefonunuzda saklar. Android yedeklemesi açıksa telefonunuz bir kopyasını Google hesabınıza da kaydedebilir. Verilerinizi asla toplamaz ve görmeyiz. Ses çaldığınızda tilavet, herkese açık Kur\'an ses sunucularından gelir.';
 
   @override
   String get privacyFullLink =>
@@ -446,7 +446,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get backupDesc =>
-      'İlerlemeniz yalnızca bu telefonda saklanır. Yeni telefonda geri yüklemek için yedek dosyası kaydedin.';
+      'İlerlemeniz bu telefonda saklanır, bizim sunucularımızda değil. Yeni telefonda geri yükleyebilmek için bir yedek dosyası kaydedin.';
 
   @override
   String get exportBackup => 'Yedeği kaydet';
@@ -473,4 +473,76 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get audioUnavailable =>
       'Ses şu anda kullanılamıyor. İnternet bağlantınızı kontrol edin — ezberleme çevrimdışı çalışır.';
+
+  @override
+  String get knownOpen => 'Bazı sureleri zaten biliyorum';
+
+  @override
+  String get knownDesc =>
+      'Ezberlediğiniz sureleri işaretleyin. Doğrudan tekrara eklenir ve önümüzdeki günlere yayılır.';
+
+  @override
+  String get knownAdd => 'Tekrara ekle';
+
+  @override
+  String get knownPart => 'Bu bölümü zaten biliyorum';
+
+  @override
+  String get knownAdded => 'Tekrarınıza eklendi';
+
+  @override
+  String get undo => 'Geri al';
+
+  @override
+  String get juzAmma => 'Amme cüzü';
+
+  @override
+  String get randomTest => 'Rastgele test';
+
+  @override
+  String get randomTestDesc =>
+      'Sonraki ayeti ezberden okuyun, sonra kendiniz kontrol edin.';
+
+  @override
+  String get showNext => 'Sonraki ayeti göster';
+
+  @override
+  String get iKnewIt => 'Bildim';
+
+  @override
+  String get iMissedIt => 'Yanıldım';
+
+  @override
+  String testResult(int correct, int total) {
+    return '$total sorudan $correct doğru';
+  }
+
+  @override
+  String get testAgain => 'Yeniden test et';
+
+  @override
+  String get repeatAyah => 'Bu ayeti tekrarla';
+
+  @override
+  String get stopRepeat => 'Tekrarı durdur';
+
+  @override
+  String get stepWord => 'Eksik kelime';
+
+  @override
+  String get missingWord => 'Hangi kelime eksik?';
+
+  @override
+  String get reminderTitle => 'Günlük hatırlatma';
+
+  @override
+  String get reminderDesc => 'Seçtiğiniz saatte sakin bir bildirim.';
+
+  @override
+  String get reminderBody =>
+      'Kur\'an ile birkaç dakika ezberinizi güçlü tutar.';
+
+  @override
+  String get reminderDenied =>
+      'Rasykh bildirimleri kapalı. Telefon ayarlarından izin verebilirsiniz.';
 }

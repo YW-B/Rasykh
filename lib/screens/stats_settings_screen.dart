@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../data/backup.dart';
 import '../data/progress_repository.dart';
 import '../data/reading_prefs.dart';
+import '../services/reminder_service.dart';
 import '../services/share_service.dart';
 import '../theme/app_theme.dart';
 import '../theme/glass_widgets.dart';
@@ -87,6 +89,11 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
                         _buildRecallToggle(),
                         const SizedBox(height: 16),
                         _buildDailyTarget(),
+                        const SizedBox(height: 16),
+                        ListenableBuilder(
+                          listenable: ReminderService(),
+                          builder: (context, _) => _buildReminder(),
+                        ),
                         const SizedBox(height: 16),
                         _buildBackup(),
                       ],
@@ -358,9 +365,17 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
     final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     final material = MaterialLocalizations.of(context);
-    final bytes = await ShareService.pickFile();
-    if (bytes == null || !mounted) return;
-    final values = Backup.parse(bytes);
+    final Map<String, Object>? values;
+    try {
+      final bytes = await ShareService.pickFile();
+      if (bytes == null) return;
+      values = Backup.parse(bytes);
+    } on PlatformException {
+      // Unreadable, or far too large to be a backup.
+      messenger.showSnackBar(SnackBar(content: Text(l.backupInvalid)));
+      return;
+    }
+    if (!mounted) return;
     if (values == null) {
       messenger.showSnackBar(SnackBar(content: Text(l.backupInvalid)));
       return;
@@ -397,6 +412,9 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
     );
     if (ok != true) return;
     await Backup.restore(values);
+    // On a new phone the reminder needs permission again.
+    final reminder = ReminderService()..reload();
+    await reminder.setEnabled(reminder.enabled, l);
     if (!mounted) return;
     final pc = ProgressController();
     setState(() {
@@ -404,6 +422,94 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
       _dailyTarget = pc.dailyTargetAyat;
     });
     messenger.showSnackBar(SnackBar(content: Text(l.backupRestored)));
+  }
+
+  // ---- Daily reminder ----
+  Widget _buildReminder() {
+    final l = context.l10n;
+    final reminder = ReminderService();
+    final time = TimeOfDay(
+      hour: reminder.minutes ~/ 60,
+      minute: reminder.minutes % 60,
+    );
+
+    return GlassPanel(
+      borderRadius: 20,
+      padding: const EdgeInsets.all(20),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.reminderTitle,
+                  style: uiText(
+                    context,
+                    color: Colors.white,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  l.reminderDesc,
+                  style: uiText(
+                    context,
+                    color: AppColors.emerald100.withValues(alpha: 0.40),
+                    fontSize: 12,
+                    height: 1.4,
+                  ),
+                ),
+                if (reminder.enabled)
+                  TextButton.icon(
+                    onPressed: () async {
+                      final picked = await showTimePicker(
+                        context: context,
+                        initialTime: time,
+                      );
+                      if (picked != null) {
+                        await reminder.setMinutes(
+                          picked.hour * 60 + picked.minute,
+                          l,
+                        );
+                      }
+                    },
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.emerald400,
+                      padding: EdgeInsets.zero,
+                    ),
+                    icon: const Icon(Icons.schedule, size: 18),
+                    label: Text(
+                      time.format(context),
+                      style: uiText(
+                        context,
+                        color: AppColors.emerald400,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Switch.adaptive(
+            value: reminder.enabled,
+            activeTrackColor: AppColors.emerald500,
+            onChanged: (v) async {
+              final messenger = ScaffoldMessenger.of(context);
+              final allowed = await reminder.setEnabled(v, l);
+              if (!allowed) {
+                messenger.showSnackBar(
+                  SnackBar(content: Text(l.reminderDenied)),
+                );
+              }
+            },
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _buildRecallToggle() {

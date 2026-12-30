@@ -249,7 +249,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get recallComplete => 'Murajaah selesai!';
 
   @override
-  String get bothGamesDone => 'Kedua permainan berhasil diselesaikan.';
+  String get bothGamesDone => 'Semua permainan berhasil diselesaikan.';
 
   @override
   String get privacyPolicy => 'Kebijakan Privasi';
@@ -360,7 +360,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'Rasykh menyimpan kemajuan hafalan Anda hanya di perangkat Anda. Kami tidak mengumpulkan, menyimpan, atau mengirim data pribadi Anda ke server mana pun.';
+      'Rasykh menyimpan progres hafalanmu di ponselmu. Jika pencadangan Android aktif, ponselmu juga dapat menyimpan salinannya di akun Google-mu. Kami tidak pernah mengumpulkan atau melihat datamu. Saat audio diputar, bacaan dialirkan dari server audio Al-Qur\'an publik.';
 
   @override
   String get privacyFullLink =>
@@ -453,7 +453,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get backupDesc =>
-      'Progresmu hanya tersimpan di ponsel ini. Simpan file cadangan untuk memulihkannya di ponsel baru.';
+      'Progresmu tersimpan di ponsel ini, bukan di server kami. Simpan file cadangan agar bisa dipulihkan di ponsel baru.';
 
   @override
   String get exportBackup => 'Simpan cadangan';
@@ -480,4 +480,76 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get audioUnavailable =>
       'Audio tidak tersedia saat ini. Periksa koneksi internet — menghafal tetap bisa offline.';
+
+  @override
+  String get knownOpen => 'Saya sudah hafal beberapa surah';
+
+  @override
+  String get knownDesc =>
+      'Centang surah yang sudah kamu hafal. Surah itu langsung masuk murajaah, dibagi ke hari-hari berikutnya.';
+
+  @override
+  String get knownAdd => 'Tambahkan ke murajaah';
+
+  @override
+  String get knownPart => 'Saya sudah hafal bagian ini';
+
+  @override
+  String get knownAdded => 'Ditambahkan ke murajaah';
+
+  @override
+  String get undo => 'Urungkan';
+
+  @override
+  String get juzAmma => 'Juz \'Amma';
+
+  @override
+  String get randomTest => 'Tes acak';
+
+  @override
+  String get randomTestDesc =>
+      'Baca ayat berikutnya dari hafalan, lalu periksa sendiri.';
+
+  @override
+  String get showNext => 'Tampilkan ayat berikutnya';
+
+  @override
+  String get iKnewIt => 'Saya hafal';
+
+  @override
+  String get iMissedIt => 'Saya salah';
+
+  @override
+  String testResult(int correct, int total) {
+    return '$correct dari $total benar';
+  }
+
+  @override
+  String get testAgain => 'Tes lagi';
+
+  @override
+  String get repeatAyah => 'Ulangi ayat ini';
+
+  @override
+  String get stopRepeat => 'Berhenti mengulang';
+
+  @override
+  String get stepWord => 'Kata yang hilang';
+
+  @override
+  String get missingWord => 'Kata apa yang hilang?';
+
+  @override
+  String get reminderTitle => 'Pengingat harian';
+
+  @override
+  String get reminderDesc => 'Notifikasi tenang pada waktu yang kamu pilih.';
+
+  @override
+  String get reminderBody =>
+      'Beberapa menit bersama Al-Qur\'an menjaga hafalanmu tetap kuat.';
+
+  @override
+  String get reminderDenied =>
+      'Notifikasi Rasykh nonaktif. Kamu bisa mengizinkannya di pengaturan ponsel.';
 }

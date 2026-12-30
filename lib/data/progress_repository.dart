@@ -206,8 +206,18 @@ class ProgressController extends ChangeNotifier {
     }
   }
 
+  /// Reads a stored value, or null when it is missing or of another type, so
+  /// damaged storage can never stop the app from opening.
+  T? _read<T>(String key) {
+    final v = _prefs.get(key);
+    return v is T ? v : null;
+  }
+
+  Iterable<String> _readStrings(String key) =>
+      (_read<List<dynamic>>(key) ?? const []).whereType<String>();
+
   void _readAll() {
-    final posJson = _prefs.getString(_K.lastPosition);
+    final posJson = _read<String>(_K.lastPosition);
     if (posJson != null) {
       try {
         lastPosition = LastPosition.fromJson(
@@ -219,7 +229,7 @@ class ProgressController extends ChangeNotifier {
       }
     }
 
-    final mapJson = _prefs.getString(_K.chunkMap);
+    final mapJson = _read<String>(_K.chunkMap);
     if (mapJson != null) {
       try {
         final decoded = json.decode(mapJson) as Map<String, dynamic>;
@@ -234,18 +244,18 @@ class ProgressController extends ChangeNotifier {
       }
     }
 
-    totalAyatMemorized = _prefs.getInt(_K.totalAyat) ?? 0;
-    streakDays = _prefs.getInt(_K.streakDays) ?? 0;
-    final dateStr = _prefs.getString(_K.lastActiveDate);
+    totalAyatMemorized = _read<int>(_K.totalAyat) ?? 0;
+    streakDays = _read<int>(_K.streakDays) ?? 0;
+    final dateStr = _read<String>(_K.lastActiveDate);
     if (dateStr != null) {
       lastActiveDate = DateTime.tryParse(dateStr);
     }
-    requireRecallForStats = _prefs.getBool(_K.requireRecallForStats) ?? false;
-    dailyTargetAyat = _prefs.getInt(_K.dailyTargetAyat) ?? 10;
-    _celebrated.addAll(_prefs.getStringList(_K.celebratedMilestones) ?? []);
-    _weakJoins.addAll(_prefs.getStringList(_K.weakJoins) ?? []);
-    _ayatDay = _prefs.getString(_K.todayDate);
-    _todayAyat = _prefs.getInt(_K.todayAyat) ?? 0;
+    requireRecallForStats = _read<bool>(_K.requireRecallForStats) ?? false;
+    dailyTargetAyat = _read<int>(_K.dailyTargetAyat) ?? 10;
+    _celebrated.addAll(_readStrings(_K.celebratedMilestones));
+    _weakJoins.addAll(_readStrings(_K.weakJoins));
+    _ayatDay = _read<String>(_K.todayDate);
+    _todayAyat = _read<int>(_K.todayAyat) ?? 0;
   }
 
   /// Re-reads everything from storage (used after restoring a backup).
@@ -381,7 +391,7 @@ class ProgressController extends ChangeNotifier {
         completedSections: existing.completedSections,
         ease: existing.ease,
         intervalDays: 1,
-        dueDate: today.add(const Duration(days: 1)),
+        dueDate: _addDays(today, 1),
       );
       await _saveChunkMap();
     } else {
@@ -408,6 +418,101 @@ class ProgressController extends ChangeNotifier {
 
     notifyListeners();
   }
+
+  /// New reviews scheduled per day when many parts are added at once.
+  static const _knownPartsPerDay = 5;
+
+  /// Adds parts the user memorized before using the app. They skip the drill
+  /// and go straight into review, spread over the coming days. Returns what
+  /// was stored before for each part added, for [undoKnown].
+  ///
+  /// They are not today's work, so neither the daily count nor the streak
+  /// changes, and milestones they pass are recorded without a celebration.
+  Future<Map<String, ChunkProgress?>> markKnown(
+    Iterable<ChunkProgress> parts,
+  ) async {
+    final today = _todayDate();
+    final perDay = <int, int>{};
+    for (final c in _chunks.values) {
+      if (c.dueDate == null) continue;
+      final day = epochDay(c.dueDate!);
+      perDay[day] = (perDay[day] ?? 0) + 1;
+    }
+
+    final previous = <String, ChunkProgress?>{};
+    var offset = 1;
+    for (final p in parts) {
+      final existing = _chunks[p.key];
+      if (existing?.completedMemorization ?? false) continue;
+      while ((perDay[epochDay(_addDays(today, offset))] ?? 0) >=
+          _knownPartsPerDay) {
+        offset++;
+      }
+      final due = _addDays(today, offset);
+      perDay[epochDay(due)] = (perDay[epochDay(due)] ?? 0) + 1;
+      _chunks[p.key] = ChunkProgress(
+        surahNumber: p.surahNumber,
+        chunkIndex: p.chunkIndex,
+        ayatCount: p.ayatCount,
+        completedMemorization: true,
+        completedRecall: existing?.completedRecall ?? false,
+        lastAyahNumberInsideChunk: p.lastAyahNumberInsideChunk,
+        completedSections: 3,
+        intervalDays: 7,
+        dueDate: due,
+      );
+      totalAyatMemorized += p.ayatCount;
+      previous[p.key] = existing;
+    }
+    if (previous.isEmpty) return previous;
+
+    await _saveChunkMap();
+    await _prefs.setInt(_K.totalAyat, totalAyatMemorized);
+    for (final t in kAyatMilestones) {
+      if (totalAyatMemorized >= t) {
+        _celebrated.add(Milestone(MilestoneKind.ayat, t).id);
+      }
+    }
+    await _prefs.setStringList(_K.celebratedMilestones, _celebrated.toList());
+    notifyListeners();
+    return previous;
+  }
+
+  /// Reverts [markKnown], given what it returned.
+  Future<void> undoKnown(Map<String, ChunkProgress?> previous) async {
+    for (final MapEntry(:key, value: before) in previous.entries) {
+      final removed = _chunks.remove(key);
+      if (removed != null) totalAyatMemorized -= removed.ayatCount;
+      if (before != null) _chunks[key] = before;
+    }
+    _celebrated.removeWhere(
+      (id) => kAyatMilestones.any(
+        (t) =>
+            t > totalAyatMemorized && id == Milestone(MilestoneKind.ayat, t).id,
+      ),
+    );
+    await _saveChunkMap();
+    await _prefs.setInt(_K.totalAyat, totalAyatMemorized);
+    await _prefs.setStringList(_K.celebratedMilestones, _celebrated.toList());
+    notifyListeners();
+  }
+
+  /// A finished random test counts as revision for the daily streak.
+  Future<void> recordRevision() async {
+    await _updateStreak();
+    await _checkMilestones();
+    notifyListeners();
+  }
+
+  /// Whether there is anything to ask in a random test.
+  bool get canTest =>
+      _chunks.values.any((c) => c.completedMemorization && c.ayatCount > 1);
+
+  /// Due day (see [epochDay]) of every memorized part, for the reminder.
+  List<int> get dueDays => [
+    for (final c in _chunks.values)
+      if (c.completedMemorization) c.dueDate == null ? 0 : epochDay(c.dueDate!),
+  ];
 
   /// Returns per-surah progress for every surah that has at least one
   /// completed chunk.
@@ -587,12 +692,12 @@ class ProgressController extends ChangeNotifier {
       completedSections: existing.completedSections,
       ease: ease,
       intervalDays: interval,
-      dueDate: today.add(Duration(days: interval)),
+      dueDate: _addDays(today, interval),
     );
     await _saveChunkMap();
     debugPrint(
       '[Progress] scheduleRecall → $key ease=$ease interval=$interval '
-      'nextDue=${today.add(Duration(days: interval))}',
+      'nextDue=${_addDays(today, interval)}',
     );
     notifyListeners();
   }
@@ -656,7 +761,7 @@ class ProgressController extends ChangeNotifier {
   Future<void> _updateStreak() async {
     final today = _todayDate();
     if (lastActiveDate != null) {
-      final diff = today.difference(lastActiveDate!).inDays;
+      final diff = epochDay(today) - epochDay(lastActiveDate!);
       if (diff == 0) return;
       if (diff == 1) {
         streakDays += 1;
@@ -675,4 +780,14 @@ class ProgressController extends ChangeNotifier {
     final now = DateTime.now();
     return DateTime(now.year, now.month, now.day);
   }
+
+  /// Calendar days, not 24-hour blocks: days are 23 or 25 hours long when
+  /// the clocks change.
+  static DateTime _addDays(DateTime d, int days) =>
+      DateTime(d.year, d.month, d.day + days);
+
+  /// Days since 1970 for the calendar date of [d].
+  static int epochDay(DateTime d) =>
+      DateTime.utc(d.year, d.month, d.day).millisecondsSinceEpoch ~/
+      Duration.millisecondsPerDay;
 }

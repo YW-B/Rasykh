@@ -245,7 +245,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get recallComplete => 'স্মরণ সম্পন্ন!';
 
   @override
-  String get bothGamesDone => 'দুটি খেলাই সফলভাবে শেষ হয়েছে।';
+  String get bothGamesDone => 'সব খেলা সফলভাবে শেষ হয়েছে।';
 
   @override
   String get privacyPolicy => 'গোপনীয়তা নীতি';
@@ -354,7 +354,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get privacyBody =>
-      'রাসিখ আপনার মুখস্থের অগ্রগতি শুধু আপনার ডিভাইসেই সংরক্ষণ করে। আমরা আপনার কোনো ব্যক্তিগত তথ্য সংগ্রহ, সংরক্ষণ বা কোনো বাইরের সার্ভারে পাঠাই না।';
+      'রাসিখ আপনার হিফজের অগ্রগতি আপনার ফোনেই রাখে। অ্যান্ড্রয়েডের নিজস্ব ব্যাকআপ চালু থাকলে ফোনটি আপনার Google অ্যাকাউন্টেও একটি কপি রাখতে পারে। আমরা কখনো আপনার তথ্য সংগ্রহ করি না বা দেখি না। অডিও চালালে তিলাওয়াত সর্বজনীন কুরআন অডিও সার্ভার থেকে আসে।';
 
   @override
   String get privacyFullLink =>
@@ -446,7 +446,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get backupDesc =>
-      'আপনার অগ্রগতি শুধু এই ফোনে সংরক্ষিত। নতুন ফোনে ফিরিয়ে আনতে একটি ব্যাকআপ ফাইল সংরক্ষণ করুন।';
+      'আপনার অগ্রগতি এই ফোনে থাকে, আমাদের সার্ভারে নয়। নতুন ফোনে ফিরিয়ে আনতে একটি ব্যাকআপ ফাইল সংরক্ষণ করুন।';
 
   @override
   String get exportBackup => 'ব্যাকআপ সংরক্ষণ';
@@ -473,4 +473,75 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get audioUnavailable =>
       'এখন অডিও পাওয়া যাচ্ছে না। ইন্টারনেট সংযোগ দেখুন — মুখস্থ অফলাইনেও চলে।';
+
+  @override
+  String get knownOpen => 'কিছু সূরা আমার আগেই মুখস্থ';
+
+  @override
+  String get knownDesc =>
+      'যেসব সূরা মুখস্থ আছে সেগুলোতে টিক দিন। সেগুলো সরাসরি রিভিউতে যাবে এবং আগামী দিনগুলোতে ভাগ হবে।';
+
+  @override
+  String get knownAdd => 'রিভিউতে যোগ করুন';
+
+  @override
+  String get knownPart => 'এই অংশ আমার আগেই মুখস্থ';
+
+  @override
+  String get knownAdded => 'আপনার রিভিউতে যোগ হয়েছে';
+
+  @override
+  String get undo => 'ফিরিয়ে নিন';
+
+  @override
+  String get juzAmma => 'আম্মা পারা';
+
+  @override
+  String get randomTest => 'এলোমেলো পরীক্ষা';
+
+  @override
+  String get randomTestDesc =>
+      'পরের আয়াতটি মুখস্থ পড়ুন, তারপর নিজে যাচাই করুন।';
+
+  @override
+  String get showNext => 'পরের আয়াত দেখান';
+
+  @override
+  String get iKnewIt => 'আমার মনে ছিল';
+
+  @override
+  String get iMissedIt => 'আমার ভুল হয়েছে';
+
+  @override
+  String testResult(int correct, int total) {
+    return '$totalটির মধ্যে $correctটি সঠিক';
+  }
+
+  @override
+  String get testAgain => 'আবার পরীক্ষা';
+
+  @override
+  String get repeatAyah => 'এই আয়াত পুনরাবৃত্তি করুন';
+
+  @override
+  String get stopRepeat => 'পুনরাবৃত্তি থামান';
+
+  @override
+  String get stepWord => 'অনুপস্থিত শব্দ';
+
+  @override
+  String get missingWord => 'কোন শব্দটি নেই?';
+
+  @override
+  String get reminderTitle => 'দৈনিক স্মরণ';
+
+  @override
+  String get reminderDesc => 'আপনার পছন্দের সময়ে একটি শান্ত বিজ্ঞপ্তি।';
+
+  @override
+  String get reminderBody => 'কুরআনের সাথে কয়েক মিনিট আপনার হিফজ মজবুত রাখে।';
+
+  @override
+  String get reminderDenied =>
+      'রাসিখের বিজ্ঞপ্তি বন্ধ আছে। ফোনের সেটিংস থেকে অনুমতি দিতে পারেন।';
 }
