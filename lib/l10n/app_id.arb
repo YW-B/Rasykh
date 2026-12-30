@@ -154,5 +154,7 @@
   "reminderTitle": "Pengingat harian",
   "reminderDesc": "Notifikasi tenang pada waktu yang kamu pilih.",
   "reminderBody": "Beberapa menit bersama Al-Qur'an menjaga hafalanmu tetap kuat.",
-  "reminderDenied": "Notifikasi Rasykh nonaktif. Kamu bisa mengizinkannya di pengaturan ponsel."
+  "reminderDenied": "Notifikasi Rasykh nonaktif. Kamu bisa mengizinkannya di pengaturan ponsel.",
+  "backupSaved": "Cadangan tersimpan",
+  "backupSaveFailed": "Cadangan tidak dapat disimpan. Coba folder lain."
 }

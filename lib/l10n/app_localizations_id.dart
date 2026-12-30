@@ -552,4 +552,11 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get reminderDenied =>
       'Notifikasi Rasykh nonaktif. Kamu bisa mengizinkannya di pengaturan ponsel.';
+
+  @override
+  String get backupSaved => 'Cadangan tersimpan';
+
+  @override
+  String get backupSaveFailed =>
+      'Cadangan tidak dapat disimpan. Coba folder lain.';
 }

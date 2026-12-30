@@ -154,5 +154,7 @@
   "reminderTitle": "Kikumbusho cha kila siku",
   "reminderDesc": "Arifa tulivu kwa wakati unaochagua.",
   "reminderBody": "Dakika chache na Qur'ani huimarisha hifadhi yako.",
-  "reminderDenied": "Arifa za Rasykh zimezimwa. Unaweza kuziruhusu kwenye mipangilio ya simu."
+  "reminderDenied": "Arifa za Rasykh zimezimwa. Unaweza kuziruhusu kwenye mipangilio ya simu.",
+  "backupSaved": "Nakala imehifadhiwa",
+  "backupSaveFailed": "Nakala haikuweza kuhifadhiwa. Jaribu folda nyingine."
 }

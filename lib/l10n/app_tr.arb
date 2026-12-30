@@ -154,5 +154,7 @@
   "reminderTitle": "Günlük hatırlatma",
   "reminderDesc": "Seçtiğiniz saatte sakin bir bildirim.",
   "reminderBody": "Kur'an ile birkaç dakika ezberinizi güçlü tutar.",
-  "reminderDenied": "Rasykh bildirimleri kapalı. Telefon ayarlarından izin verebilirsiniz."
+  "reminderDenied": "Rasykh bildirimleri kapalı. Telefon ayarlarından izin verebilirsiniz.",
+  "backupSaved": "Yedek kaydedildi",
+  "backupSaveFailed": "Yedek kaydedilemedi. Başka bir klasör deneyin."
 }

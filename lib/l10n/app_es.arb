@@ -154,5 +154,7 @@
   "reminderTitle": "Recordatorio diario",
   "reminderDesc": "Una notificación discreta a la hora que elijas.",
   "reminderBody": "Unos minutos con el Corán mantienen firme tu memorización.",
-  "reminderDenied": "Las notificaciones están desactivadas para Rasykh. Puedes permitirlas en los ajustes del teléfono."
+  "reminderDenied": "Las notificaciones están desactivadas para Rasykh. Puedes permitirlas en los ajustes del teléfono.",
+  "backupSaved": "Copia guardada",
+  "backupSaveFailed": "No se pudo guardar la copia. Prueba con otra carpeta."
 }

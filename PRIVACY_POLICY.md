@@ -28,7 +28,7 @@ If you uninstall the app, this local data is removed from your device.
 **Copies you control:**
 
 - If Android's own backup is turned on in your phone's settings, Android may save a copy of this data to **your** Google account. We have no access to it. You can turn it off in your phone's settings.
-- If you use **Save backup** in the app, a file with this data is created and goes only where you choose to send it.
+- If you use **Save backup** in the app, a file with this data is created and saved only where you choose.
 
 ## 3. Audio and network usage
 

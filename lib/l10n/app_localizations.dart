@@ -1047,6 +1047,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications are off for Rasykh. You can allow them in your phone\'s settings.'**
   String get reminderDenied;
+
+  /// No description provided for @backupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved'**
+  String get backupSaved;
+
+  /// No description provided for @backupSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be saved. Please try another folder.'**
+  String get backupSaveFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -546,4 +546,11 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get reminderDenied =>
       'اعلان‌های راسخ خاموش است. می‌توانید در تنظیمات گوشی اجازه دهید.';
+
+  @override
+  String get backupSaved => 'پشتیبان ذخیره شد';
+
+  @override
+  String get backupSaveFailed =>
+      'پشتیبان ذخیره نشد. پوشهٔ دیگری را امتحان کنید.';
 }

@@ -547,4 +547,11 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get reminderDenied =>
       'راسخ کے لیے اطلاعات بند ہیں۔ آپ فون کی سیٹنگز میں اجازت دے سکتے ہیں۔';
+
+  @override
+  String get backupSaved => 'بیک اپ محفوظ ہو گیا';
+
+  @override
+  String get backupSaveFailed =>
+      'بیک اپ محفوظ نہیں ہو سکا۔ کوئی اور فولڈر آزمائیں۔';
 }

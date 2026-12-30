@@ -550,4 +550,11 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get reminderDenied =>
       'Pemberitahuan Rasykh dimatikan. Anda boleh membenarkannya dalam tetapan telefon.';
+
+  @override
+  String get backupSaved => 'Sandaran disimpan';
+
+  @override
+  String get backupSaveFailed =>
+      'Sandaran tidak dapat disimpan. Cuba folder lain.';
 }

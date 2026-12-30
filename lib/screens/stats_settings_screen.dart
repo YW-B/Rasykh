@@ -353,12 +353,20 @@ class _StatsSettingsScreenState extends State<StatsSettingsScreen> {
   }
 
   Future<void> _exportBackup() async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
     final bytes = await Backup.create();
-    await ShareService.shareFile(
-      bytes,
-      fileName: Backup.fileName(),
-      mime: 'application/json',
-    );
+    try {
+      final saved = await ShareService.saveFile(
+        bytes,
+        fileName: Backup.fileName(),
+        mime: 'application/json',
+      );
+      if (!saved) return;
+      messenger.showSnackBar(SnackBar(content: Text(l.backupSaved)));
+    } on PlatformException {
+      messenger.showSnackBar(SnackBar(content: Text(l.backupSaveFailed)));
+    }
   }
 
   Future<void> _importBackup() async {

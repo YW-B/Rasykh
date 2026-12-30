@@ -17,6 +17,7 @@ import java.io.File
 
 class MainActivity : FlutterActivity() {
     private var pendingPick: MethodChannel.Result? = null
+    private var pendingSave: Pair<MethodChannel.Result, ByteArray>? = null
     private var pendingPermission: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -35,6 +36,12 @@ class MainActivity : FlutterActivity() {
                             )
                             result.success(null)
                         }
+                        "saveFile" -> saveFile(
+                            call.argument<ByteArray>("bytes")!!,
+                            call.argument<String>("name") ?: "rasykh",
+                            call.argument<String>("mime") ?: "application/octet-stream",
+                            result,
+                        )
                         "pickFile" -> pickFile(result)
                         else -> result.notImplemented()
                     }
@@ -71,6 +78,39 @@ class MainActivity : FlutterActivity() {
         startActivity(Intent.createChooser(send, null))
     }
 
+    /** Lets the user choose where to save the bytes; returns false if they cancel. */
+    private fun saveFile(
+        bytes: ByteArray,
+        name: String,
+        mime: String,
+        result: MethodChannel.Result,
+    ) {
+        pendingSave?.first?.success(false)
+        pendingSave = result to bytes
+        val create = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = mime
+            putExtra(Intent.EXTRA_TITLE, name)
+        }
+        @Suppress("DEPRECATION")
+        startActivityForResult(create, SAVE_FILE)
+    }
+
+    private fun finishSave(uri: Uri?) {
+        val (result, bytes) = pendingSave ?: return
+        pendingSave = null
+        if (uri == null) {
+            result.success(false)
+            return
+        }
+        try {
+            contentResolver.openOutputStream(uri, "wt")!!.use { it.write(bytes) }
+            result.success(true)
+        } catch (e: Exception) {
+            result.error("write_failed", e.message, null)
+        }
+    }
+
     /** Lets the user pick a file (e.g. a backup) and returns its bytes, or null. */
     private fun pickFile(result: MethodChannel.Result) {
         pendingPick?.success(null)
@@ -87,6 +127,10 @@ class MainActivity : FlutterActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         @Suppress("DEPRECATION")
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == SAVE_FILE) {
+            finishSave(if (resultCode == Activity.RESULT_OK) data?.data else null)
+            return
+        }
         if (requestCode != PICK_FILE) return
         val result = pendingPick ?: return
         pendingPick = null
@@ -161,6 +205,7 @@ class MainActivity : FlutterActivity() {
     companion object {
         private const val PICK_FILE = 4711
         private const val NOTIFICATIONS = 4712
+        private const val SAVE_FILE = 4713
         private const val MAX_FILE_BYTES = 5 * 1024 * 1024
     }
 }

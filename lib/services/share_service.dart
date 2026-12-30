@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 
-/// Android share sheet and file picker (see MainActivity.kt).
+/// Android share sheet, save dialog and file picker (see MainActivity.kt).
 class ShareService {
   static const _channel = MethodChannel('rasykh/share');
 
@@ -23,6 +23,20 @@ class ShareService {
       'text': text,
     });
   }
+
+  /// Opens the system save dialog. Returns whether the file was saved; false
+  /// when the user cancels. Throws a [PlatformException] when writing fails.
+  static Future<bool> saveFile(
+    Uint8List bytes, {
+    required String fileName,
+    required String mime,
+  }) async =>
+      await _channel.invokeMethod<bool>('saveFile', {
+        'bytes': bytes,
+        'name': fileName,
+        'mime': mime,
+      }) ??
+      false;
 
   /// Opens the system file picker; returns the chosen file's bytes or null.
   static Future<Uint8List?> pickFile() =>

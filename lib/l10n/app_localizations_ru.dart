@@ -559,4 +559,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get reminderDenied =>
       'Уведомления Rasykh отключены. Их можно разрешить в настройках телефона.';
+
+  @override
+  String get backupSaved => 'Копия сохранена';
+
+  @override
+  String get backupSaveFailed =>
+      'Не удалось сохранить копию. Попробуйте другую папку.';
 }

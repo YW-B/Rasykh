@@ -544,4 +544,11 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get reminderDenied =>
       'রাসিখের বিজ্ঞপ্তি বন্ধ আছে। ফোনের সেটিংস থেকে অনুমতি দিতে পারেন।';
+
+  @override
+  String get backupSaved => 'ব্যাকআপ সংরক্ষিত হয়েছে';
+
+  @override
+  String get backupSaveFailed =>
+      'ব্যাকআপ সংরক্ষণ করা যায়নি। অন্য ফোল্ডার চেষ্টা করুন।';
 }

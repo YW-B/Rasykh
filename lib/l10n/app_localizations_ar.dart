@@ -563,4 +563,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reminderDenied =>
       'الإشعارات متوقفة لتطبيق راسخ. يمكنك السماح بها من إعدادات الهاتف.';
+
+  @override
+  String get backupSaved => 'تم حفظ النسخة الاحتياطية';
+
+  @override
+  String get backupSaveFailed =>
+      'تعذّر حفظ النسخة الاحتياطية. جرّب مجلدًا آخر.';
 }

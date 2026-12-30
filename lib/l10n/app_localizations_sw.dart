@@ -550,4 +550,11 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get reminderDenied =>
       'Arifa za Rasykh zimezimwa. Unaweza kuziruhusu kwenye mipangilio ya simu.';
+
+  @override
+  String get backupSaved => 'Nakala imehifadhiwa';
+
+  @override
+  String get backupSaveFailed =>
+      'Nakala haikuweza kuhifadhiwa. Jaribu folda nyingine.';
 }

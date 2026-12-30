@@ -154,5 +154,7 @@
   "reminderTitle": "Rappel quotidien",
   "reminderDesc": "Une notification discrète à l'heure de votre choix.",
   "reminderBody": "Quelques minutes avec le Coran entretiennent votre mémorisation.",
-  "reminderDenied": "Les notifications sont désactivées pour Rasykh. Vous pouvez les autoriser dans les réglages du téléphone."
+  "reminderDenied": "Les notifications sont désactivées pour Rasykh. Vous pouvez les autoriser dans les réglages du téléphone.",
+  "backupSaved": "Sauvegarde enregistrée",
+  "backupSaveFailed": "La sauvegarde n'a pas pu être enregistrée. Essayez un autre dossier."
 }

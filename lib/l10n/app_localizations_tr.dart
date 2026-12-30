@@ -545,4 +545,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get reminderDenied =>
       'Rasykh bildirimleri kapalı. Telefon ayarlarından izin verebilirsiniz.';
+
+  @override
+  String get backupSaved => 'Yedek kaydedildi';
+
+  @override
+  String get backupSaveFailed =>
+      'Yedek kaydedilemedi. Başka bir klasör deneyin.';
 }

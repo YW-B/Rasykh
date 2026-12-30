@@ -562,4 +562,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reminderDenied =>
       'Les notifications sont désactivées pour Rasykh. Vous pouvez les autoriser dans les réglages du téléphone.';
+
+  @override
+  String get backupSaved => 'Sauvegarde enregistrée';
+
+  @override
+  String get backupSaveFailed =>
+      'La sauvegarde n\'a pas pu être enregistrée. Essayez un autre dossier.';
 }

@@ -154,5 +154,7 @@
   "reminderTitle": "Peringatan harian",
   "reminderDesc": "Pemberitahuan ringkas pada masa pilihan anda.",
   "reminderBody": "Beberapa minit bersama al-Quran mengekalkan hafazan anda.",
-  "reminderDenied": "Pemberitahuan Rasykh dimatikan. Anda boleh membenarkannya dalam tetapan telefon."
+  "reminderDenied": "Pemberitahuan Rasykh dimatikan. Anda boleh membenarkannya dalam tetapan telefon.",
+  "backupSaved": "Sandaran disimpan",
+  "backupSaveFailed": "Sandaran tidak dapat disimpan. Cuba folder lain."
 }

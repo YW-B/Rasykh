@@ -310,5 +310,7 @@
   "reminderTitle": "Daily reminder",
   "reminderDesc": "A quiet notification at the time you choose.",
   "reminderBody": "A few minutes with the Quran keep your memorization strong.",
-  "reminderDenied": "Notifications are off for Rasykh. You can allow them in your phone's settings."
+  "reminderDenied": "Notifications are off for Rasykh. You can allow them in your phone's settings.",
+  "backupSaved": "Backup saved",
+  "backupSaveFailed": "The backup could not be saved. Please try another folder."
 }
